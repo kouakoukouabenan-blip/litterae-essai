@@ -1403,6 +1403,35 @@
    }
   },
   {
+   "id": "non-violence",
+   "titre": "La non-violence",
+   "auteur": "Martin Luther King",
+   "source": "*Combats pour la liberté*, Payot, 1975",
+   "date": "1975",
+   "mots": 773,
+   "fraction": 4,
+   "corrige": true,
+   "texte": "",
+   "paratexte": "",
+   "theme": "",
+   "these": "",
+   "visee": "",
+   "enonciation": "",
+   "structure": [],
+   "questions": [],
+   "idees": [],
+   "enchainement": "",
+   "resume": "",
+   "pe": {
+    "verbe": "étayer",
+    "consigne": "",
+    "citation": "",
+    "theme": "",
+    "these": "",
+    "intro": ""
+   }
+  },
+  {
    "id": "foot-africain",
    "titre": "Foot africain : danger !",
    "auteur": "Alphonse Boolamou de Ligouri",
