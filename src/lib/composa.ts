@@ -8,7 +8,7 @@ import { contenuLibre } from "./libre";
 
 /** Adresse de COMPOSA, sans barre finale. */
 export const COMPOSA_URL: string = import.meta.env.VITE_COMPOSA_URL
-  ?? "https://integration-litterae.composa-eyb.pages.dev"; // essai : aperçu COMPOSA en attente de publication
+  ?? "https://composa-eyb.pages.dev";
 const ORIGINE = new URL(COMPOSA_URL).origin;
 
 export interface DevoirComposa {
