@@ -15,6 +15,8 @@ function ouverte(s: Suggestion) {
   if (s.type) noter({ t: "suggestion", ref: `clic:${s.type}` });
 }
 import { prochaineAction } from "../lib/suggestions";
+import { actionsAutresMethodes } from "../lib/actions-methodes";
+import { useMethode } from "../lib/methodes";
 import { marquerLue, ouvrirMessages, useAnnonces, type Annonce } from "../lib/annonces";
 import { Fil } from "./Fil";
 import { Icon, type BaseName } from "./Icon";
@@ -76,7 +78,31 @@ export function MessageALaUne() {
 /** En tête de l'accueil : le message mis en avant depuis le tableau de bord s'il y en a un, sinon « Ta prochaine action ». */
 export function ProchaineAction() {
   const { aLaUne, clic } = useAnnonces();
-  return aLaUne ? <MessageEnTete a={aLaUne} clic={clic} /> : <ActionDuJour />;
+  return <Prochaines>{aLaUne ? <MessageEnTete a={aLaUne} clic={clic} /> : <ActionDuJour />}</Prochaines>;
+}
+
+/** La carte de tête, puis, collée dessous, la prochaine action de chacune des autres méthodes prêtes. */
+function Prochaines({ children }: { children: preact.ComponentChildren }) {
+  const [active, choisir] = useMethode();
+  const autres = useMemo(() => actionsAutresMethodes(active.id), [active.id]);
+  if (!autres.length) return <>{children}</>;
+  return (
+    <div class="prochaines">
+      {children}
+      <ul class="autres-actions" aria-label="Dans les autres méthodes">
+        {autres.map(({ m, a }) => (
+          <li key={m.id}>
+            {/* L'élève passe dans cette méthode : en revenant à l'accueil, il la retrouve. */}
+            <a class="autre-action" href={a.lien} onClick={() => choisir(m.id)}>
+              <span class="autre-methode" style={{ color: m.encre }}><span class="autre-point" style={{ background: m.couleur }} aria-hidden="true" />{m.court}</span>
+              <span class="autre-titre"><Texte text={a.titre} /></span>
+              <Icon name="chevron_right" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 /** Pour une autre méthode (résumé de texte) : le message mis en avant s'il y en a un, sinon sa propre « prochaine action ». */
@@ -84,10 +110,10 @@ export function ProchaineActionMethode({ action }: { action: () => { icone: Base
   const { aLaUne, clic } = useAnnonces();
   // De temps en temps (jamais en permanence), le Bac blanc prend la place de la prochaine action.
   const a = useMemo(() => actionBacBlanc() ?? action(), []);
-  if (aLaUne) return <MessageEnTete a={aLaUne} clic={clic} />;
-  if (!a) return null;
+  if (aLaUne) return <Prochaines><MessageEnTete a={aLaUne} clic={clic} /></Prochaines>;
+  if (!a) return <Prochaines>{null}</Prochaines>;
   return (
-    <a class="prochaine" href={a.lien}>
+    <Prochaines><a class="prochaine" href={a.lien}>
       <span class="prochaine-icone" aria-hidden="true"><Icon name={a.icone} size={22} /></span>
       <span class="prochaine-texte">
         <span class="prochaine-etiquette">Ta prochaine action</span>
@@ -95,7 +121,7 @@ export function ProchaineActionMethode({ action }: { action: () => { icone: Base
         <span class="prochaine-detail"><Texte text={a.detail} /></span>
       </span>
       <Icon name="arrow_forward" size={22} />
-    </a>
+    </a></Prochaines>
   );
 }
 
