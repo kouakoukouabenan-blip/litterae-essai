@@ -11,7 +11,7 @@ export const PARTIES_HGD = [
 export const LECONS_HGD: LeconHG[] = [
   {
     id: "definition", m: "d", partie: "structure", source: "Introduction et I", titre: "Qu'est-ce qu'une dissertation en histoire-géographie ?",
-    essentiel: "Organiser ce que tu sais pour répondre à une question.",
+    essentiel: "Organiser avec méthode ce que tu sais sur un sujet.",
     blocs: [
       { p: "À partir de la seconde, on t'évalue en histoire-géographie surtout de deux façons : **la dissertation** et **le commentaire de document**. Chacune a sa propre démarche : on ne les traite pas de la même manière." },
       { p: "Dans une dissertation, on ne te demande pas de réciter ta leçon. On te demande d'**organiser tes connaissances avec méthode** pour traiter un sujet. Le correcteur regarde surtout ta **capacité à réfléchir** et à **construire ta pensée**." },
