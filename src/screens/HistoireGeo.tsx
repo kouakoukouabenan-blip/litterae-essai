@@ -143,6 +143,11 @@ function AccueilHG({ m }: { m: MethodeHG }) {
           <span class="choix-detail">Fiches mémo, vérifier sa copie</span>
         </a>
       </nav>
+      {m === "c" && <a class="choix-carte hg-tuile-graphiques" href="#/hgc/graphiques">
+        <Icon name="bar_chart" size={24} />
+        <span class="choix-titre">L'atelier des graphiques</span>
+        <span class="choix-detail">Courbe, histogramme, diagrammes, pyramide, climat, coupe : les lire et les construire pas à pas</span>
+      </a>}
       <TuileFormation programme={X.formation} />
       <p class="hg-avertissement"><Icon name="info" size={18} />Contenu préparé à partir de la méthode d'un professeur d'histoire-géographie, en cours de validation.</p>
       <Annonces />
@@ -220,12 +225,13 @@ function ExercicesHG({ m }: { m: MethodeHG }) {
         <p class="lede">Corrigés tout de suite. Les questions changent d'ordre à chaque essai.</p>
       </header>
       {m === "c" && <>
-        <h2 class="section-title">Graphiques et tableaux</h2>
+        <h2 class="section-title">L'atelier des graphiques</h2>
+        <p class="small muted">Comprendre, lire et construire pas à pas les 8 graphiques du commentaire.</p>
         <ol class="list">
           {GRAPHIQUES_HG.map(g => (
             <li key={g.id}>
               <a class="row" href={`#/hgc/graphiques/${g.id}`}>
-                <span class="step-num" aria-hidden="true"><Icon name={g.id === "construire" ? "edit" : "bar_chart"} size={18} /></span>
+                <span class="step-num" aria-hidden="true"><Icon name="bar_chart" size={18} /></span>
                 <span class="row-body"><span class="row-title">{g.titre}</span><span class="meta">{g.detail}</span></span>
                 <Icon name="chevron_right" />
               </a>
@@ -384,7 +390,7 @@ export function HistoireGeoScreen({ path, params }: { path: string[]; params: UR
     case "cours": return id ? <LeconHGVue m={m} id={id} /> : <CoursHG m={m} />;
     case "exercices": return id ? <ExerciceHGVue m={m} id={id} /> : <ExercicesHG m={m} />;
     case "atelier": return <AtelierHG m={m} params={params} />;
-    case "graphiques": return <GraphiqueHG id={id ?? "tableau"} />;
+    case "graphiques": return <GraphiqueHG id={id} vue={params.get("vue")} />;
     case "outils": return <OutilsHG m={m} vue={params.get("vue") ?? "fiches"} />;
     case "formation": return <FormationScreen path={path.slice(1)} params={params} programme={formation} />;
     default: return <AccueilHG m={m} />;

@@ -1348,3 +1348,65 @@ html[data-univers="composa"] .bandeau-essai { display: none; }
 .hg-construire { cursor: crosshair; }
 .hg-consigne-point { margin: .25rem 0 .5rem; }
 .hg-construire-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+
+/* Atelier des graphiques (histoire-géo, site d'essai) */
+.hg-papier { fill: #FBFAF4; }
+.hg-mm-fin { stroke: #F0E7D3; stroke-width: .35; }
+.hg-mm-gros { stroke: #E3D3B0; stroke-width: .6; }
+.hg-colonne-active { fill: var(--ochre-pale); opacity: .75; }
+.hg-vise { stroke: var(--ochre); stroke-width: 1; stroke-dasharray: 3 3; }
+.hg-faux { color: var(--orange); }
+.hg-cercle-vide { fill: none; stroke: var(--ink); stroke-width: 1; }
+.hg-secteur { stroke: #fff; stroke-width: 1.2; }
+.hg-secteur-texte { fill: #fff; font-size: 11px; font-weight: 700; }
+.hg-centre { fill: var(--ink); }
+.hg-rayon { stroke: var(--ink); stroke-width: 1.4; }
+.hg-rapporteur line { stroke: #2F5D7C; stroke-width: .9; }
+.hg-rapporteur text { fill: #2F5D7C; font-size: 8px; }
+.hg-legende { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: var(--text-sm); }
+.hg-legende li { display: flex; align-items: center; gap: .4rem; }
+.hg-legende-carre { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.hg-pluie-carre { background: #4F86A8; }
+.hg-legende-trait { width: 16px; height: 0; border-top: 2px solid #B5472F; display: inline-block; }
+.hg-barre-h { fill: #2F5D7C; }
+.hg-barre-f { fill: #B07A45; }
+.hg-age { font-size: 9px; fill: var(--ink); }
+.hg-pluie { fill: #4F86A8; }
+.hg-temp { fill: none; stroke: #B5472F; stroke-width: 1.8; }
+.hg-temp-point { fill: #B5472F; }
+.hg-temp-texte { fill: #B5472F; }
+.hg-mois-sec { fill: #F3D9B1; opacity: .7; }
+.hg-mois-choix { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0; }
+.hg-carte-fond { fill: #F4F1E4; }
+.hg-niveau { fill: none; stroke: #8A5A2B; stroke-width: 1; }
+.hg-niveau-texte { font-size: 8px; fill: #8A5A2B; }
+.hg-sommet { font-size: 9px; fill: var(--ink-strong); font-weight: 600; }
+.hg-ligne-ab { stroke: var(--ink-strong); stroke-width: 1.4; }
+.hg-ab { font-size: 11px; font-weight: 700; fill: var(--ink-strong); }
+.hg-marque { stroke: #B5472F; stroke-width: 2; }
+.hg-nord path { fill: var(--ink); }
+.hg-nord text { font-size: 9px; fill: var(--ink); }
+.hg-relief { fill: none; stroke: #8A5A2B; stroke-width: 2.2; }
+.hg-calculs { display: flex; flex-direction: column; gap: .75rem; margin: .75rem 0; }
+.hg-calcul { display: flex; flex-direction: column; gap: .2rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.hg-calcul.is-ok { border-color: var(--green); background: var(--green-tint); }
+.hg-calcul.is-faux { border-color: var(--orange); }
+.hg-calcul-label { font-weight: 600; color: var(--ink-strong); }
+.hg-calcul-champ { display: flex; align-items: center; gap: .5rem; margin-top: .3rem; }
+.hg-calcul-champ input { width: 9rem; font: inherit; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); font-variant-numeric: tabular-nums; }
+.hg-chantier { margin: 1rem 0; }
+.hg-chantier-progres { display: flex; gap: .3rem; margin-bottom: .75rem; }
+.hg-chantier-progres span { flex: 1; height: 4px; border-radius: 2px; background: var(--line); transition: background .3s; }
+.hg-chantier-progres span.fait { background: var(--green); }
+.hg-chantier-progres span.courant { background: var(--ochre); }
+.hg-chantier-titre { font-family: var(--font-title, inherit); font-size: 1.2rem; color: var(--ink-strong); margin: .15rem 0 .35rem; }
+.hg-chantier-consigne { margin: 0 0 .5rem; }
+.hg-pas-a-pas { margin: 1rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: .2rem .9rem; }
+.hg-pas-a-pas summary { cursor: pointer; font-weight: 600; padding: .55rem 0; color: var(--ink-strong); }
+.hg-vignette { flex-shrink: 0; fill: none; stroke: var(--muted); stroke-width: 1.3; margin-right: .2rem; }
+.hg-vignette .v-plein { fill: #8A5A2B; stroke: none; opacity: .85; }
+.hg-vignette .v-plein2 { fill: #2F5D7C; stroke: none; opacity: .8; }
+.hg-vignette .v-trait { stroke: #2F5D7C; stroke-width: 2; }
+.hg-vignette .v-trait2 { stroke: #B5472F; stroke-width: 1.6; }
+.hg-liste-graphiques .row { align-items: center; }
+.hg-tuile-graphiques { display: grid; margin: .75rem 0; }
