@@ -14,6 +14,7 @@ import { BlocFormationVue, FORMATION_HGC, FORMATION_HGD, FormationScreen, TuileF
 import type { BlocHG, EtapeAtelierHG, ExerciceHG, LeconHG, MethodeHG, QuestionHG } from "../data/hg-types";
 import { LECONS_HGD, PARTIES_HGD } from "../data/hg-dissertation";
 import { LECONS_HGC, PARTIES_HGC } from "../data/hg-commentaire";
+import { GRAPHIQUES_HG, GraphiqueHG } from "./HistoireGeoGraphiques";
 import { ATELIER_HGC, ATELIER_HGD, ERREURS_HG, EXERCICES_HG, FICHES_HG, GLOSSAIRE_HG, VERIFIER_HG } from "../data/hg";
 
 // Histoire-géographie (site d'essai) : deux méthodes, la dissertation (#/hgd/…) et le commentaire de document (#/hgc/…).
@@ -218,6 +219,21 @@ function ExercicesHG({ m }: { m: MethodeHG }) {
         <h1 class="page-title">Exercices de méthode</h1>
         <p class="lede">Corrigés tout de suite. Les questions changent d'ordre à chaque essai.</p>
       </header>
+      {m === "c" && <>
+        <h2 class="section-title">Graphiques et tableaux</h2>
+        <ol class="list">
+          {GRAPHIQUES_HG.map(g => (
+            <li key={g.id}>
+              <a class="row" href={`#/hgc/graphiques/${g.id}`}>
+                <span class="step-num" aria-hidden="true"><Icon name={g.id === "construire" ? "edit" : "bar_chart"} size={18} /></span>
+                <span class="row-body"><span class="row-title">{g.titre}</span><span class="meta">{g.detail}</span></span>
+                <Icon name="chevron_right" />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </>}
+      {m === "c" && <h2 class="section-title hg-titre-section">Questions de méthode</h2>}
       <ol class="list">
         {exercicesDe(m).map((e, k) => {
           const best = meilleurs[`${X.racine}:ex:${e.id}`];
@@ -368,6 +384,7 @@ export function HistoireGeoScreen({ path, params }: { path: string[]; params: UR
     case "cours": return id ? <LeconHGVue m={m} id={id} /> : <CoursHG m={m} />;
     case "exercices": return id ? <ExerciceHGVue m={m} id={id} /> : <ExercicesHG m={m} />;
     case "atelier": return <AtelierHG m={m} params={params} />;
+    case "graphiques": return <GraphiqueHG id={id ?? "tableau"} />;
     case "outils": return <OutilsHG m={m} vue={params.get("vue") ?? "fiches"} />;
     case "formation": return <FormationScreen path={path.slice(1)} params={params} programme={formation} />;
     default: return <AccueilHG m={m} />;
