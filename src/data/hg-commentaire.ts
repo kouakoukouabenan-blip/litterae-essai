@@ -14,13 +14,20 @@ export const PARTIES_HGC = [
 export const LECONS_HGC: LeconHG[] = [
   {
     id: "definition", m: "c", partie: "exercice", source: "II-1", titre: "Qu'est-ce que le commentaire de document ?",
-    essentiel: "Exploiter un document pour l'expliquer, en répondant à des questions.",
+    essentiel: "Huit habitudes qui font gagner des points.",
     blocs: [
-      { p: "Le commentaire de document est un **exercice dirigé**. Il consiste à **exploiter un document pour l'expliquer ou l'éclairer**." },
-      { p: "Le document est accompagné de **questions** auxquelles il faut répondre **directement et de façon précise**." },
-      { h: "Ce que le correcteur apprécie" },
-      { liste: ["ton **niveau de connaissance** ;", "ton **aptitude à analyser un document** ;", "ta **capacité de réflexion** ;", "ton **sens critique**."] },
-      { regle: "Dissertation : exercice rédigé. Commentaire de document : exercice dirigé, guidé par des questions." }
+      { etapes: [
+        ["Numérote le texte", "Tu retrouveras plus vite les passages."],
+        ["Lis plusieurs fois, questions comprises", "L'ordre des questions peut te guider."],
+        ["Souligne les mots importants", ""],
+        ["Réponds de préférence dans l'ordre", "Les questions s'enchaînent selon une logique."],
+        ["Sois précis et bref", "Explique les mots techniques et les allusions historiques ou géographiques."],
+        ["Rédige tes réponses en entier", "Avec des mots de liaison."],
+        ["Saute deux lignes entre les réponses", ""],
+        ["Écris le numéro de la question avant ta réponse", ""]
+      ] },
+      { regle: "L'ordre des questions est un guide : il suit la logique du document." },
+      { valider: "« Tu retrouveras plus vite les passages » est un ajout. « Numéroter le texte » : les lignes, les paragraphes, ou les deux ? (question posée au professeur)" }
     ],
     quiz: [
       { q: "Le commentaire de document est un exercice :", choix: ["Dirigé", "Rédigé libre", "Oral"], pourquoi: "« Le commentaire de document est un exercice dirigé. »" },
@@ -30,12 +37,13 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "trois-questions", m: "c", partie: "exercice", source: "II-2 et tableau récapitulatif", titre: "Les trois types de questions",
-    essentiel: "Question introductive, questions de compréhension, question d'ouverture.",
+    essentiel: "Présenter, comprendre, ouvrir.",
     blocs: [
+      { p: "Les questions d'un commentaire de document sont de **trois sortes**, et elles arrivent en général dans cet ordre :" },
       { etapes: [
-        ["La question introductive", "Elle porte sur la **présentation du document**."],
-        ["Les questions de compréhension", "Elles **clarifient les thèmes et les allusions** du passage."],
-        ["La question d'ouverture", "Elle permet de **conclure** en montrant **l'intérêt et l'apport** du document."]
+        ["La question introductive", "Elle te fait **présenter le document**."],
+        ["Les questions de compréhension", "Elles t'aident à **éclaircir les thèmes et les allusions** du texte."],
+        ["La question d'ouverture", "Elle te fait **conclure** en montrant **ce que le document apporte**."]
       ] },
       { regle: "Présenter, comprendre, ouvrir." }
     ],
@@ -47,11 +55,12 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "sept-elements", m: "c", partie: "introductive", source: "II-2-a et NB", titre: "Les 7 éléments de la présentation",
-    essentiel: "Nature, origine, destinataire, date, auteur, contexte historique, idée générale.",
+    essentiel: "Les sept points qui permettent de présenter un document.",
     blocs: [
-      { etapes: [["La nature", "Quel type de document ?"], ["L'origine", "La source."], ["Le destinataire", "À qui ?"], ["La date", "Quand ?"], ["L'auteur", "Qui ?"], ["Le contexte historique", "Dans quelles circonstances ?"], ["L'idée générale", "De quoi parle-t-il ?"]] },
-      { p: "**Attention :** la question introductive peut porter sur **un seul** ou sur **plusieurs** de ces éléments." },
-      { regle: "Tu ne donnes que les éléments que la question demande." },
+      { p: "Pour présenter un document, tu peux donner sept éléments :" },
+      { etapes: [["La nature", "Quel type de document ?"], ["L'origine", "D'où vient-il ?"], ["Le destinataire", "À qui s'adresse-t-il ?"], ["La date", "Quand ?"], ["L'auteur", "Qui l'a écrit ?"], ["Le contexte historique", "Dans quelles circonstances ?"], ["L'idée générale", "De quoi parle-t-il ?"]] },
+      { p: "**Attention :** la question introductive ne demande pas toujours tout. Elle peut porter sur **un seul** de ces éléments ou sur **plusieurs**. Lis-la bien." },
+      { regle: "Donne seulement les éléments que la question demande." },
       { valider: "Cette phrase « À retenir » est une déduction du NB." }
     ],
     quiz: [
@@ -62,10 +71,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "nature", m: "c", partie: "introductive", source: "II-2-a et tableau récapitulatif", titre: "La nature du document",
-    essentiel: "Dire dans quelle catégorie se range le document.",
+    essentiel: "Dire de quel type de document il s'agit.",
     blocs: [
-      { p: "Donner la nature, c'est **classer le document** dans une de ces rubriques : **discours, récit, article de journal, extrait d'ouvrage historique, carte, photo, série statistique**… ou encore une **lettre**." },
-      { p: "Pour la trouver, appuie-toi **sur la source et sur le style** du document." },
+      { p: "Donner la nature d'un document, c'est dire **à quelle famille il appartient** : un discours, un récit, un article de journal, un extrait d'ouvrage historique, une lettre, une carte, une photo, une série statistique…" },
+      { p: "Pour la trouver, observe **la source** (d'où vient le document) et **le style** (la façon dont il est écrit)." },
       { regle: "Nature : « c'est un discours », « une lettre », « un article de journal », « une carte »…" }
     ],
     quiz: [
@@ -76,9 +85,9 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "origine", m: "c", partie: "introductive", source: "II-2-a", titre: "L'origine (la source)",
-    essentiel: "De quel ouvrage le texte est-il extrait ?",
+    essentiel: "De quel ouvrage le document est-il tiré ?",
     blocs: [
-      { p: "Donner l'origine, c'est dire **de quel ouvrage le texte étudié est extrait**. Autrement dit : **quelle est la source** du document ?" },
+      { p: "Donner l'origine, c'est dire **d'où vient le texte** : de quel ouvrage il est extrait. On parle aussi de **la source** du document." },
       { regle: "Origine = source = d'où vient le document." },
       { valider: "Faut-il ajouter : « elle se lit en général sous le document » ?" }
     ],
@@ -92,7 +101,7 @@ export const LECONS_HGC: LeconHG[] = [
     id: "destinataire-date", m: "c", partie: "introductive", source: "II-2-a", titre: "Le destinataire et la date",
     essentiel: "À qui s'adresse le document, et quand.",
     blocs: [
-      { def: [["Le destinataire", "Celui ou ceux **à qui est destiné** le document."], ["La date", "La date de **déroulement des événements** racontés dans le texte, **ou** la date de **parution** du texte."]] },
+      { def: [["Le destinataire", "La personne ou le groupe **à qui le document s'adresse**."], ["La date", "Elle peut être celle **des événements racontés**, ou celle **de la parution** du texte."]] },
       { regle: "Deux dates possibles : celle des événements, celle de la parution." },
       { valider: "Faut-il conseiller de préciser laquelle des deux dates on donne ? (question posée au professeur)" }
     ],
@@ -104,11 +113,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "auteur", m: "c", partie: "introductive", source: "II-2-a", titre: "L'auteur",
-    essentiel: "Le présenter brièvement : seulement ce qui aide à comprendre le document.",
+    essentiel: "Le présenter en peu de mots, avec ce qui aide à comprendre.",
     blocs: [
-      { p: "Présente **brièvement** l'auteur :" },
-      { liste: ["sa **date de naissance**, et sa **date de décès** s'il ne vit plus ;", "sa **fonction** ;", "le **rôle qu'il a joué dans l'histoire**."] },
-      { p: "Ne retiens que **les renseignements qui aident à comprendre les faits évoqués** dans le document." },
+      { p: "Présente l'auteur **en quelques lignes** : ses dates (naissance, et décès s'il n'est plus en vie), **sa fonction** et **le rôle qu'il a joué dans l'histoire**." },
+      { p: "Ne raconte pas toute sa vie. Garde seulement **ce qui aide à comprendre les faits** dont parle le document." },
       { regle: "Bref et utile." }
     ],
     quiz: [
@@ -119,11 +127,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "contexte", m: "c", partie: "introductive", source: "II-2-a et tableau récapitulatif", titre: "Le contexte historique",
-    essentiel: "Les circonstances qui ont conduit à l'événement du document.",
+    essentiel: "Ce qui s'est passé avant, et qui explique le document.",
     blocs: [
-      { p: "Le contexte historique **retranscrit les circonstances à la suite desquelles on est arrivé à l'événement** décrit dans le document." },
-      { h: "Pour le situer, évoque" },
-      { liste: ["**l'ambiance générale** qui a prévalu à l'existence du fait étudié ;", "**les événements dont découle** le fait étudié."] },
+      { p: "Le contexte historique, ce sont **les circonstances qui ont conduit** à l'événement dont parle le document." },
+      { p: "Pour le présenter, décris **l'ambiance générale de l'époque** et **les événements qui ont amené** le fait étudié." },
       { regle: "Le contexte, c'est ce qui s'est passé avant et autour, et qui explique le document." },
       { valider: "Formulation simplifiée de la phrase « À retenir »." }
     ],
@@ -135,9 +142,9 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "idee-generale", m: "c", partie: "introductive", source: "II-2-a et tableau récapitulatif", titre: "L'idée générale",
-    essentiel: "Dire de quoi parle le document : son idée maîtresse.",
+    essentiel: "Dire, en une idée, de quoi parle le document.",
     blocs: [
-      { p: "L'idée générale est **l'idée maîtresse du document**. À la consigne « Dégagez l'idée générale », tu dois **dire ce dont parle le texte**." },
+      { p: "L'idée générale, c'est **l'idée principale du document**. Quand on te demande de la dégager, dis simplement **de quoi parle le texte**." },
       { regle: "Une seule idée : ce dont parle le texte." },
       { valider: "Faut-il l'écrire en une seule phrase ? (question posée au professeur)" }
     ],
@@ -149,10 +156,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "presenter", m: "c", partie: "introductive", source: "Tableau récapitulatif", titre: "« Présentez le document »",
-    essentiel: "Tous les éléments, dans un texte suivi.",
+    essentiel: "Tous les éléments, dans un paragraphe suivi.",
     blocs: [
-      { p: "Quand on te demande **« Présentez le document »**, tu dois, **dans un discours cohérent et soudé**, parler :" },
-      { liste: ["de **l'auteur** ;", "de la **nature** du texte ;", "de son **origine** ;", "du **contexte historique** ;", "de l'**idée générale**."] },
+      { p: "Quand la consigne dit **« Présentez le document »**, tu dois tout réunir **dans un paragraphe bien enchaîné** : l'auteur, la nature du texte, son origine, le contexte historique et l'idée générale." },
+      { p: "Pas de liste à tirets : les éléments s'enchaînent comme dans un petit texte." },
       { regle: "« Présentez » : un paragraphe suivi, pas une liste." },
       { completer: "Un exemple de présentation rédigée « en discours cohérent et soudé », sur un vrai document." }
     ],
@@ -164,10 +171,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "relever", m: "c", partie: "comprehension", source: "II-2-b et tableau récapitulatif", titre: "La question de compréhension et « Relevez »",
-    essentiel: "Clarifier les thèmes et allusions ; relever sans tout recopier.",
+    essentiel: "Dire l'essentiel, sans recopier le texte.",
     blocs: [
-      { p: "La question de compréhension **clarifie les thèmes et les allusions** du passage choisi." },
-      { p: "À la consigne **« Relevez dans le texte… »**, dis **l'essentiel de l'idée exprimée par l'auteur, sans recopier toute une partie du texte**." },
+      { p: "Les questions de compréhension servent à **éclaircir les thèmes et les allusions** du texte." },
+      { p: "Quand on te dit **« Relevez dans le texte… »**, ne recopie pas des paragraphes entiers. Donne **l'essentiel de l'idée de l'auteur**, en peu de mots." },
       { regle: "Relever, ce n'est pas recopier un paragraphe entier." }
     ],
     quiz: [
@@ -178,11 +185,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "expliquer", m: "c", partie: "comprehension", source: "II-2-b et tableau récapitulatif", titre: "Expliquer un passage",
-    essentiel: "Faire comprendre le passage : les non-dits et les preuves.",
+    essentiel: "Faire comprendre le passage : ce qu'il sous-entend, et les preuves.",
     blocs: [
-      { p: "**Expliquer un passage**, c'est **le faire comprendre** :" },
-      { liste: ["en faisant ressortir **les non-dits** ;", "en apportant **les preuves des affirmations de l'auteur**."] },
-      { p: "Il s'agit d'**éclairer** certaines expressions ou certains passages du texte." },
+      { p: "**Expliquer un passage**, c'est **le rendre clair** pour le lecteur. Pour cela :" },
+      { liste: ["fais ressortir **ce que l'auteur sous-entend** sans le dire ;", "apporte **des preuves** de ce qu'il affirme."] },
       { regle: "Expliquer : dire ce que le passage veut dire, même ce qu'il ne dit pas clairement, et le prouver." }
     ],
     quiz: [
@@ -193,9 +199,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "commenter", m: "c", partie: "comprehension", source: "II-2-b et tableau récapitulatif", titre: "Commenter un passage",
-    essentiel: "Expliquer, puis juger les limites des propos de l'auteur.",
+    essentiel: "Expliquer, puis juger.",
     blocs: [
-      { etapes: [["Expliquer", "Éclairer les expressions ou le passage."], ["Juger", "Relever, par un **jugement raisonné**, **les limites des propos de l'auteur**."]] },
+      { p: "**Commenter**, c'est aller un pas plus loin qu'expliquer :" },
+      { etapes: [["D'abord, explique", "Éclaire le passage ou l'expression."], ["Puis, juge", "Montre, par un **raisonnement**, **les limites** de ce que dit l'auteur."]] },
       { regle: "Commenter = expliquer + jugement critique." }
     ],
     quiz: [
@@ -206,10 +213,10 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "discuter", m: "c", partie: "comprehension", source: "II-2-b", titre: "Discuter ou critiquer",
-    essentiel: "Examiner une idée : le pour et le contre.",
+    essentiel: "Peser le pour et le contre.",
     blocs: [
-      { p: "**Discuter ou critiquer**, c'est **examiner une idée, une opinion** :" },
-      { liste: ["en étudiant **le pour et le contre** ;", "ou en relevant **les aspects pertinents et les limites**."] },
+      { p: "**Discuter** ou **critiquer** une idée, c'est l'examiner honnêtement :" },
+      { liste: ["en étudiant **le pour et le contre** ;", "ou en montrant **ce qui est juste et ce qui a des limites**."] },
       { regle: "Discuter : le pour ET le contre." }
     ],
     quiz: [
@@ -220,14 +227,15 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "portee-interet", m: "c", partie: "ouverture", source: "II-2-c et tableau récapitulatif", titre: "La question d'ouverture",
-    essentiel: "Montrer la portée et l'intérêt du document.",
+    essentiel: "Montrer ce que le document a changé, et ce qu'il t'apprend.",
     blocs: [
-      { def: [["La portée du document", "**L'impact des faits rapportés** sur la suite de l'histoire."], ["L'intérêt du document", "La **position** que le document nous permet de prendre dans le débat qu'il aborde."]] },
-      { h: "Formulations fréquentes" },
+      { p: "La question d'ouverture sert à **conclure** : elle te fait montrer ce que le document apporte. Deux notions t'y aident :" },
+      { def: [["La portée", "**Ce que les faits racontés ont changé** dans la suite de l'histoire."], ["L'intérêt", "**La position** que le document te permet de prendre dans le débat qu'il soulève."]] },
+      { h: "Comment on te la pose souvent" },
       { def: [
-        ["« Que penses-tu… ? », « Es-tu d'accord avec… ? », « Partages-tu l'opinion… ? »", "Prendre position dans le débat."],
-        ["« Quelles solutions… ? »", "Faire référence à ton **cours** et à tes **connaissances personnelles**."],
-        ["« Quelle est la portée historique… ? »", "**Relater l'événement immédiat ou lointain** résultant du fait évoqué."]
+        ["« Que penses-tu… ? », « Es-tu d'accord avec… ? », « Partages-tu l'opinion… ? »", "Donne ta position dans le débat."],
+        ["« Quelles solutions… ? »", "Appuie-toi sur **ton cours** et sur **tes connaissances**."],
+        ["« Quelle est la portée historique… ? »", "Raconte **ce qui a suivi**, tout de suite ou plus tard, à cause du fait étudié."]
       ] },
       { regle: "Portée : ce qui s'est passé après, à cause des faits. Intérêt : ta position dans le débat." }
     ],
@@ -270,12 +278,13 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "description", m: "c", partie: "graphiques", source: "II-3", titre: "Commenter un graphique (1) : décrire",
-    essentiel: "L'ampleur, la tendance générale, les ruptures.",
+    essentiel: "D'abord, dire ce que tu vois.",
     blocs: [
-      { p: "Le commentaire d'un graphique se fait en **deux étapes** : **la description**, puis **l'explication**." },
-      { h: "La description montre" },
-      { liste: ["**l'ampleur** du phénomène ;", "**la tendance générale** ;", "**les différentes ruptures**."] },
-      { regle: "Décrire : ampleur, tendance générale, ruptures." }
+      { p: "On commente un graphique en **deux temps** : on le **décrit**, puis on l'**explique**." },
+      { h: "Décrire, c'est montrer" },
+      { liste: ["**l'ampleur** du phénomène : est-il important ou faible ?", "**la tendance générale** : dans quel sens va-t-il dans l'ensemble ?", "**les ruptures** : à quels moments les choses changent-elles ?"] },
+      { regle: "Décrire : ampleur, tendance générale, ruptures." },
+      { valider: "Les petites questions après chaque point sont un ajout pour aider l'élève." }
     ],
     quiz: [
       { q: "Combien d'étapes compte le commentaire d'un graphique ?", choix: ["2", "1", "3"], pourquoi: "La description, puis l'explication." },
@@ -285,9 +294,9 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "ligne-total", m: "c", partie: "graphiques", source: "NB de II-3", titre: "Le tableau statistique : la ligne total",
-    essentiel: "La tendance générale se lit sur la ligne total.",
+    essentiel: "Dans un tableau, la tendance se lit sur la ligne total.",
     blocs: [
-      { p: "Dans un **tableau statistique**, **la tendance générale** est donnée par **la ligne totale**." },
+      { p: "Dans un **tableau statistique**, ne te perds pas dans tous les chiffres : **la tendance générale** se lit sur **la ligne total**." },
       { regle: "Pour la tendance générale d'un tableau, regarde d'abord la ligne total." }
     ],
     quiz: [
@@ -298,9 +307,9 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "explication", m: "c", partie: "graphiques", source: "II-3", titre: "Commenter un graphique (2) : expliquer",
-    essentiel: "Expliquer ce que tu as observé par des événements historiques, géographiques, économiques…",
+    essentiel: "Ensuite, dire pourquoi.",
     blocs: [
-      { p: "**L'explication** consiste à expliquer **les phénomènes observés** dans la description **en fonction des événements historiques, géographiques, économiques**, etc." },
+      { p: "Après avoir décrit, tu **expliques** ce que tu as observé : pourquoi ça monte, pourquoi ça baisse, pourquoi ça change à tel moment. Tu t'appuies pour cela sur **des événements historiques, géographiques, économiques**…" },
       { regle: "D'abord ce que tu vois (description), ensuite pourquoi (explication)." },
       { valider: "L'ordre description puis explication est-il obligatoire ? (question posée au professeur)" }
     ],
@@ -314,7 +323,7 @@ export const LECONS_HGC: LeconHG[] = [
     id: "carte", m: "c", partie: "graphiques", source: "Titre de II-3", titre: "Le commentaire de carte",
     essentiel: "Méthode à fournir par le professeur.",
     blocs: [
-      { p: "Le document du professeur cite la **carte** parmi les documents à commenter, mais ne détaille pas de méthode propre à la carte. Nous n'avons rien écrit à sa place." },
+      { p: "Le document du professeur cite la **carte** parmi les documents à commenter, mais ne donne pas de méthode propre à la carte. Nous n'avons rien écrit à sa place." },
       { completer: "La méthode du commentaire de carte : mêmes étapes (description puis explication) ? Lecture du titre, de la légende, de l'échelle, de l'orientation ?" }
     ],
     quiz: []

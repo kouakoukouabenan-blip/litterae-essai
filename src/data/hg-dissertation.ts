@@ -11,13 +11,13 @@ export const PARTIES_HGD = [
 export const LECONS_HGD: LeconHG[] = [
   {
     id: "definition", m: "d", partie: "structure", source: "Introduction et I", titre: "Qu'est-ce qu'une dissertation en histoire-géographie ?",
-    essentiel: "Organiser avec méthode ce que tu sais sur un sujet.",
+    essentiel: "Organiser ce que tu sais pour répondre à une question.",
     blocs: [
-      { p: "À partir de la classe de seconde, l'évaluation en histoire-géographie porte sur plusieurs types d'exercices, dont **la dissertation** et **le commentaire de document**. Ils ont chacun leur démarche." },
-      { p: "La dissertation est un **exercice rédigé**. Elle consiste à **organiser avec méthode des connaissances** sur un sujet donné. Elle mesure ta **capacité de réflexion** et ta capacité à **construire ta pensée**." },
-      { h: "Pour la réussir, il te faut" },
-      { liste: ["une parfaite **connaissance des leçons** ;", "une solide **culture générale** ;", "la maîtrise de la **technique de rédaction**."] },
-      { regle: "Savoir ses leçons ne suffit pas : il faut aussi les organiser et bien rédiger." }
+      { p: "À partir de la seconde, on t'évalue en histoire-géographie surtout de deux façons : **la dissertation** et **le commentaire de document**. Chacune a sa propre démarche : on ne les traite pas de la même manière." },
+      { p: "Dans une dissertation, on ne te demande pas de réciter ta leçon. On te demande d'**organiser tes connaissances avec méthode** pour traiter un sujet. Le correcteur regarde surtout ta **capacité à réfléchir** et à **construire ta pensée**." },
+      { h: "Trois choses pour la réussir" },
+      { liste: ["**bien connaître tes leçons** : c'est la matière de ta copie ;", "avoir **une bonne culture générale** ;", "**savoir rédiger** : présenter tes idées dans un ordre clair."] },
+      { regle: "Connaître ses leçons ne suffit pas : il faut aussi les organiser et bien les rédiger." }
     ],
     quiz: [
       { q: "La dissertation consiste à :", choix: ["Organiser avec méthode des connaissances sur un sujet", "Recopier sa leçon", "Répondre à des questions sur un document"], pourquoi: "C'est la définition du cours. Répondre à des questions sur un document, c'est le commentaire de document." },
@@ -29,8 +29,8 @@ export const LECONS_HGD: LeconHG[] = [
     id: "trois-parties", m: "d", partie: "structure", source: "I-1", titre: "Les trois grandes parties",
     essentiel: "Introduction, développement, conclusion.",
     blocs: [
-      { p: "Toute dissertation comprend **trois grandes parties** :" },
-      { etapes: [["L'introduction", "Le point de départ."], ["Le développement", "Aussi appelé **corps du devoir**."], ["La conclusion", "La fin du devoir."]] },
+      { p: "Toute dissertation se construit en **trois grandes parties**, toujours dans le même ordre :" },
+      { etapes: [["L'introduction", "Tu présentes le sujet et la question à laquelle tu vas répondre."], ["Le développement", "On l'appelle aussi **le corps du devoir** : c'est là que tu démontres."], ["La conclusion", "Tu fais le point et tu réponds à la question posée."]] },
       { regle: "I – D – C : Introduction, Développement, Conclusion." },
       { valider: "Le moyen de retenir « I – D – C » est un ajout." }
     ],
@@ -42,15 +42,15 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "intro-presentation", m: "d", partie: "structure", source: "I-1-a", titre: "L'introduction (1) : présenter le sujet",
-    essentiel: "L'introduction a 3 parties ; la première présente le sujet.",
+    essentiel: "Situer le sujet, puis montrer que tu l'as compris.",
     blocs: [
-      { p: "L'introduction est **le point de départ de l'argumentation**. Elle comporte **3 parties** : la présentation du sujet, la problématique, l'annonce du plan." },
-      { h: "La présentation du sujet" },
-      { etapes: [
-        ["Situer le sujet dans le temps et/ou dans l'espace", "En **histoire**, cela revient à donner son **contexte historique**. En **géographie**, il faut insister sur le **cadre spatial**."],
-        ["Montrer que tu as compris le sujet", "Précise le **sens de certains termes** du sujet et le **choix des bornes chronologiques**."]
-      ] },
-      { regle: "Situer (temps et/ou espace), puis montrer que tu as compris (sens des mots, bornes chronologiques)." },
+      { p: "L'introduction est **le point de départ de ta réflexion**. Elle se fait en **trois temps** : tu présentes le sujet, tu poses la problématique, puis tu annonces ton plan. Commençons par la présentation." },
+      { h: "D'abord, situe le sujet" },
+      { p: "Place le sujet **dans le temps et/ou dans l'espace**. En **histoire**, cela veut dire donner son **contexte historique**. En **géographie**, mets surtout en avant le **cadre spatial** : de quel espace parle-t-on ?" },
+      { h: "Ensuite, montre que tu l'as compris" },
+      { p: "Explique **le sens des mots importants** du sujet, et précise **les bornes chronologiques** : les dates de début et de fin que tu as retenues, et pourquoi." },
+      { regle: "Situer le sujet (temps et/ou espace), puis montrer que tu l'as compris (sens des mots, bornes chronologiques)." },
+      { valider: "« Les dates de début et de fin que tu as retenues, et pourquoi » explique « le choix des bornes chronologiques »." },
       { completer: "Un exemple de présentation du sujet rédigée, sur un vrai sujet." }
     ],
     quiz: [
@@ -61,11 +61,11 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "amener", m: "d", partie: "structure", source: "NB de I-1-a", titre: "L'introduction (2) : amener le sujet",
-    essentiel: "La présentation doit conduire à la problématique.",
+    essentiel: "Ta présentation doit conduire tout naturellement à ta question.",
     blocs: [
-      { p: "**Amener le sujet**, c'est **établir une relation entre la présentation et la problématique** qui va être posée." },
-      { p: "Ta présentation n'est donc pas un bloc à part : elle prépare la question que tu poses juste après." },
-      { regle: "Ta présentation doit mener à ta problématique." }
+      { p: "Ta présentation ne doit pas rester isolée. Elle doit **préparer la problématique** que tu poses juste après : c'est ce qu'on appelle **amener le sujet**." },
+      { p: "Concrètement, la fin de ta présentation fait le lien avec ta question. Le correcteur doit sentir que la problématique arrive naturellement, et non par surprise." },
+      { regle: "Amener le sujet, c'est relier la présentation à la problématique." }
     ],
     quiz: [
       { q: "« Amener le sujet », c'est :", choix: ["Établir une relation entre la présentation et la problématique", "Recopier le sujet", "Annoncer les parties"], pourquoi: "C'est la définition donnée dans le NB du cours." },
@@ -77,9 +77,9 @@ export const LECONS_HGD: LeconHG[] = [
     id: "problematique", m: "d", partie: "structure", source: "I-1-a et I-3-b", titre: "L'introduction (3) : la problématique",
     essentiel: "La question essentielle que pose le sujet.",
     blocs: [
-      { p: "La **deuxième partie** de l'introduction est la **problématique** : **la question essentielle soulevée par le sujet**." },
-      { p: "Dégager la problématique, c'est **exposer le problème, la question contenue dans le sujet**. Toute la dissertation sert à y répondre, et la conclusion y apporte **une réponse**." },
-      { regle: "Problématique = LA question du sujet. La conclusion y répond." },
+      { p: "Après la présentation vient **la problématique**. C'est **la question essentielle que soulève le sujet** : le problème qu'il te demande de résoudre." },
+      { p: "Pour la trouver, demande-toi : « Au fond, quel est le problème posé ici ? » Toute ta dissertation sert à y répondre, et ta conclusion donnera **la réponse**." },
+      { regle: "La problématique est LA question du sujet. La conclusion y répond." },
       { valider: "Faut-il l'écrire sous forme de question ? Une ou plusieurs questions ? (question posée au professeur)" }
     ],
     quiz: [
@@ -90,10 +90,10 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "annonce-plan", m: "d", partie: "structure", source: "I-1-a", titre: "L'introduction (4) : l'annonce du plan",
-    essentiel: "Annoncer les grandes idées du développement.",
+    essentiel: "Dire au correcteur par où tu vas passer.",
     blocs: [
-      { p: "La **troisième partie** de l'introduction est **l'annonce du plan**. Le plan montre **la démarche à suivre pour répondre à la problématique**." },
-      { p: "L'annoncer, c'est présenter **les principales idées** autour desquelles ton développement sera organisé." },
+      { p: "L'introduction se termine par **l'annonce du plan**. Le plan, c'est **le chemin que tu vas suivre pour répondre à la problématique**." },
+      { p: "Annoncer le plan, c'est donner en quelques mots **les grandes idées** de ton développement. Ainsi, le correcteur sait d'avance où tu l'emmènes." },
       { regle: "L'introduction : présentation du sujet, puis problématique, puis annonce du plan." }
     ],
     quiz: [
@@ -104,16 +104,16 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "developpement", m: "d", partie: "structure", source: "I-1-b", titre: "Le développement : 2 ou 3 parties",
-    essentiel: "2 parties au minimum, 3 au maximum, chacune bien construite.",
+    essentiel: "Deux ou trois parties, chacune bien construite.",
     blocs: [
-      { p: "Le développement (ou **corps du devoir**) a **deux parties minimum ou trois parties maximum**, organisées autour des **idées principales du plan**." },
-      { h: "Chaque partie comporte" },
+      { p: "Le développement, ou **corps du devoir**, compte **deux ou trois parties**, jamais moins, jamais plus. Chacune correspond à une **grande idée de ton plan**." },
+      { h: "Chaque partie se construit ainsi" },
       { etapes: [
         ["Une phrase introductive", "Elle annonce l'idée de la partie."],
-        ["Des sous-parties", "Elles expliquent l'idée contenue dans la phrase introductive."],
-        ["Une transition", "Une **conclusion partielle** et une **ouverture sur la partie suivante**."]
+        ["Des sous-parties", "Elles expliquent et développent cette idée."],
+        ["Une transition", "Elle **résume ce que tu viens de montrer** (conclusion partielle) et **annonce la partie suivante**."]
       ] },
-      { regle: "Chaque partie = phrase introductive + sous-parties + transition." },
+      { regle: "Chaque partie : phrase introductive, sous-parties, transition." },
       { completer: "Un exemple de transition rédigée." }
     ],
     quiz: [
@@ -124,10 +124,10 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "sous-parties", m: "d", partie: "structure", source: "I-1-b", titre: "Les sous-parties : des paragraphes argumentés",
-    essentiel: "Chaque sous-partie est rédigée en paragraphes argumentés.",
+    essentiel: "Chaque sous-partie est un vrai paragraphe qui explique.",
     blocs: [
-      { p: "Chaque **sous-partie** est présentée sous forme de **paragraphes argumentés**. Elle peut aborder **une ou plusieurs idées**." },
-      { p: "Les sous-parties servent à **expliquer l'idée** annoncée dans la phrase introductive de la partie." },
+      { p: "Les sous-parties servent à **expliquer l'idée** annoncée dans la phrase introductive. Chacune est rédigée sous forme de **paragraphes argumentés** : des phrases complètes qui expliquent et justifient." },
+      { p: "Une sous-partie peut développer **une seule idée ou plusieurs**." },
       { regle: "Des paragraphes qui expliquent et argumentent, pas une liste." },
       { valider: "« Pas une liste » est une déduction de « paragraphes argumentés »." }
     ],
@@ -139,13 +139,13 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "conclusion", m: "d", partie: "structure", source: "I-1-c", titre: "La conclusion",
-    essentiel: "Bilan, réponse à la problématique, ouverture.",
+    essentiel: "Faire le point, répondre, puis élargir.",
     blocs: [
-      { p: "La conclusion comprend **trois éléments** :" },
+      { p: "La conclusion referme ta dissertation en **trois temps** :" },
       { etapes: [
-        ["Le bilan", "Le rappel des points forts de ta démonstration."],
-        ["La réponse à la problématique", "Celle posée dans l'introduction."],
-        ["L'ouverture", "L'élargissement de la réflexion, **en rapport avec la problématique**."]
+        ["Le bilan", "Tu rappelles les points forts de ta démonstration."],
+        ["La réponse", "Tu réponds clairement à la problématique posée dans l'introduction."],
+        ["L'ouverture", "Tu élargis la réflexion, **toujours en lien avec la problématique**."]
       ] },
       { regle: "Bilan, réponse, ouverture." },
       { completer: "Un exemple de conclusion rédigée." }
@@ -158,11 +158,11 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "copie", m: "d", partie: "structure", source: "NB de I-1-c et I-3-c", titre: "Présenter sa copie",
-    essentiel: "2 lignes entre les grandes parties, 1 ligne entre les parties du développement.",
+    essentiel: "Une copie aérée se lit mieux.",
     blocs: [
-      { p: "Sur la feuille de copie :" },
+      { p: "Sur ta feuille, le correcteur doit voir d'un coup d'œil où commence et où finit chaque partie. Pour cela :" },
       { liste: ["**saute deux lignes** entre l'introduction, le développement et la conclusion ;", "**saute une ligne** entre les parties du développement."] },
-      { p: "Le texte doit être **aéré**, et les parties reliées par des **phrases de transition**." },
+      { p: "Relie tes parties par des **phrases de transition** et garde un texte **aéré**." },
       { regle: "2 lignes entre les grandes parties ; 1 ligne entre les parties du développement." }
     ],
     quiz: [
@@ -173,11 +173,11 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "choisir-plan", m: "d", partie: "plans", source: "I-2", titre: "Choisir son plan",
-    essentiel: "Il n'y a pas de plan passe-partout : le plan dépend du sujet.",
+    essentiel: "Pas de plan passe-partout : c'est le sujet qui décide.",
     blocs: [
-      { p: "Le plan indique **la démarche intellectuelle** à suivre pour répondre au sujet. **Il n'y a pas de plan standard ou passe-partout** : **le plan reste fonction du sujet**." },
-      { h: "Les plans possibles" },
-      { def: [["Dialectique", "Thèse, puis antithèse."], ["Thématique (inventaire)", "Classer ses connaissances par thème."], ["Chronologique (évolutif)", "Suivre une évolution dans le temps."], ["Comparatif", "Ressemblances et différences."]] },
+      { p: "Le plan, c'est **le chemin de ta réflexion** pour répondre au sujet. Il n'existe **pas de plan qui marche pour tous les sujets** : c'est toujours **le sujet qui décide**." },
+      { h: "Quatre plans possibles" },
+      { def: [["Dialectique", "Thèse, puis antithèse."], ["Thématique (inventaire)", "Tes connaissances classées par thème."], ["Chronologique (évolutif)", "Une évolution suivie dans le temps."], ["Comparatif", "Ressemblances et différences."]] },
       { regle: "Lis bien le sujet avant de choisir ton plan." }
     ],
     quiz: [
@@ -188,10 +188,10 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "plan-dialectique", m: "d", partie: "plans", source: "I-2-a", titre: "Le plan dialectique",
-    essentiel: "Thèse, puis antithèse.",
+    essentiel: "Présenter une thèse, puis s'y opposer.",
     blocs: [
-      { p: "C'est le plan **thèse-antithèse** :" },
-      { etapes: [["1re partie", "Tu développes **la thèse de l'auteur**."], ["2e partie", "Tu **t'opposes** à la thèse de l'auteur : c'est l'**antithèse**."]] },
+      { p: "Le plan dialectique, c'est le plan **thèse-antithèse**. Il avance en deux temps :" },
+      { etapes: [["1re partie : la thèse", "Tu développes **la thèse de l'auteur**."], ["2e partie : l'antithèse", "Tu **t'opposes** à cette thèse."]] },
       { regle: "Thèse, puis antithèse." },
       { valider: "Le document ne parle pas d'une 3e partie (synthèse). Faut-il en faire une ? (question posée au professeur)" }
     ],
@@ -203,10 +203,11 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "plan-thematique", m: "d", partie: "plans", source: "I-2-b", titre: "Le plan thématique (ou inventaire)",
-    essentiel: "Étudier un sujet en profondeur, classé par thèmes.",
+    essentiel: "Étudier un sujet en profondeur, thème par thème.",
     blocs: [
-      { p: "Il est aussi appelé **plan inventaire** ou **plan tableau**. Il permet d'**étudier de manière approfondie** un événement, un fait, une question, etc." },
-      { etapes: [["Relever", "Toutes les connaissances dont tu disposes sur le sujet."], ["Trier", "Garder ce qui sert."], ["Classer", "Ordonner, classer par thème."]] },
+      { p: "On l'appelle aussi **plan inventaire** ou **plan tableau**. Il sert à **étudier en profondeur** un événement, un fait ou une question." },
+      { h: "Comment le construire" },
+      { etapes: [["Relève", "Note tout ce que tu sais sur le sujet."], ["Trie", "Garde ce qui sert vraiment."], ["Classe", "Range tes connaissances par thème."]] },
       { regle: "Relever, trier, classer par thème." }
     ],
     quiz: [
@@ -217,9 +218,10 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "plan-chronologique", m: "d", partie: "plans", source: "I-2-c", titre: "Le plan chronologique (ou évolutif)",
-    essentiel: "Pour les sujets qui parlent d'évolution dans le temps.",
+    essentiel: "Suivre une évolution dans le temps.",
     blocs: [
-      { p: "Ce plan s'applique à **tous les sujets qui se rapportent à des évolutions**, au **déroulement chronologique des faits**." },
+      { p: "Quand le sujet porte sur **une évolution** ou sur **le déroulement des faits dans le temps**, pense au plan chronologique, qu'on appelle aussi **plan évolutif**." },
+      { p: "Tu suis alors l'ordre dans lequel les faits se sont succédé." },
       { regle: "Le sujet parle d'une évolution, d'un déroulement : pense au plan chronologique." }
     ],
     quiz: [
@@ -230,11 +232,11 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "plan-comparatif", m: "d", partie: "plans", source: "I-2-d", titre: "Le plan comparatif",
-    essentiel: "Ressemblances et différences.",
+    essentiel: "Mettre en regard ressemblances et différences.",
     blocs: [
-      { p: "Ce plan fait ressortir :" },
-      { liste: ["les **ressemblances** (les points communs) ;", "les **différences** (les points de divergence, d'opposition)."] },
-      { p: "Il met en lumière, dans l'analyse, **les contrastes**." },
+      { p: "Le plan comparatif met deux réalités face à face. Il fait ressortir :" },
+      { liste: ["les **ressemblances**, c'est-à-dire les points communs ;", "les **différences**, c'est-à-dire les points où elles divergent ou s'opposent."] },
+      { p: "Ton analyse doit ainsi faire apparaître **les contrastes**." },
       { regle: "Comparer : points communs, différences, contrastes." },
       { valider: "Comment s'organisent les parties (une partie ressemblances, une partie différences ?) : question posée au professeur." }
     ],
@@ -246,15 +248,15 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "comprendre-sujet", m: "d", partie: "demarche", source: "I-3-a", titre: "Phase 1 : comprendre le sujet",
-    essentiel: "Recopier, lire, souligner et expliquer les mots clés, reformuler.",
+    essentiel: "Bien lire le sujet avant d'écrire quoi que ce soit.",
     blocs: [
-      { p: "Traiter une dissertation se fait en **trois grandes phases** : comprendre le sujet, l'analyser, rédiger." },
-      { h: "Phase 1 : la compréhension du sujet" },
+      { p: "Pour traiter une dissertation, tu passes par **trois phases** : comprendre le sujet, l'analyser, puis rédiger. Tout commence par la compréhension, car un sujet mal compris mène droit au hors-sujet." },
+      { h: "Phase 1 : comprendre le sujet" },
       { etapes: [
-        ["Recopier", "Le sujet au brouillon."],
-        ["Lire", "Attentivement."],
-        ["Souligner et expliquer", "Les **mots clés** (nom, notion, date, mot simple…) et/ou les mots difficiles."],
-        ["Reformuler", "Le sujet, à partir de l'explication des mots clés."]
+        ["Recopie le sujet", "Au brouillon, mot pour mot."],
+        ["Lis-le attentivement", "Sans te précipiter."],
+        ["Souligne les mots clés", "Noms, notions, dates, mots simples ou difficiles. Puis **explique** chacun."],
+        ["Reformule le sujet", "Redis-le avec tes mots, à partir de ces explications."]
       ] },
       { regle: "Recopier, lire, souligner et expliquer, reformuler." }
     ],
@@ -266,13 +268,14 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "analyser-sujet", m: "d", partie: "demarche", source: "I-3-b", titre: "Phase 2 : analyser le sujet",
-    essentiel: "Rassembler tes connaissances, trouver la problématique, faire le plan détaillé.",
+    essentiel: "Rassembler tes connaissances, trouver la question, bâtir le plan.",
     blocs: [
+      { p: "Une fois le sujet compris, tu passes à l'analyse :" },
       { etapes: [
-        ["Mobiliser", "Tes connaissances sur le sujet."],
-        ["Dégager la problématique", "Exposer le problème, la question contenue dans le sujet."],
-        ["Retenir et classer", "Les connaissances **en rapport avec le problème**, par thème et sous-thème : c'est le **plan détaillé**."],
-        ["En déduire le plan", "Les grandes parties de ton développement."]
+        ["Rassemble tes connaissances", "Note tout ce que tu sais sur le sujet."],
+        ["Dégage la problématique", "Formule le problème, la question que pose le sujet."],
+        ["Fais le tri", "Garde seulement les connaissances **utiles pour répondre**, et classe-les par thème et sous-thème : c'est ton **plan détaillé**."],
+        ["Déduis-en ton plan", "Les grandes parties de ton développement apparaissent."]
       ] },
       { regle: "Tu ne gardes que les connaissances qui servent à répondre au problème." }
     ],
@@ -284,12 +287,13 @@ export const LECONS_HGD: LeconHG[] = [
   },
   {
     id: "rediger", m: "d", partie: "demarche", source: "I-3-c", titre: "Phase 3 : rédiger",
-    essentiel: "Introduction et conclusion au brouillon, développement directement sur la copie.",
+    essentiel: "Brouillon pour l'introduction et la conclusion, copie directe pour le reste.",
     blocs: [
+      { p: "Vient enfin la rédaction. Pour gagner du temps sans perdre en qualité :" },
       { etapes: [
-        ["Au brouillon", "Rédige **entièrement** l'introduction et la conclusion."],
-        ["Sur la copie", "Rédige **directement** le corps du devoir, à partir du plan détaillé."],
-        ["Avec soin", "Respecte les articulations, relie-les par des **phrases de transition**, **aère** le texte."]
+        ["Au brouillon", "Rédige **en entier** l'introduction et la conclusion."],
+        ["Directement sur la copie", "Rédige le développement à partir de ton plan détaillé."],
+        ["Avec soin", "Respecte l'ordre de tes parties, relie-les par des **transitions** et **aère** ton texte."]
       ] },
       { regle: "Au brouillon : introduction et conclusion. Directement sur la copie : le développement." }
     ],
