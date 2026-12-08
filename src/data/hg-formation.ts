@@ -47,7 +47,7 @@ function construire(m: MethodeHG, defs: DefEtape[]): EtapeFormation[] {
   });
 }
 
-export const ETAPES_HGD = construire("d", [
+const DEFS_D: DefEtape[] = [
   { id: "exercice", titre: "Connaître l'exercice", court: "Ce qu'est la dissertation et ses trois parties", lecons: ["definition", "trois-parties"], ex: [["ranger-parties"]],
     defi: { consigne: "Écris en deux ou trois phrases ce qu'est une dissertation, ce qu'elle mesure, et ses trois grandes parties.", grille: ["J'ai dit que c'est un exercice rédigé qui organise des connaissances", "J'ai cité les trois grandes parties dans l'ordre"] },
     bilan: { appris: "La dissertation organise avec méthode tes connaissances, en trois parties : introduction, développement, conclusion.", importance: "Tout le reste de la méthode s'accroche à ces trois parties." } },
@@ -78,9 +78,11 @@ export const ETAPES_HGD = construire("d", [
   { id: "epreuve", titre: "L'épreuve complète", court: "Toute la méthode, d'un bout à l'autre", lecons: [], ex: [["vrai-faux-d"], ["erreur"], ["ordre", [3]]],
     defi: { consigne: `${SUJET_CLASSE} Traite-le en entier : compréhension, analyse, introduction, développement, conclusion.`, grille: ["J'ai suivi les trois phases", "Mon introduction et ma conclusion sont complètes", "Mon développement a 2 ou 3 parties avec transitions", "J'ai sauté les lignes demandées"] },
     bilan: { appris: "Tu sais traiter une dissertation d'histoire-géographie du sujet à la conclusion.", importance: "C'est exactement ce qu'on te demandera le jour de l'examen." } }
-]);
+];
+export const ETAPES_HGD = construire("d", DEFS_D);
 
-export const ETAPES_HGC = construire("c", [
+
+const DEFS_C: DefEtape[] = [
   { id: "exercice", titre: "Connaître l'exercice", court: "Un exercice dirigé, trois types de questions", lecons: ["definition", "trois-questions"], ex: [["famille", [0, 4, 8]]],
     defi: { consigne: "Écris ce qu'est le commentaire de document et nomme les trois types de questions avec leur rôle.", grille: ["J'ai dit que c'est un exercice dirigé", "J'ai nommé les trois types de questions", "J'ai donné le rôle de chacune"] },
     bilan: { appris: "Le commentaire exploite un document grâce à trois types de questions : introductive, de compréhension, d'ouverture.", importance: "Reconnaître le type de question, c'est savoir quoi répondre." } },
@@ -111,4 +113,12 @@ export const ETAPES_HGC = construire("c", [
   { id: "epreuve", titre: "L'épreuve complète", court: "Un document, toutes ses questions", lecons: [], ex: [["famille", [1, 5, 10]], ["vrai-faux-c"], ["contexte-portee"], ["expliquer-commenter"]],
     defi: { consigne: `${DOC_CLASSE} Réponds à toutes les questions, dans l'ordre.`, grille: ["Mes réponses sont dans l'ordre et numérotées", "Elles sont rédigées entièrement", "J'ai sauté deux lignes entre les réponses"] },
     bilan: { appris: "Tu sais traiter un commentaire de document de la première à la dernière question.", importance: "C'est exactement ce qu'on te demandera le jour de l'examen." } }
-]);
+];
+export const ETAPES_HGC = construire("c", DEFS_C);
+
+
+/** Les leçons de chaque étape, pour la page Apprendre (une leçon reste lisible seule depuis son étape). */
+export const LECONS_PAR_ETAPE: Record<MethodeHG, Record<string, string[]>> = {
+  d: Object.fromEntries(DEFS_D.map(d => [d.id, d.lecons])),
+  c: Object.fromEntries(DEFS_C.map(d => [d.id, d.lecons]))
+};

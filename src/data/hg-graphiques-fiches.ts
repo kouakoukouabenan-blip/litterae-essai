@@ -29,7 +29,7 @@ export const FICHES_GRAPHIQUES: FicheGraphique[] = [
       { etapes: [
         ["Le titre", "De quoi parle le tableau, où et quand ?"],
         ["Les unités", "Des habitants, des tonnes, des milliards de francs CFA, des % ? Une erreur d'unité fausse tout le commentaire."],
-        ["La ligne total", "C'est elle qui donne la tendance générale (règle du document du professeur)."],
+        ["La ligne total", "C'est elle qui donne la tendance générale."],
         ["Les autres lignes", "Elles précisent : quelle ligne augmente le plus, laquelle baisse ?"],
         ["La source", "Qui a produit ces chiffres, et quand ?"]
       ] },

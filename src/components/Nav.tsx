@@ -61,7 +61,9 @@ function useDerniersOnglets() {
 /** Commentaire composé : l'onglet Œuvres devient Genres. Résumé : Sujets devient Exercices et Œuvres devient Outils. */
 function useLibelle() {
   const [methode] = useMethode();
-  if (methode.id === "resume" || methode.matiere === "histoire-geo") return (i: (typeof ITEMS)[number]) =>
+  if (methode.matiere === "histoire-geo") return (i: (typeof ITEMS)[number]) =>
+    i.section === "cours" ? { label: "Apprendre", icon: "menu_book" as const } : i.section === "sujets" ? { label: "S'entraîner", icon: "history_edu" as const } : i.section === "oeuvres" ? { label: "Outils", icon: "tune" as const } : i;
+  if (methode.id === "resume") return (i: (typeof ITEMS)[number]) =>
     i.section === "sujets" ? { label: "Exercices", icon: "history_edu" as const } : i.section === "oeuvres" ? { label: "Outils", icon: "tune" as const } : i;
   return (i: (typeof ITEMS)[number]) => methode.id === "commentaire" && i.section === "oeuvres" ? { label: "Genres", icon: "account_tree" as const } : i;
 }

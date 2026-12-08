@@ -675,15 +675,11 @@ const LIRE: Record<string, { graphique: () => JSX.Element; questions: QuestionHG
   coupe: { graphique: CoupeLire, questions: QUESTIONS_COUPE }
 };
 
-const NoteBloc = ({ b }: { b: BlocHG }) => "valider" in b
-  ? <aside class="hg-note hg-valider"><p class="callout-label">À faire valider</p><p>{b.valider}</p></aside>
-  : "completer" in b ? <aside class="hg-note hg-completer"><p class="callout-label">À compléter par le professeur</p><p>{b.completer}</p></aside>
-  : <BlocFormationVue b={b} />;
-
-const EXPLICATION = <aside class="hg-note hg-completer"><p class="callout-label">À compléter par le professeur</p><p>L'explication attendue de ces chiffres dans le cours de la classe (les faits historiques, géographiques, économiques qui les expliquent).</p></aside>;
+/** Les notes destinées au professeur restent dans le document Word. */
+const NoteBloc = ({ b }: { b: BlocHG }) => "valider" in b || "completer" in b ? null : <BlocFormationVue b={b} />;
 
 /** Petite vignette dessinée de chaque graphique, pour la liste. */
-function Vignette({ id }: { id: string }) {
+export function Vignette({ id }: { id: string }) {
   const s = { width: 44, height: 32 };
   const t = "hg-vignette";
   switch (id) {
@@ -702,7 +698,7 @@ function Vignette({ id }: { id: string }) {
 function ListeGraphiques() {
   const [finis] = useStored<string[]>("hgc-chantiers-finis", []);
   return (
-    <Page title="Graphiques" back="#/hgc/exercices">
+    <Page title="Graphiques" back="#/hgc/exercices?type=graphiques">
       <header class="page-header">
         <p class="eyebrow">Commentaire de document</p>
         <h1 class="page-title">L'atelier des graphiques</h1>
@@ -732,12 +728,12 @@ function FicheGraphiqueVue({ id, vue }: { id: string; vue?: string | null }) {
   const ancien = id === "construire";
   const fiche: FicheGraphique | undefined = FICHES_GRAPHIQUES.find(f => f.id === (ancien ? "courbe" : id));
   const etapes = useMemo(() => fiche ? chantierDe(fiche.id) : [], [fiche?.id]);
-  if (!fiche) return <NotFound what="Ce graphique n'existe pas." back="#/hgc/graphiques" />;
+  if (!fiche) return <NotFound what="Ce graphique n'existe pas." back="#/hgc/exercices?type=graphiques" />;
   const v = ancien ? "construire" : vue === "lire" || vue === "construire" ? vue : "comprendre";
   const lire = LIRE[fiche.id];
   const base = `#/hgc/graphiques/${fiche.id}`;
   return (
-    <Page title="Graphiques" back="#/hgc/graphiques">
+    <Page title="Graphiques" back={`#/hgc/exercices?type=${fiche.id === "coupe" ? "carte" : "graphiques"}`}>
       <header class="page-header">
         <p class="eyebrow">L'atelier des graphiques</p>
         <h1 class="page-title">{fiche.nom}</h1>
@@ -755,7 +751,6 @@ function FicheGraphiqueVue({ id, vue }: { id: string; vue?: string | null }) {
       {v === "lire" && <>
         <lire.graphique />
         {lire.questions.length > 0 && <Questions questions={lire.questions} cle={fiche.id} />}
-        {fiche.id !== "coupe" && EXPLICATION}
         <a class="btn btn-secondary hg-atelier-lien" href={`${base}?vue=construire`}>Le construire moi-même</a>
       </>}
       {v === "construire" && <>

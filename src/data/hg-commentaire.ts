@@ -318,7 +318,7 @@ export const LECONS_HGC: LeconHG[] = [
     id: "tableau", m: "c", partie: "ouverture", source: "Tableau récapitulatif", titre: "Reconnaître le type de question",
     essentiel: "Chaque formulation de question appelle un type de réponse.",
     blocs: [
-      { p: "**Pour savoir quoi répondre, repère d'abord le type de la question. Le tableau ci-dessous, repris du document du professeur, donne pour chaque formulation la réponse attendue.**" },
+      { p: "**Pour savoir quoi répondre, repère d'abord le type de la question. Le tableau ci-dessous donne, pour chaque formulation, la réponse attendue.**" },
       { h: "Questions introductives" },
       { def: [["Dégagez l'idée générale", "Dire ce dont parle le texte."], ["Donnez la nature du document", "À partir de la source et du style, dire s'il s'agit d'un discours, d'une lettre…"], ["Situez le contexte historique", "Évoquer l'ambiance générale qui a prévalu à l'existence du fait étudié ; les événements dont découle le fait étudié."], ["Présentez le document", "Dans un discours cohérent et soudé, parler de l'auteur, de la nature du texte, de son origine, du contexte historique et de l'idée générale."]] },
       { h: "Questions de compréhension" },

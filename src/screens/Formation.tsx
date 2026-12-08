@@ -105,7 +105,7 @@ export const FORMATION_CC: Programme = {
 // Histoire-géographie (site d'essai) : toutes les étapes ouvertes, sans exemples tant que le professeur n'a pas fourni ses sujets corrigés.
 const programmeHG = (etapes: EtapeFormation[], prog: Progression, racine: string, nom: string, titre: string, objectif: string, tuile: string): Programme => ({
   etapes, prog, racine: [racine, "formation"], nom, titreEntree: titre,
-  ledeEntree: `Un cours en ${etapes.length} étapes, tiré de la méthode d'un professeur d'histoire-géographie. Chaque étape t'apprend une seule chose : une leçon, des exercices corrigés, puis un petit défi à rédiger sur un sujet de ton cours.`,
+  ledeEntree: `Un cours en ${etapes.length} étapes. Chaque étape t'apprend une seule chose : une leçon, des exercices corrigés, puis un petit défi à rédiger sur un sujet de ton cours.`,
   objectif, deLaFormation: `de la ${nom.toLowerCase()}`, verrou: "", contenuDe: e => e.contenu, recu: () => true, tuile
 });
 export const FORMATION_HGD = programmeHG(ETAPES_HGD, PROGRESSION_HGD, "hgd", "Formation à la dissertation d'histoire-géo", "Formation à la dissertation d'histoire-géographie", "Savoir traiter seul une dissertation d'histoire-géographie, du sujet à la conclusion.", "La dissertation d'histoire-géo, étape par étape");
@@ -305,7 +305,7 @@ function Exemples({ etape, c }: { etape: EtapeFormation; c: ContenuEtape }) {
   const P = useP();
   return (
     <div class="formation-exemples">
-      {!c.exemples.length && <p class="lede">Les exemples corrigés arriveront avec les sujets fournis par le professeur.</p>}
+      {!c.exemples.length && <p class="lede">Les exemples sont dans les leçons de cette étape.</p>}
       {c.exemples.map((x, i) => (
         <article key={i} class="formation-exemple">
           <p class="formation-exemple-num">Exemple {i + 1}</p>
