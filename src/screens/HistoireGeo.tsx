@@ -10,13 +10,11 @@ import { useStored } from "../lib/storage";
 import { useMethode } from "../lib/methodes";
 import { marquer } from "../lib/progres";
 import { NotFound } from "./NotFound";
-import { BlocFormationVue, FORMATION_HGC, FORMATION_HGD, FormationScreen } from "./Formation";
+import { BlocFormationVue, FORMATION_HGC, FORMATION_HGD, FormationScreen, TuileFormation } from "./Formation";
 import type { BlocHG, EtapeAtelierHG, ExerciceHG, LeconHG, MethodeHG, QuestionHG } from "../data/hg-types";
 import { LECONS_HGD, PARTIES_HGD } from "../data/hg-dissertation";
 import { LECONS_HGC, PARTIES_HGC } from "../data/hg-commentaire";
-import { GRAPHIQUES_HG, GraphiqueHG, Vignette } from "./HistoireGeoGraphiques";
-import { LECONS_PAR_ETAPE } from "../data/hg-formation";
-import { SEUIL } from "../lib/formation";
+import { GRAPHIQUES_HG, GraphiqueHG } from "./HistoireGeoGraphiques";
 import { ATELIER_HGC, ATELIER_HGD, ERREURS_HG, EXERCICES_HG, FICHES_HG, GLOSSAIRE_HG, VERIFIER_HG } from "../data/hg";
 
 // Histoire-géographie (site d'essai) : deux méthodes, la dissertation (#/hgd/…) et le commentaire de document (#/hgc/…).
@@ -103,118 +101,84 @@ function Serie({ cle, questions, titre, consigne, melangerQuestions }: { cle: st
   );
 }
 
-/** Accueil : trois temps, dans l'ordre (Apprendre, S'entraîner, Traiter un sujet ou un document). */
+
+
+
 function AccueilHG({ m }: { m: MethodeHG }) {
   const X = M[m];
-  const [f] = X.formation.prog.use();
-  const etapes = X.formation.etapes;
-  const reussies = etapes.filter(e => f.etapes[e.id]?.reussie).length;
-  const prochaine = etapes.find(e => !f.etapes[e.id]?.reussie);
+  const [lues] = useLues(m);
+  const suivante = X.lecons.find(l => !lues.includes(l.id));
+  const nbLues = X.lecons.filter(l => lues.includes(l.id)).length;
   const [atelier] = useStored<Record<string, string>>(`${X.racine}-atelier`, {});
   const commence = Object.values(atelier).some(v => v.trim());
-  const temps = [
-    { href: reussies > 0 && prochaine ? `#/${X.racine}/formation/${prochaine.id}` : `#/${X.racine}/cours`, titre: "Apprendre",
-      detail: reussies === 0 ? `La méthode en ${etapes.length} étapes : la leçon, puis des questions` : prochaine ? `Étape ${prochaine.num} : ${prochaine.titre}` : "Toutes les étapes sont réussies",
-      progres: reussies > 0 ? reussies / etapes.length : null },
-    { href: `#/${X.racine}/exercices`, titre: "S'entraîner", detail: m === "c" ? "Exercices, graphiques à construire, carte" : "Exercices de méthode corrigés", progres: null },
-    { href: `#/${X.racine}/atelier`, titre: m === "c" ? (commence ? "Reprendre le document" : "Traiter un document") : (commence ? "Reprendre le sujet" : "Traiter un sujet"), detail: "Comme le jour de l'épreuve, guidé pas à pas", progres: null }
-  ];
   return (
     <Page>
       <header class="home-header">
-        <p class="eyebrow">Histoire-géographie</p>
-        <h1 class="home-title">{X.nom}</h1>
+        <p class="eyebrow">{X.eyebrow}</p>
+        <h1 class="home-title">Que veux-tu faire ?</h1>
       </header>
       <ProchaineActionMethode />
-      <p class="hg-temps-titre">Trois temps, dans l'ordre</p>
-      <ol class="hg-temps">
-        {temps.map((t, i) => (
-          <li key={t.titre}>
-            <a class="hg-temps-carte" href={t.href}>
-              <span class="hg-temps-num" aria-hidden="true">{i + 1}</span>
-              <span class="hg-temps-corps">
-                <span class="hg-temps-nom">{t.titre}</span>
-                <span class="meta">{t.detail}</span>
-                {t.progres != null && <span class="progress-bar" aria-hidden="true"><span style={{ width: `${t.progres * 100}%` }} /></span>}
-              </span>
-              <Icon name="chevron_right" />
-            </a>
-          </li>
-        ))}
-      </ol>
-      <p class="hg-temps-outils">Fiches mémo, erreurs fréquentes et mots de la méthode : <a href={`#/${X.racine}/outils`}>Outils</a>.</p>
+      <nav class="choix" aria-label="Que veux-tu faire ?">
+        <a class="choix-carte choix-methode" href={suivante && nbLues > 0 ? `#/${X.racine}/cours/${suivante.id}` : `#/${X.racine}/cours`}>
+          <Icon name="menu_book" size={24} />
+          <span class="choix-titre">{nbLues === 0 ? "Apprendre la méthode" : suivante ? "Continuer la méthode" : "Revoir la méthode"}</span>
+          <span class="choix-detail">{nbLues === 0 ? `${X.lecons.length} leçons courtes` : suivante ? `Leçon ${X.lecons.indexOf(suivante) + 1} à lire` : "Tout est lu"}</span>
+          {nbLues > 0 && <span class="progress-bar" aria-hidden="true"><span style={{ width: `${(nbLues / X.lecons.length) * 100}%` }} /></span>}
+        </a>
+        {m === "c" && <a class="choix-carte choix-figures" href="#/hgc/graphiques">
+          <Icon name="bar_chart" size={24} />
+          <span class="choix-titre">Graphiques et tableaux</span>
+          <span class="choix-detail">{GRAPHIQUES_HG.length} graphiques à lire et construire</span>
+        </a>}
+        <a class="choix-carte choix-entrainer" href={`#/${X.racine}/exercices`}>
+          <Icon name="edit" size={24} />
+          <span class="choix-titre">Exercices</span>
+          <span class="choix-detail">{exercicesDe(m).length} exercices corrigés</span>
+        </a>
+        <a class="choix-carte choix-corriges" href={`#/${X.racine}/atelier`}>
+          <Icon name="history_edu" size={24} />
+          <span class="choix-titre">{commence ? "Reprendre l'atelier" : "L'atelier"}</span>
+          <span class="choix-detail">{m === "d" ? "Traite un sujet, guidé pas à pas" : "Traite un document, guidé pas à pas"}</span>
+        </a>
+        <a class={`choix-carte choix-outils${m === "c" ? " hg-tuile-large" : ""}`} href={`#/${X.racine}/outils`}>
+          <Icon name="inventory_2" size={24} />
+          <span class="choix-titre">Outils</span>
+          <span class="choix-detail">Fiches mémo, vérifier sa copie</span>
+        </a>
+      </nav>
+      <TuileFormation programme={X.formation} />
       <Annonces />
       <InstallBanner />
     </Page>
   );
 }
 
-/** Les groupes d'étapes de la page Apprendre. Commentaire : par type de document. */
-const GROUPES: Record<MethodeHG, { titre: string; detail?: string; etapes: string[]; lecons?: string[]; lien?: { href: string; label: string } }[]> = {
-  d: [
-    { titre: "Comprendre le sujet", etapes: ["exercice", "comprendre", "problematique"] },
-    { titre: "Construire le plan", etapes: ["plans", "plan-detaille"] },
-    { titre: "Rédiger", etapes: ["introduction", "developpement", "conclusion", "rediger"] },
-    { titre: "Le jour de l'épreuve", etapes: ["epreuve"] }
-  ],
-  c: [
-    { titre: "Les questions du sujet", detail: "Valables pour tous les documents : un texte, un graphique, une carte.", etapes: ["exercice", "presentation-1", "presentation-2", "presenter", "relever-expliquer", "commenter-discuter", "ouverture"] },
-    { titre: "Un graphique ou un tableau", etapes: ["graphiques"], lien: { href: "#/hgc/exercices?type=graphiques", label: "Construire les 8 graphiques" } },
-    { titre: "Une carte", etapes: [], lecons: ["carte"], lien: { href: "#/hgc/graphiques/coupe", label: "La coupe topographique" } },
-    { titre: "Le jour de l'épreuve", etapes: ["copie", "epreuve"] }
-  ]
-};
-
-/** Apprendre : le cours et la formation ne font qu'un. Chaque étape = ses leçons, puis ses questions. */
-function ApprendreHG({ m }: { m: MethodeHG }) {
+function CoursHG({ m }: { m: MethodeHG }) {
   const X = M[m];
-  const [f] = X.formation.prog.use();
   const [lues] = useLues(m);
-  const etapes = X.formation.etapes;
-  const reussies = etapes.filter(e => f.etapes[e.id]?.reussie).length;
-  const lecon = (id: string) => X.lecons.find(l => l.id === id);
-  const LienLecon = ({ id }: { id: string }) => {
-    const l = lecon(id);
-    if (!l) return null;
-    return <li><a class={`hg-lecon-lien ${lues.includes(id) ? "lue" : ""}`} href={`#/${X.racine}/cours/${id}`}>{lues.includes(id) && <Icon name="check" size={14} />}{l.titre}</a></li>;
-  };
   return (
     <Page>
       <header class="page-header">
-        <h1 class="page-title">Apprendre</h1>
-        <p class="lede">{etapes.length} étapes. Chaque étape : ses leçons, puis des questions. L'étape suivante s'ouvre à {SEUIL} %.</p>
-        {reussies > 0 && <p class="meta">{reussies} sur {etapes.length} réussies · {f.points} points</p>}
+        <h1 class="page-title">{X.nom}</h1>
+        <p class="lede">En histoire-géographie. {X.lecons.length} leçons courtes, chacune avec son quiz.</p>
       </header>
-      {GROUPES[m].map(g => (
-        <section key={g.titre} class="hg-groupe">
-          <h2 class="hg-groupe-titre">{g.titre}</h2>
-          {g.detail && <p class="small muted hg-groupe-detail">{g.detail}</p>}
-          <ol class="hg-etapes">
-            {g.etapes.map(id => {
-              const e = etapes.find(x => x.id === id);
-              if (!e) return null;
-              const i = etapes.indexOf(e);
-              const etat = f.etapes[id];
-              const libre = i === 0 || !!f.etapes[etapes[i - 1].id]?.reussie;
-              const courante = libre && !etat?.reussie;
-              const ls = LECONS_PAR_ETAPE[m][id] ?? [];
+      {X.parties.map((partie, k) => (
+        <section key={partie.id} class="rs-partie">
+          <h2 class="rs-partie-titre"><span class="rs-partie-num">{k + 1}</span>{partie.titre}</h2>
+          <ol class="list" aria-label={partie.titre}>
+            {X.lecons.filter(l => l.partie === partie.id).map(l => {
+              const i = X.lecons.indexOf(l), lue = lues.includes(l.id);
               return (
-                <li key={id} class={`hg-etape ${courante ? "courante" : ""} ${libre ? "" : "fermee"}`}>
-                  <a class="hg-etape-tete" href={libre ? `#/${X.racine}/formation/${id}` : undefined} aria-disabled={!libre}>
-                    <span class={`hg-etape-num ${etat?.reussie ? "fait" : ""}`} aria-hidden="true">{etat?.reussie ? <Icon name="check" size={16} /> : e.num}</span>
-                    <span class="hg-temps-corps">
-                      <span class="hg-etape-nom">{e.titre}</span>
-                      <span class="meta">{etat?.reussie ? `Réussie · ${etat.maitrise} %` : libre ? (etat ? `Ton score : ${etat.maitrise} %, il faut ${SEUIL} %` : e.court) : `S'ouvre quand l'étape ${e.num - 1} est réussie`}</span>
-                    </span>
-                    {libre && <Icon name="chevron_right" />}
+                <li key={l.id}>
+                  <a class="row" href={`#/${X.racine}/cours/${l.id}`}>
+                    <span class={`step-num ${lue ? "done" : ""}`} aria-hidden="true">{lue ? <Icon name="check" size={18} /> : i + 1}</span>
+                    <span class="row-body"><span class="row-title">{l.titre}</span><span class="meta">{l.essentiel}</span></span>
+                    <Icon name="chevron_right" />
                   </a>
-                  {ls.length > 0 && <ul class="hg-lecons" aria-label={`Leçons de l'étape ${e.num}`}>{ls.map(l => <LienLecon key={l} id={l} />)}</ul>}
                 </li>
               );
             })}
           </ol>
-          {g.lecons && <ul class="hg-lecons hg-lecons-seules">{g.lecons.map(l => <LienLecon key={l} id={l} />)}</ul>}
-          {g.lien && <a class="link-strong hg-groupe-lien" href={g.lien.href}>{g.lien.label}<Icon name="arrow_forward" size={18} /></a>}
         </section>
       ))}
     </Page>
@@ -247,59 +211,40 @@ function LeconHGVue({ m, id }: { m: MethodeHG; id: string }) {
   );
 }
 
-/** S'entraîner : exercices corrigés, graphiques à construire, carte ; le commentaire est rangé par type de document. */
-function EntrainerHG({ m, type }: { m: MethodeHG; type: string | null }) {
+
+function ExercicesHG({ m }: { m: MethodeHG }) {
   const X = M[m];
   const [meilleurs] = useStored<Record<string, number>>("hg-meilleurs", {});
-  const t = m === "c" && (type === "graphiques" || type === "carte") ? type : "questions";
-  const Atelier = () => (
-    <a class="row hg-atelier-lien" href={`#/${X.racine}/atelier`}>
-      <span class="step-num" aria-hidden="true"><Icon name="history_edu" size={18} /></span>
-      <span class="row-body"><span class="row-title">{m === "d" ? "Traiter un sujet en entier" : "Traiter un document en entier"}</span><span class="meta">Guidé écran par écran, comme le jour de l'épreuve</span></span>
-      <Icon name="chevron_right" />
-    </a>
-  );
-  const Graphique = ({ id }: { id: string }) => {
-    const g = GRAPHIQUES_HG.find(x => x.id === id)!;
-    return <li><a class="row" href={`#/hgc/graphiques/${g.id}`}><Vignette id={g.id} /><span class="row-body"><span class="row-title">{g.titre}</span><span class="meta">{g.detail}</span></span><Icon name="chevron_right" /></a></li>;
-  };
   return (
     <Page>
-      {m === "c" && <Segments groupe="hgc-entrainer" label="Type de document" items={[
-        { label: "Questions", href: "#/hgc/exercices", actif: t === "questions" },
-        { label: "Graphiques", href: "#/hgc/exercices?type=graphiques", actif: t === "graphiques" },
-        { label: "Carte", href: "#/hgc/exercices?type=carte", actif: t === "carte" }
-      ]} />}
       <header class="page-header">
-        <h1 class="page-title">{t === "graphiques" ? "Graphiques et tableaux" : t === "carte" ? "La carte" : "S'entraîner"}</h1>
-        <p class="lede">{t === "graphiques" ? "Les comprendre, les lire, puis les construire toi-même sur papier millimétré." : t === "carte" ? "Lire une carte et construire une coupe topographique." : "Corrigés tout de suite. Les questions changent d'ordre à chaque essai."}</p>
+        <h1 class="page-title">Exercices de méthode</h1>
+        <p class="lede">Corrigés tout de suite. Les questions changent d'ordre à chaque essai.</p>
       </header>
-      {t === "questions" && <>
-        <ol class="list">
-          {exercicesDe(m).map((e, k) => {
-            const best = meilleurs[`${X.racine}:ex:${e.id}`];
-            return (
-              <li key={e.id}>
-                <a class="row" href={`#/${X.racine}/exercices/${e.id}`}>
-                  <span class={`step-num ${best === e.questions.length ? "done" : ""}`} aria-hidden="true">{best === e.questions.length ? <Icon name="check" size={18} /> : k + 1}</span>
-                  <span class="row-body"><span class="row-title">{e.titre}</span><span class="meta">{e.questions.length} questions{best != null ? ` · meilleur score ${best}/${e.questions.length}` : ""}</span></span>
-                  <Icon name="chevron_right" />
-                </a>
-              </li>
-            );
-          })}
-        </ol>
-        <Atelier />
-      </>}
-      {t === "graphiques" && <ol class="list hg-liste-graphiques">{GRAPHIQUES_HG.filter(g => g.id !== "coupe").map(g => <Graphique key={g.id} id={g.id} />)}</ol>}
-      {t === "carte" && <>
-        <ol class="list hg-liste-graphiques"><Graphique id="coupe" /></ol>
-        <a class="row hg-atelier-lien" href="#/hgc/cours/carte">
-          <span class="step-num" aria-hidden="true"><Icon name="menu_book" size={18} /></span>
-          <span class="row-body"><span class="row-title">La leçon : le commentaire de carte</span><span class="meta">Titre, légende, échelle ; décrire, puis expliquer</span></span>
-          <Icon name="chevron_right" />
-        </a>
-      </>}
+      <ol class="list">
+        {exercicesDe(m).map((e, k) => {
+          const best = meilleurs[`${X.racine}:ex:${e.id}`];
+          return (
+            <li key={e.id}>
+              <a class="row" href={`#/${X.racine}/exercices/${e.id}`}>
+                <span class={`step-num ${best === e.questions.length ? "done" : ""}`} aria-hidden="true">{best === e.questions.length ? <Icon name="check" size={18} /> : k + 1}</span>
+                <span class="row-body"><span class="row-title">{e.titre}</span><span class="meta">{e.questions.length} questions{best != null ? ` · meilleur score ${best}/${e.questions.length}` : ""}</span></span>
+                <Icon name="chevron_right" />
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <a class="row hg-atelier-lien" href={`#/${X.racine}/atelier`}>
+        <span class="step-num" aria-hidden="true"><Icon name="history_edu" size={18} /></span>
+        <span class="row-body"><span class="row-title">L'atelier</span><span class="meta">{m === "d" ? "Traite un vrai sujet, guidé écran par écran" : "Traite un vrai document, guidé écran par écran"}</span></span>
+        <Icon name="chevron_right" />
+      </a>
+      {m === "c" && <a class="row hg-atelier-lien" href="#/hgc/graphiques">
+        <span class="step-num" aria-hidden="true"><Icon name="bar_chart" size={18} /></span>
+        <span class="row-body"><span class="row-title">Graphiques et tableaux</span><span class="meta">Les {GRAPHIQUES_HG.length} graphiques à lire et construire</span></span>
+        <Icon name="chevron_right" />
+      </a>}
     </Page>
   );
 }
@@ -425,12 +370,12 @@ export function HistoireGeoScreen({ path, params }: { path: string[]; params: UR
   }, [racine]);
   const formation = useMemo(() => M[m].formation, [m]);
   switch (partie) {
-    case "cours": return id ? <LeconHGVue m={m} id={id} /> : <ApprendreHG m={m} />;
-    case "exercices": return id ? <ExerciceHGVue m={m} id={id} /> : <EntrainerHG m={m} type={params.get("type")} />;
+    case "cours": return id ? <LeconHGVue m={m} id={id} /> : <CoursHG m={m} />;
+    case "exercices": return id ? <ExerciceHGVue m={m} id={id} /> : <ExercicesHG m={m} />;
     case "atelier": return <AtelierHG m={m} params={params} />;
     case "graphiques": return <GraphiqueHG id={id} vue={params.get("vue")} />;
     case "outils": return <OutilsHG m={m} vue={params.get("vue") ?? "fiches"} />;
-    case "formation": return !id ? <ApprendreHG m={m} /> : <FormationScreen path={path.slice(1)} params={params} programme={formation} />;
+    case "formation": return <FormationScreen path={path.slice(1)} params={params} programme={formation} />;
     default: return <AccueilHG m={m} />;
   }
 }

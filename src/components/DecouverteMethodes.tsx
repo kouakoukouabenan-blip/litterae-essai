@@ -14,7 +14,9 @@ const DESCRIPTION: Record<string, string> = {
 const AVEC_ARTICLE: Record<string, string> = {
   dissertation: "la Dissertation littéraire",
   commentaire: "le Commentaire composé",
-  resume: "le Résumé de texte argumentatif"
+  resume: "le Résumé de texte argumentatif",
+  "hg-dissertation": "la Dissertation d'histoire-géo",
+  "hg-commentaire": "le Commentaire de document"
 };
 
 const surAccueil = () => ["", "#", "#/", "#/accueil"].includes(location.hash);
@@ -136,7 +138,7 @@ export function RepereMethode() {
   const autres = METHODES.filter(m => m.prete && m.id !== active.id).map(m => AVEC_ARTICLE[m.id] ?? m.nom);
   return (
     <div ref={bulle} class="repere-methode" role="status" onClick={e => { e.preventDefault(); e.stopPropagation(); fermer(); }} style={{ top: `${pos.top}px`, left: `${pos.left}px`, width: `${pos.largeur}px`, "--fleche": `${pos.fleche}px` }}>
-      <p><strong>Il y a aussi {autres.join(" et ")}.</strong> Touche ici pour changer de méthode.</p>
+      <p><strong>Il y a aussi {autres.length > 1 ? `${autres.slice(0, -1).join(", ")} et ${autres[autres.length - 1]}` : autres[0]}.</strong> Touche ici pour changer de méthode.</p>
       <button type="button" class="repere-methode-ok">Compris</button>
     </div>
   );

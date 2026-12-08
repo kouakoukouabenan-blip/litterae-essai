@@ -698,7 +698,7 @@ export function Vignette({ id }: { id: string }) {
 function ListeGraphiques() {
   const [finis] = useStored<string[]>("hgc-chantiers-finis", []);
   return (
-    <Page title="Graphiques" back="#/hgc/exercices?type=graphiques">
+    <Page title="Graphiques" back="#/accueil">
       <header class="page-header">
         <p class="eyebrow">Commentaire de document</p>
         <h1 class="page-title">L'atelier des graphiques</h1>
@@ -728,12 +728,12 @@ function FicheGraphiqueVue({ id, vue }: { id: string; vue?: string | null }) {
   const ancien = id === "construire";
   const fiche: FicheGraphique | undefined = FICHES_GRAPHIQUES.find(f => f.id === (ancien ? "courbe" : id));
   const etapes = useMemo(() => fiche ? chantierDe(fiche.id) : [], [fiche?.id]);
-  if (!fiche) return <NotFound what="Ce graphique n'existe pas." back="#/hgc/exercices?type=graphiques" />;
+  if (!fiche) return <NotFound what="Ce graphique n'existe pas." back="#/hgc/graphiques" />;
   const v = ancien ? "construire" : vue === "lire" || vue === "construire" ? vue : "comprendre";
   const lire = LIRE[fiche.id];
   const base = `#/hgc/graphiques/${fiche.id}`;
   return (
-    <Page title="Graphiques" back={`#/hgc/exercices?type=${fiche.id === "coupe" ? "carte" : "graphiques"}`}>
+    <Page title="Graphiques" back="#/hgc/graphiques">
       <header class="page-header">
         <p class="eyebrow">L'atelier des graphiques</p>
         <h1 class="page-title">{fiche.nom}</h1>
