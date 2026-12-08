@@ -38,7 +38,7 @@ export const METHODES: Methode[] = [
   { id: "commentaire", nom: "Commentaire composé", court: "Commentaire", couleur: "var(--orange)", encre: "var(--orange-text)", fond: "var(--orange-pale)", prete: true, matiere: "francais" },
   { id: "resume", nom: "Résumé de texte argumentatif", court: "Résumé", couleur: "var(--ochre)", encre: "var(--ochre-text)", fond: "var(--ochre-pale)", prete: ESSAI, matiere: "francais" },
   { id: "hg-dissertation", nom: "Dissertation d'histoire-géo", court: "Dissertation", couleur: "#2F5D7C", encre: "#2F5D7C", fond: "#E6EEF4", prete: ESSAI, matiere: "histoire-geo" },
-  { id: "hg-commentaire", nom: "Commentaire de document", court: "Commentaire de doc.", couleur: "#8A5A2B", encre: "#7A4E22", fond: "#F4ECE2", prete: ESSAI, matiere: "histoire-geo" }
+  { id: "hg-commentaire", nom: "Commentaire de document", court: "Commentaire", couleur: "#8A5A2B", encre: "#7A4E22", fond: "#F4ECE2", prete: ESSAI, matiere: "histoire-geo" }
 ];
 
 /** La méthode choisie par l'élève, retenue sur l'appareil. */
