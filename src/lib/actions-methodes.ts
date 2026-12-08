@@ -3,6 +3,7 @@ import { METHODES, methodeActive, type Methode } from "./methodes";
 import { prochaineAction } from "./suggestions";
 import { prochaineActionCC } from "./suggestions-cc";
 import { prochaineActionRS } from "./suggestions-rs";
+import { prochaineActionHG } from "./suggestions-hg";
 import { read, write } from "./storage";
 import { jourLocal } from "./progres";
 
@@ -17,7 +18,9 @@ export interface ActionMethode { icone: BaseName; titre: string; detail: string;
 const ACTIONS: Record<string, () => ActionMethode | null> = {
   dissertation: () => prochaineAction(),
   commentaire: prochaineActionCC,
-  resume: prochaineActionRS
+  resume: prochaineActionRS,
+  "hg-dissertation": () => prochaineActionHG("d"),
+  "hg-commentaire": () => prochaineActionHG("c")
 };
 
 function actionDe(m: Methode): ActionMethode {

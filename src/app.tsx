@@ -38,6 +38,7 @@ import { CollectionScreen } from "./screens/Collection";
 import { DuelScreen } from "./screens/Duel";
 import { CommentaireScreen } from "./screens/Commentaire";
 import { ResumeScreen } from "./screens/Resume";
+import { HistoireGeoScreen } from "./screens/HistoireGeo";
 import { FormationScreen } from "./screens/Formation";
 import { ComposaScreen } from "./screens/Composa";
 import { BacBlancAccueil, BacBlancScreen } from "./screens/BacBlanc";
@@ -134,6 +135,7 @@ export function App() {
     case "collection": screen = <CollectionScreen />; break;
     case "cc": screen = <CommentaireScreen path={path} params={params} />; break;
     case "rs": screen = <ResumeScreen path={path} params={params} />; break;
+    case "hgd": case "hgc": screen = <HistoireGeoScreen path={path} params={params} />; break;
     case "formation": screen = <FormationScreen path={path} params={params} />; break;
     case "duel": screen = <DuelScreen params={params} />; break;
     case "composa": screen = <ComposaScreen params={params} />; break;

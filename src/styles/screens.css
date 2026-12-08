@@ -1303,3 +1303,18 @@ html[data-univers="composa"] .bandeau-essai { display: none; }
 @keyframes acces-attente { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
 @media (prefers-reduced-motion: reduce) { .acces-attente-barre span { animation: none; width: 100%; opacity: .5; } }
 .notice-attention { margin-top: var(--s4); background: var(--ochre-pale); color: var(--ochre-text); align-items: flex-start; font-weight: 500; }
+
+/* Histoire-géographie (site d'essai) : notes pour le professeur, source de la leçon, atelier. */
+.hg-note { border-left: 3px solid var(--ochre); background: var(--ochre-pale); padding: .6rem .85rem; border-radius: var(--radius-sm); margin: 1rem 0; font-size: var(--text-sm); }
+.hg-note p { margin: 0; }
+.hg-note .callout-label { color: var(--ochre-text); margin-bottom: .2rem; }
+.hg-completer { border-left-color: #2F5D7C; background: #E6EEF4; }
+.hg-completer .callout-label { color: #2F5D7C; }
+.hg-source { font-size: var(--text-xs); color: var(--muted); margin: 1.25rem 0 0; }
+.hg-avertissement { display: flex; gap: .45rem; align-items: flex-start; font-size: var(--text-sm); color: var(--muted); margin: 1rem 0; }
+.hg-avertissement .icon { flex-shrink: 0; margin-top: .1rem; }
+.hg-atelier-lien { margin-top: 1rem; }
+.hg-copie-bloc { margin: 1.25rem 0; }
+.hg-copie-bloc .meta { margin: .6rem 0 .15rem; }
+.hg-copie-texte { white-space: pre-wrap; margin: 0; }
+.hg-effacer { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }

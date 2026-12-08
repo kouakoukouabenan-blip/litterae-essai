@@ -12,11 +12,12 @@ import { useAccess } from "../lib/access";
 import { BANQUE, numero } from "../lib/entrainement";
 import { ETAPES_RS } from "../data/formation-rs";
 import { ETAPES_CC } from "../data/formation-cc";
+import { ETAPES_HGC, ETAPES_HGD } from "../data/hg-formation";
 import { ETAPES, type BlocFormation, type ContenuEtape, type EtapeFormation, type QuestionFormation } from "../data/formation";
 import { licence, rechargerContenu } from "../lib/licence";
 import {
   COUT_INDICE, GAIN_DEFI, GAIN_PREMIER, GAIN_SECOND, PERTE_ERREUR, POINTS_DEPART, POINTS_REPRISE, SEUIL,
-  PROGRESSION_DISSERTATION, PROGRESSION_RS, PROGRESSION_CC, rang, type EtatFormation, type Progression
+  PROGRESSION_DISSERTATION, PROGRESSION_RS, PROGRESSION_CC, PROGRESSION_HGD, PROGRESSION_HGC, rang, type EtatFormation, type Progression
 } from "../lib/formation";
 
 // Formations (dissertation : #/formation ; résumé de texte : #/rs/formation) : entrée, puis parcours, …/regles,
@@ -101,6 +102,15 @@ export const FORMATION_CC: Programme = {
   atelier: id => `#/cc/atelier/${id}`
 };
 
+// Histoire-géographie (site d'essai) : toutes les étapes ouvertes, sans exemples tant que le professeur n'a pas fourni ses sujets corrigés.
+const programmeHG = (etapes: EtapeFormation[], prog: Progression, racine: string, nom: string, titre: string, objectif: string, tuile: string): Programme => ({
+  etapes, prog, racine: [racine, "formation"], nom, titreEntree: titre,
+  ledeEntree: `Un cours en ${etapes.length} étapes, tiré de la méthode d'un professeur d'histoire-géographie. Chaque étape t'apprend une seule chose : une leçon, des exercices corrigés, puis un petit défi à rédiger sur un sujet de ton cours.`,
+  objectif, deLaFormation: `de la ${nom.toLowerCase()}`, verrou: "", contenuDe: e => e.contenu, recu: () => true, tuile
+});
+export const FORMATION_HGD = programmeHG(ETAPES_HGD, PROGRESSION_HGD, "hgd", "Formation à la dissertation d'histoire-géo", "Formation à la dissertation d'histoire-géographie", "Savoir traiter seul une dissertation d'histoire-géographie, du sujet à la conclusion.", "La dissertation d'histoire-géo, étape par étape");
+export const FORMATION_HGC = programmeHG(ETAPES_HGC, PROGRESSION_HGC, "hgc", "Formation au commentaire de document", "Formation au commentaire de document", "Savoir répondre seul à toutes les questions d'un commentaire de document.", "Le commentaire de document, étape par étape");
+
 const ProgrammeCtx = createContext<Programme>(FORMATION_DISSERTATION);
 const useP = () => useContext(ProgrammeCtx);
 /** Adresse dans la formation en cours : lien(P, [étape], { partie }) */
@@ -163,7 +173,7 @@ function Entree() {
           <li><span class="univers-num">2</span><div><strong>Les règles</strong><p>Tu pars avec {POINTS_DEPART} points. Une bonne réponse du premier coup rapporte {GAIN_PREMIER} points, {GAIN_SECOND} au deuxième essai. Un défi rédigé rapporte {GAIN_DEFI} points.</p></div></li>
           <li><span class="univers-num univers-risque">!</span><div><strong>Les risques</strong><p>Une erreur coûte {PERTE_ERREUR} points, un indice {COUT_INDICE}. Sous {SEUIL} % de maîtrise, l'étape suivante reste fermée. À 0 point, tu reprends l'étape.</p></div></li>
         </ol>
-        <p class="univers-note">Étapes 1 à 3 gratuites · Ta progression reste sur ce téléphone</p>
+        <p class="univers-note">{P.etapes.every(e => e.gratuite) ? "" : "Étapes 1 à 3 gratuites · "}Ta progression reste sur ce téléphone</p>
         <div class="univers-actions">
           <button type="button" class="btn univers-btn" onClick={commencer}>{f.commencee ? "Retour au parcours" : "Commencer l'étape 1"}</button>
           {!f.commencee && <a class="univers-lien" href={lien(P)} onClick={() => P.prog.commencer()}>Voir les {P.etapes.length} étapes</a>}
@@ -284,7 +294,9 @@ function Comprendre({ etape, c }: { etape: EtapeFormation; c: ContenuEtape }) {
   return (
     <div class="prose formation-prose">
       {c.explication.map((b, i) => <Bloc key={i} b={b} />)}
-      <a class="btn btn-primary align-start" href={lien(P, [etape.id], { partie: "exemples" })}>Voir des exemples<Icon name="arrow_forward" size={20} /></a>
+      {c.exemples.length
+        ? <a class="btn btn-primary align-start" href={lien(P, [etape.id], { partie: "exemples" })}>Voir des exemples<Icon name="arrow_forward" size={20} /></a>
+        : <a class="btn btn-primary align-start" href={lien(P, [etape.id], { partie: "entrainer" })}>Je m'entraîne<Icon name="arrow_forward" size={20} /></a>}
     </div>
   );
 }
@@ -293,6 +305,7 @@ function Exemples({ etape, c }: { etape: EtapeFormation; c: ContenuEtape }) {
   const P = useP();
   return (
     <div class="formation-exemples">
+      {!c.exemples.length && <p class="lede">Les exemples corrigés arriveront avec les sujets fournis par le professeur.</p>}
       {c.exemples.map((x, i) => (
         <article key={i} class="formation-exemple">
           <p class="formation-exemple-num">Exemple {i + 1}</p>
@@ -564,7 +577,7 @@ export function TuileFormation({ programme: P = FORMATION_DISSERTATION }: { prog
       <span class="formation-tuile-texte">
         <span class="formation-tuile-sur">Nouveau · Formation</span>
         <span class="formation-tuile-titre">{P.tuile}</span>
-        <span class="formation-tuile-detail">{n} étapes, des points à gagner. Les {gratuites} premières sont gratuites.</span>
+        <span class="formation-tuile-detail">{n} étapes, des points à gagner.{gratuites < n ? ` Les ${gratuites} premières sont gratuites.` : ""}</span>
       </span>
       <Icon name="arrow_forward" size={22} />
     </a>
@@ -588,3 +601,4 @@ export function TuileFormation({ programme: P = FORMATION_DISSERTATION }: { prog
     </a>
   );
 }
+export { Bloc as BlocFormationVue };

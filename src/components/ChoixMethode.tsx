@@ -79,7 +79,7 @@ export function ChoixMethode() {
     setOuvert(false);
     const d = ref.current; if (d) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); }
   };
-  const statut = (m: Methode) => !m.prete ? "bientôt" : premium ? "ouverte avec ta clé" : m.id === "dissertation" ? "début gratuit" : "avec l'accès complet";
+  const statut = (m: Methode) => !m.prete ? "bientôt" : m.matiere === "histoire-geo" ? "site d'essai" : premium ? "ouverte avec ta clé" : m.id === "dissertation" ? "début gratuit" : "avec l'accès complet";
   const prendre = (m: Methode) => {
     if (!m.prete) return setNote(`${m.nom} : en préparation. Un message sur l'accueil te préviendra.`);
     if (m.id !== active.id) animerMethode(m);

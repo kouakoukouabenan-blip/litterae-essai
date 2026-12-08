@@ -35,6 +35,9 @@ const ICONES_METHODE: Record<string, [string, string]> = {
   // Le texte qui se resserre : trois lignes de plus en plus courtes, l'essentiel au bout.
   resume: ["M40,52 H216 V80 H40 Z M40,114 H172 V142 H40 Z M40,176 H112 V204 H40 Z", "M136,176 H164 V204 H136 Z"]
 };
+// Histoire-géo : la dissertation garde le plan en trois parties ; le commentaire de document, un document et ses questions.
+ICONES_METHODE["hg-dissertation"] = ICONES_METHODE.dissertation;
+ICONES_METHODE["hg-commentaire"] = ["M48,40 H160 V216 H48 Z M76,68 V188 H132 V68 Z M180,68 H216 V96 H180 Z M180,128 H216 V156 H180 Z", "M180,188 H208 V216 H180 Z"];
 
 export function IconeMethode({ id, class: c = "" }: { id: string; class?: string }) {
   const d = ICONES_METHODE[id];

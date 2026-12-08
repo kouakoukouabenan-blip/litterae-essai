@@ -45,6 +45,11 @@ function useDerniersOnglets() {
     const partieRS = ["sujets", "entrainement", "bac"].includes(path[1]) ? "sujets" : ["outils", "aide"].includes(path[1]) ? "outils" : "";
     if (partieRS && read(`onglet-rs-${partieRS}`, "") !== path[1]) write(`onglet-rs-${partieRS}`, path[1]);
   }
+  // Histoire-géo : Cours, Exercices et Outils de la méthode choisie.
+  if (methode.matiere === "histoire-geo") {
+    const r = methode.id === "hg-commentaire" ? "hgc" : "hgd";
+    return (i: (typeof ITEMS)[number]) => i.section === "cours" ? `#/${r}/cours` : i.section === "sujets" ? `#/${r}/exercices` : i.section === "oeuvres" ? `#/${r}/outils` : `#/${read(`onglet-${i.section}`, i.section)}`;
+  }
   if (methode.id === "resume") return (i: (typeof ITEMS)[number]) =>
     i.section === "cours" ? "#/rs/cours" : i.section === "sujets" ? `#/rs/${read("onglet-rs-sujets", "sujets")}` : i.section === "oeuvres" ? `#/rs/${read("onglet-rs-outils", "outils")}` : `#/${read(`onglet-${i.section}`, i.section)}`;
   // Commentaire composé : la barre du bas mène à ses propres leçons et sujets.
@@ -56,7 +61,7 @@ function useDerniersOnglets() {
 /** Commentaire composé : l'onglet Œuvres devient Genres. Résumé : Sujets devient Exercices et Œuvres devient Outils. */
 function useLibelle() {
   const [methode] = useMethode();
-  if (methode.id === "resume") return (i: (typeof ITEMS)[number]) =>
+  if (methode.id === "resume" || methode.matiere === "histoire-geo") return (i: (typeof ITEMS)[number]) =>
     i.section === "sujets" ? { label: "Exercices", icon: "history_edu" as const } : i.section === "oeuvres" ? { label: "Outils", icon: "tune" as const } : i;
   return (i: (typeof ITEMS)[number]) => methode.id === "commentaire" && i.section === "oeuvres" ? { label: "Genres", icon: "account_tree" as const } : i;
 }
@@ -64,6 +69,7 @@ function useLibelle() {
 function useSection() {
   const [premier, second] = useRoute().path;
   // Commentaire composé : les leçons et outils vont avec Cours, les corrigés et l'entraînement avec Sujets.
+  if (premier === "hgd" || premier === "hgc") return second === "cours" || second === "formation" ? "cours" : second === "exercices" || second === "atelier" ? "sujets" : second === "outils" ? "oeuvres" : "accueil";
   if (premier === "rs") return second === "cours" || second === "texte" || second === "formation" ? "cours" : second === "sujets" || second === "entrainement" || second === "bac" || second === "corrige" || second === "atelier" ? "sujets" : second === "outils" || second === "aide" ? "oeuvres" : "accueil";
   if (premier === "cc") return second === "cours" || second === "outils" || second === "figures" || second === "formation" ? "cours" : second === "corriges" || second === "entrainement" || second === "atelier" ? "sujets" : second === "genres" || second === "tonalites" ? "oeuvres" : "accueil";
   const section = premier ?? "accueil";

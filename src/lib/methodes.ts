@@ -27,14 +27,18 @@ export interface Methode {
 export interface Matiere { id: string; nom: string; prete: boolean }
 export const MATIERES: Matiere[] = [
   { id: "francais", nom: "Français", prete: true },
-  { id: "philosophie", nom: "Philosophie", prete: false }
+  { id: "philosophie", nom: "Philosophie", prete: false },
+  // Site d'essai seulement, en attendant la validation du professeur d'histoire-géographie.
+  { id: "histoire-geo", nom: "Histoire-Géographie", prete: ESSAI }
 ];
 export const matiereDe = (m: Methode) => MATIERES.find(x => x.id === m.matiere) ?? MATIERES[0];
 
 export const METHODES: Methode[] = [
   { id: "dissertation", nom: "Dissertation littéraire", court: "Dissertation", couleur: "var(--green)", encre: "var(--green)", fond: "var(--green-tint)", prete: true, matiere: "francais" },
   { id: "commentaire", nom: "Commentaire composé", court: "Commentaire", couleur: "var(--orange)", encre: "var(--orange-text)", fond: "var(--orange-pale)", prete: true, matiere: "francais" },
-  { id: "resume", nom: "Résumé de texte argumentatif", court: "Résumé", couleur: "var(--ochre)", encre: "var(--ochre-text)", fond: "var(--ochre-pale)", prete: ESSAI, matiere: "francais" }
+  { id: "resume", nom: "Résumé de texte argumentatif", court: "Résumé", couleur: "var(--ochre)", encre: "var(--ochre-text)", fond: "var(--ochre-pale)", prete: ESSAI, matiere: "francais" },
+  { id: "hg-dissertation", nom: "Dissertation d'histoire-géo", court: "Dissertation", couleur: "#2F5D7C", encre: "#2F5D7C", fond: "#E6EEF4", prete: ESSAI, matiere: "histoire-geo" },
+  { id: "hg-commentaire", nom: "Commentaire de document", court: "Commentaire de doc.", couleur: "#8A5A2B", encre: "#7A4E22", fond: "#F4ECE2", prete: ESSAI, matiere: "histoire-geo" }
 ];
 
 /** La méthode choisie par l'élève, retenue sur l'appareil. */

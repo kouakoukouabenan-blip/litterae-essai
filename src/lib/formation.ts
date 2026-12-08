@@ -69,6 +69,8 @@ export const useFormation = DISSERTATION.use;
 export const PROGRESSION_DISSERTATION = DISSERTATION;
 export const PROGRESSION_RS = progression("formation-rs");
 export const PROGRESSION_CC = progression("formation-cc");
+export const PROGRESSION_HGD = progression("formation-hgd");
+export const PROGRESSION_HGC = progression("formation-hgc");
 
 /** Rang selon le nombre d'étapes réussies. */
 export function rang(reussies: number): string {
