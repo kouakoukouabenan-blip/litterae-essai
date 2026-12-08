@@ -26,6 +26,10 @@ export const LECONS_HGD: LeconHG[] = [
       ] },
       { h: "La dissertation et le commentaire de document" },
       { p: "À partir de la seconde, l'évaluation en histoire-géographie porte sur plusieurs exercices, dont la dissertation et le commentaire de document. Ce sont **deux exercices différents**, avec chacun sa démarche : la dissertation est un **exercice rédigé** à partir d'un sujet ; le commentaire de document est un **exercice dirigé** par des questions sur un document." },
+      { h: "À quoi ressemble un sujet ?" },
+      { p: "Un sujet de dissertation est souvent court : quelques mots, parfois une question. Par exemple : « La Côte d'Ivoire de 1944 à 1960 », ou « La coexistence pacifique : mythe ou réalité ? ». Derrière ces quelques mots se cache une question à laquelle tu dois répondre en une copie de plusieurs pages." },
+      { p: "Dans tout ce cours, nous suivrons le même exemple, « La Côte d'Ivoire de 1944 à 1960 », pour te montrer chaque étape sur un vrai sujet." },
+      { valider: "Les deux sujets cités viennent de sujets corrigés de Terminale publiés en Côte d'Ivoire. Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "La dissertation, c'est organiser avec méthode ses connaissances pour traiter un sujet. Savoir ses leçons ne suffit pas : il faut les organiser et bien les rédiger." }
     ],
     quiz: [
@@ -48,6 +52,9 @@ export const LECONS_HGD: LeconHG[] = [
       { h: "Pourquoi cet ordre ?" },
       { p: "L'introduction annonce ce que tu vas faire, le développement le fait, la conclusion dit ce que tu as montré. Le correcteur suit ainsi ton raisonnement sans se perdre." },
       { piege: "Une copie sans introduction ou sans conclusion n'est pas une dissertation complète, même si le développement est bon." },
+      { h: "Quelle longueur pour chaque partie ?" },
+      { p: "L'introduction et la conclusion sont courtes : une dizaine de lignes chacune. Le développement occupe l'essentiel de la copie, car c'est là que tu démontres." },
+      { valider: "« Une dizaine de lignes » vient d'un guide de méthodologie publié en Côte d'Ivoire (Fomesoutra). À confirmer par le professeur." },
       { regle: "I – D – C : Introduction, Développement, Conclusion." },
       { valider: "Le moyen de retenir « I – D – C » et le paragraphe « Pourquoi cet ordre ? » sont des ajouts." }
     ],
@@ -70,6 +77,9 @@ export const LECONS_HGD: LeconHG[] = [
       { p: "Pour cela, tu précises :" },
       { liste: ["**le sens de certains termes du sujet** : les mots importants, que tu expliques ;", "**le choix des bornes chronologiques** : les dates de début et de fin du sujet, et pourquoi elles ont été choisies."] },
       { piege: "Ne commence pas par une phrase vague qui pourrait servir pour n'importe quel sujet. Ta présentation doit parler de CE sujet." },
+      { h: "Exemple" },
+      { p: "Sujet d'exemple : « La Côte d'Ivoire de 1944 à 1960 ». **Situer** : en 1944, la Côte d'Ivoire est une colonie française, qui fait partie de l'Afrique occidentale française (AOF). **Expliquer les bornes** : 1944 est l'année de la conférence de Brazzaville et de la création du Syndicat agricole africain ; 1960 est l'année de l'indépendance, proclamée le 7 août. **Ce que tu en déduis** : le sujet porte sur le chemin qui mène de la colonie à l'État indépendant." },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "Présenter le sujet : le situer (temps et/ou espace), puis montrer que tu l'as compris (sens des mots, bornes chronologiques)." },
       { valider: "Le « Piège à éviter » et l'explication « dates de début et de fin… et pourquoi » sont des ajouts." },
       { completer: "Un exemple de présentation du sujet rédigée, sur un vrai sujet." }
@@ -89,6 +99,9 @@ export const LECONS_HGD: LeconHG[] = [
       { p: "Si la problématique arrive brusquement, sans lien avec ce qui précède, l'introduction paraît décousue. Quand la présentation l'amène, le correcteur comprend d'où vient ta question et pourquoi elle se pose." },
       { h: "Comment faire" },
       { p: "Termine ta présentation par une ou deux phrases qui font apparaître le problème : après avoir situé le sujet et expliqué ses termes, montre ce qui pose question. La problématique vient alors comme une suite logique." },
+      { h: "Exemple" },
+      { p: "Après avoir situé le sujet « La Côte d'Ivoire de 1944 à 1960 », tu peux écrire : « En seize ans, cette colonie devient donc un État indépendant. » Cette phrase fait apparaître le changement, et la question vient toute seule : comment ce passage s'est-il produit ?" },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "Ta présentation doit mener à ta problématique." },
       { valider: "Les paragraphes « Pourquoi c'est important » et « Comment faire » développent le NB du document." }
     ],
@@ -108,6 +121,12 @@ export const LECONS_HGD: LeconHG[] = [
       { h: "Son rôle dans la dissertation" },
       { liste: ["dans l'**introduction**, tu la poses ;", "dans le **développement**, ton plan sert à y répondre ;", "dans la **conclusion**, tu apportes la **réponse**."] },
       { p: "La problématique est donc le fil de toute ta copie : chaque partie doit aider à y répondre." },
+      { h: "Exemple" },
+      { p: "Pour le sujet « La Côte d'Ivoire de 1944 à 1960 », une bonne problématique est : **« Comment la Côte d'Ivoire est-elle passée du statut de colonie à celui d'État indépendant entre 1944 et 1960 ? »** Elle reprend le cadre du sujet (le pays, les dates) et pose le vrai problème : un changement à expliquer." },
+      { p: "À l'inverse, « Qu'est-ce que la Côte d'Ivoire ? » est une mauvaise problématique : trop vague, elle oublie les dates et ne pose aucun problème." },
+      { h: "Une ou plusieurs questions ?" },
+      { p: "La problématique est d'abord une question centrale. Certains guides acceptent de la préciser par une ou deux questions secondaires, à condition qu'elles se rapportent toutes à la même question centrale." },
+      { valider: "Exemple et paragraphe « Une ou plusieurs questions ? » ajoutés d'après un guide de méthodologie publié en Côte d'Ivoire. Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "La problématique est LA question du sujet. Le développement y répond, la conclusion donne la réponse." },
       { valider: "Faut-il l'écrire sous forme de question ? Une ou plusieurs questions ? (question posée au professeur)" }
     ],
@@ -127,6 +146,10 @@ export const LECONS_HGD: LeconHG[] = [
       { h: "Comment l'annoncer" },
       { p: "En une ou deux phrases, tu indiques les grandes parties de ton développement, dans l'ordre où tu vas les traiter. Le correcteur sait ainsi, avant même de lire la suite, comment tu vas répondre à la question." },
       { piege: "Les parties que tu annonces doivent être exactement celles que tu développes ensuite." },
+      { h: "Exemple" },
+      { p: "« Nous verrons d'abord comment naît une vie politique ivoirienne, de 1944 à 1950 ; puis comment la Côte d'Ivoire avance par des réformes, de 1951 à 1958 ; enfin comment elle accède à l'indépendance, de 1958 à 1960. »" },
+      { p: "Remarque les mots qui marquent l'ordre : **d'abord, puis, enfin**. Ils montrent au correcteur que ton plan suit une démarche." },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "L'introduction : présentation du sujet, puis problématique, puis annonce du plan." },
       { valider: "« En une ou deux phrases » et le « Piège à éviter » sont des ajouts." }
     ],
@@ -150,6 +173,9 @@ export const LECONS_HGD: LeconHG[] = [
       ] },
       { h: "À quoi sert la transition ?" },
       { p: "La transition fait le pont entre deux parties : elle résume ce qui vient d'être montré, puis annonce ce qui va suivre. Grâce à elle, ta copie se lit comme un raisonnement continu, et non comme des morceaux séparés." },
+      { h: "Exemple de transition" },
+      { p: "Entre la première et la deuxième partie du sujet « La Côte d'Ivoire de 1944 à 1960 » : « Ainsi, de 1944 à 1950, une vie politique ivoirienne est née, mais cette période s'achève dans la répression. À partir de 1951, le RDA choisit une autre voie : collaborer avec la France pour obtenir des réformes. » La première phrase conclut la partie ; la seconde ouvre la suivante." },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "Chaque partie : phrase introductive, sous-parties, transition." },
       { completer: "Un exemple de transition rédigée." }
     ],
@@ -169,6 +195,10 @@ export const LECONS_HGD: LeconHG[] = [
       { h: "Un paragraphe argumenté" },
       { p: "C'est un paragraphe rédigé, avec des phrases complètes, qui avance une idée et la justifie par tes connaissances. Une sous-partie peut aborder **une seule idée ou plusieurs**." },
       { piege: "Une liste de dates ou de faits, sans phrases qui les expliquent, n'est pas un paragraphe argumenté." },
+      { h: "Exemple de paragraphe argumenté" },
+      { p: "« Après la Seconde Guerre mondiale, les Ivoiriens s'organisent pour défendre leurs droits. En 1944, des planteurs africains, autour de Félix Houphouët-Boigny, créent le Syndicat agricole africain. Élu député en 1945, Houphouët-Boigny obtient en avril 1946 le vote de la loi qui supprime le travail forcé dans les colonies. Ces premiers succès montrent qu'une vie politique ivoirienne est en train de naître. »" },
+      { p: "Observe la construction : une **idée** (les Ivoiriens s'organisent), des **faits précis** qui la prouvent (dates, noms), puis une **phrase qui tire la leçon** et la relie au sujet." },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "Des paragraphes qui expliquent et argumentent, pas une liste." },
       { valider: "La définition du paragraphe argumenté et le « Piège à éviter » sont des ajouts." }
     ],
@@ -191,6 +221,10 @@ export const LECONS_HGD: LeconHG[] = [
       { h: "Pourquoi c'est important" },
       { p: "La conclusion est la dernière chose que lit le correcteur. Elle doit montrer que tu n'as pas perdu de vue la question de départ, et que ta démonstration y a bien répondu." },
       { piege: "N'apporte pas de nouvelle idée dans le bilan, et ne choisis pas une ouverture sans lien avec le sujet." },
+      { h: "Exemple" },
+      { p: "« Entre 1944 et 1960, la Côte d'Ivoire est passée de la colonie à l'indépendance par étapes : naissance d'une vie politique, crise et répression, puis réformes négociées avec la France. Cette indépendance a donc été obtenue surtout par la négociation, sans guerre de libération. Le jeune État doit maintenant construire son économie et son unité : quels choix fera-t-il après 1960 ? »" },
+      { p: "Repère les trois éléments : le **bilan** (les étapes), la **réponse** (par la négociation), l'**ouverture** (la question sur l'après-1960)." },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "Bilan, réponse, ouverture." },
       { valider: "Le paragraphe « Pourquoi c'est important » et le « Piège à éviter » sont des ajouts." },
       { completer: "Un exemple de conclusion rédigée." }
@@ -228,6 +262,11 @@ export const LECONS_HGD: LeconHG[] = [
       { h: "Les plans que tu peux utiliser" },
       { def: [["Le plan dialectique", "Thèse, puis antithèse."], ["Le plan thématique (ou inventaire, ou tableau)", "Tes connaissances classées par thème, pour étudier en profondeur un fait ou une question."], ["Le plan chronologique (ou évolutif)", "Pour les sujets qui portent sur une évolution, un déroulement des faits."], ["Le plan comparatif", "Pour faire ressortir ressemblances, différences et contrastes."]] },
       { p: "Chacun de ces plans fait l'objet d'une leçon." },
+      { h: "Un autre plan souvent utilisé" },
+      { p: "Beaucoup de professeurs utilisent aussi le **plan trilogique** : les causes, les manifestations (comment le fait se déroule), puis les conséquences. Il convient bien aux sujets qui portent sur un événement : une crise, une guerre, une révolution." },
+      { h: "Comment choisir, en pratique" },
+      { liste: ["le sujet contient des dates de début et de fin, ou un mot comme « évolution » : pense au plan chronologique ;", "il oppose deux idées (« mythe ou réalité ? », « a-t-elle réussi ? ») : pense au plan dialectique ;", "il met deux réalités côte à côte (« comparez », « X et Y ») : pense au plan comparatif ;", "il demande d'étudier un fait sous ses différents aspects : pense au plan thématique."] },
+      { valider: "Le plan trilogique ne figure pas dans le document du professeur ; il est présenté dans un guide de méthodologie publié en Côte d'Ivoire. La grille « Comment choisir » est un ajout." },
       { regle: "Lis bien le sujet avant de choisir ton plan : c'est le sujet qui décide." }
     ],
     quiz: [
@@ -244,6 +283,11 @@ export const LECONS_HGD: LeconHG[] = [
       { etapes: [["1re partie : la thèse", "Tu exposes et tu développes la thèse de l'auteur, c'est-à-dire l'idée qu'il défend."], ["2e partie : l'antithèse", "Tu t'opposes à cette thèse : tu montres ses limites ou ce qui la contredit."]] },
       { h: "Quand l'utiliser ?" },
       { p: "Quand le sujet présente une affirmation, une thèse, que tu dois discuter." },
+      { h: "Et la synthèse ?" },
+      { p: "Dans de nombreux guides, le plan dialectique compte une troisième partie, la **synthèse** : après avoir montré la thèse et ses limites, tu proposes une position nuancée qui dépasse l'opposition. Demande à ton professeur s'il l'attend." },
+      { h: "Exemple" },
+      { p: "Sujet : « La coexistence pacifique : mythe ou réalité ? ». 1re partie : en quoi la coexistence pacifique est une réalité. 2e partie : en quoi elle reste un mythe, avec ses limites. Conclusion : une réponse nuancée." },
+      { valider: "La synthèse et l'exemple de sujet viennent de guides et de sujets corrigés publiés en Côte d'Ivoire. À confirmer par le professeur." },
       { regle: "Thèse, puis antithèse." },
       { valider: "« Quand l'utiliser ? » est une déduction. Le document ne parle pas d'une 3e partie (synthèse) : faut-il en faire une ? (question posée au professeur)" }
     ],
@@ -266,6 +310,9 @@ export const LECONS_HGD: LeconHG[] = [
       ] },
       { h: "Quand l'utiliser ?" },
       { p: "Quand le sujet te demande d'étudier un fait ou une question sous ses différents aspects." },
+      { h: "Exemple" },
+      { p: "Sujet : « La forêt dans l'économie de la Côte d'Ivoire ». Le sujet ne demande pas de raconter une évolution, mais d'étudier un fait sous plusieurs angles. Les parties peuvent être des thèmes : par exemple, ce que la forêt apporte à l'économie, puis les problèmes que pose son exploitation." },
+      { valider: "Sujet cité dans un guide de méthodologie publié en Côte d'Ivoire ; le découpage en thèmes est une proposition à valider." },
       { regle: "Relever, trier, classer par thème." },
       { valider: "« Quand l'utiliser ? » est une déduction de la définition." }
     ],
@@ -284,6 +331,10 @@ export const LECONS_HGD: LeconHG[] = [
       { p: "Tu suis l'ordre du temps : chaque partie du développement correspond à une étape de l'évolution, de la plus ancienne à la plus récente. Le correcteur voit ainsi comment la situation a changé." },
       { h: "Comment reconnaître ces sujets" },
       { p: "Le sujet parle d'une évolution, d'un déroulement, d'une période avec un début et une fin." },
+      { h: "Exemple" },
+      { p: "Le sujet « La Côte d'Ivoire de 1944 à 1960 » appelle un plan chronologique : I. 1944-1950, la naissance d'une vie politique ; II. 1951-1958, le temps des réformes ; III. 1958-1960, de la Communauté à l'indépendance." },
+      { piege: "Les périodes ne doivent pas forcément avoir la même durée. Coupe là où se produit un événement qui change la situation (ici : l'apaisement de 1951, puis la création de la République en 1958)." },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates. Le conseil sur les coupures vient d'un guide publié en Côte d'Ivoire." },
       { regle: "Le sujet parle d'une évolution, d'un déroulement : pense au plan chronologique." },
       { valider: "« Chaque partie correspond à une étape » et « Comment reconnaître ces sujets » sont des déductions." }
     ],
@@ -302,6 +353,9 @@ export const LECONS_HGD: LeconHG[] = [
       { liste: ["les **ressemblances** : ce que les deux réalités ont en commun ;", "les **différences** : ce qui les distingue ou les oppose ;", "les **contrastes** : les différences les plus marquantes, que ton analyse met en lumière."] },
       { h: "Quand l'utiliser ?" },
       { p: "Quand le sujet te demande de comparer deux faits, deux espaces, deux périodes." },
+      { h: "Exemple" },
+      { p: "Sujet : « La décolonisation de l'Algérie et de la Côte d'Ivoire ». **Ressemblances** : deux colonies françaises qui deviennent indépendantes au début des années 1960. **Différences** : l'Algérie obtient son indépendance après une longue guerre, conclue par les accords d'Évian en 1962 ; la Côte d'Ivoire l'obtient en 1960, par la négociation." },
+      { valider: "Sujet repris d'un sujet corrigé publié en Côte d'Ivoire. Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "Comparer : points communs, différences, contrastes." },
       { valider: "« Quand l'utiliser ? » est une déduction. Comment s'organisent les parties (une partie ressemblances, une partie différences ?) : question posée au professeur." }
     ],
@@ -324,6 +378,11 @@ export const LECONS_HGD: LeconHG[] = [
       ] },
       { h: "Pourquoi c'est la première étape" },
       { p: "Un sujet mal compris donne une copie hors sujet, même avec de très bonnes connaissances. Quand tu arrives à reformuler le sujet, tu es sûr de l'avoir compris." },
+      { h: "Trois pièges à éviter" },
+      { etapes: [["Le hors-sujet", "Tu parles d'autre chose que ce que demande le sujet."], ["La mutilation", "Tu ne traites qu'une partie du sujet : une seule période, un seul aspect."], ["L'anachronisme", "Tu sors des dates du sujet, ou tu mélanges les époques."]] },
+      { h: "Exemple" },
+      { p: "« La forêt dans l'économie de la Côte d'Ivoire » : le sujet ne porte pas sur la forêt en général (ses arbres, ses animaux), mais sur son **rôle dans l'économie**. Le petit mot « dans » change tout. Lis chaque mot, même les plus courts." },
+      { valider: "Les trois pièges et l'exemple viennent d'un guide de méthodologie publié en Côte d'Ivoire." },
       { regle: "Recopier, lire, souligner et expliquer, reformuler." },
       { valider: "Les explications de chaque geste et le paragraphe « Pourquoi c'est la première étape » sont des ajouts." }
     ],
@@ -347,6 +406,11 @@ export const LECONS_HGD: LeconHG[] = [
       { h: "Le plan détaillé" },
       { p: "C'est la pièce maîtresse de ton brouillon : c'est à partir de lui que tu rédigeras directement le développement sur ta copie." },
       { piege: "Ne garde pas une connaissance seulement parce que tu la connais bien : si elle ne sert pas à répondre au problème, elle n'a pas sa place." },
+      { h: "Exemple de plan détaillé au brouillon" },
+      { p: "Sujet « La Côte d'Ivoire de 1944 à 1960 » :" },
+      { liste: ["I. 1944-1950 : la naissance d'une vie politique — a) le Syndicat agricole africain (1944) et l'élection d'Houphouët-Boigny (1945) ; b) la loi qui supprime le travail forcé (1946) et la création du RDA à Bamako (octobre 1946) ; c) la crise de 1949-1950 et la répression.", "II. 1951-1958 : le temps des réformes — a) l'apaisement de 1951 ; b) la loi-cadre de 1956 ; c) la Côte d'Ivoire devient une république membre de la Communauté (1958).", "III. 1958-1960 : vers l'indépendance — a) l'autonomie dans la Communauté ; b) la proclamation de l'indépendance le 7 août 1960."] },
+      { p: "Au brouillon, des mots et des dates suffisent : tu rédigeras sur la copie." },
+      { valider: "Exemple écrit pour Litterae. Les faits viennent de sources publiques (encyclopédie Larousse, manuels) : le professeur doit vérifier l'exemple et les dates." },
       { regle: "Tu ne gardes que les connaissances qui servent à répondre au problème." }
     ],
     quiz: [
@@ -367,6 +431,9 @@ export const LECONS_HGD: LeconHG[] = [
       ] },
       { h: "Pourquoi ne pas tout rédiger au brouillon ?" },
       { p: "Rédiger tout le devoir deux fois prend trop de temps. Ton plan détaillé suffit pour écrire le développement directement au propre." },
+      { h: "Gérer son temps" },
+      { p: "Pour une épreuve de 1 h 45, un guide publié en Côte d'Ivoire propose : environ 15 minutes pour lire et choisir le sujet, 35 minutes pour le plan détaillé et la rédaction de l'introduction et de la conclusion au brouillon, 55 minutes pour rédiger sur la copie. Garde quelques minutes pour te relire." },
+      { valider: "Durée de l'épreuve et répartition du temps à confirmer par le professeur (elles changent selon la classe et la série)." },
       { regle: "Au brouillon : introduction et conclusion. Directement sur la copie : le développement." },
       { valider: "Les deux justifications (« les parties les plus délicates », « trop de temps ») sont des ajouts." }
     ],

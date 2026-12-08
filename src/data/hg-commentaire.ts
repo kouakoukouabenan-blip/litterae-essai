@@ -14,28 +14,18 @@ export const PARTIES_HGC = [
 export const LECONS_HGC: LeconHG[] = [
   {
     id: "definition", m: "c", partie: "exercice", source: "II-1", titre: "Qu'est-ce que le commentaire de document ?",
-    essentiel: "Huit conseils pour réussir le commentaire de document.",
+    essentiel: "Un exercice où tu expliques un document en répondant à des questions.",
     blocs: [
-      { p: "**Pour réussir le commentaire de document, applique ces huit conseils, de la lecture du sujet jusqu'à la présentation de ta copie.**" },
-      { h: "Avant de répondre" },
-      { etapes: [
-        ["Numérote le texte", "Tu pourras retrouver et citer facilement un passage."],
-        ["Lis le texte attentivement, plusieurs fois, y compris les questions", "L'ordre des questions peut t'orienter dans ta lecture."],
-        ["Souligne les mots importants", ""]
-      ] },
-      { h: "En répondant" },
-      { etapes: [
-        ["Réponds de préférence dans l'ordre", "L'enchaînement des questions suit une logique."],
-        ["Sois précis et concis", "Explique les termes techniques et les allusions historiques ou géographiques."],
-        ["Rédige entièrement tes réponses", "Avec des mots de liaison utiles."]
-      ] },
-      { h: "Sur ta copie" },
-      { etapes: [
-        ["Espace tes réponses de deux lignes", ""],
-        ["Écris le numéro de chaque question avant d'y répondre", ""]
-      ] },
-      { regle: "L'ordre des questions est un guide : il suit la logique du document." },
-      { valider: "« Tu pourras retrouver et citer facilement un passage » est un ajout. « Numéroter le texte » : les lignes, les paragraphes, ou les deux ? (question posée au professeur)" }
+      { p: "**Le commentaire de document est un exercice dirigé qui consiste à exploiter un document pour l'expliquer ou l'éclairer. Le document est accompagné de questions auxquelles tu dois répondre directement et de façon précise.**" },
+      { h: "Un exercice « dirigé »" },
+      { p: "Contrairement à la dissertation, où tu construis seul ton plan, ici ce sont **les questions qui te guident**. Elles te conduisent pas à pas : présenter le document, le comprendre, puis en tirer une réflexion." },
+      { h: "Quels documents ?" },
+      { p: "Le document peut être un texte (discours, récit, article de journal, extrait d'ouvrage historique…), mais aussi une carte, une photo, une série statistique, un graphique ou un tableau." },
+      { h: "Ce que le correcteur évalue" },
+      { liste: ["ton **niveau de connaissance** ;", "ton **aptitude à analyser un document** ;", "ta **capacité de réflexion** ;", "ton **sens critique**."] },
+      { piege: "Réponds à la question posée, et seulement à elle. Une réponse longue qui tourne autour du sujet ne rapporte pas de points." },
+      { regle: "Le commentaire de document : expliquer un document en répondant aux questions, directement et avec précision." },
+      { valider: "Le « Piège à éviter » est un ajout." }
     ],
     quiz: [
       { q: "Le commentaire de document est un exercice :", choix: ["Dirigé", "Rédigé libre", "Oral"], pourquoi: "« Le commentaire de document est un exercice dirigé. »" },
@@ -55,6 +45,11 @@ export const LECONS_HGC: LeconHG[] = [
       ] },
       { h: "Pourquoi les reconnaître" },
       { p: "Chaque type de question attend un type de réponse. Si tu reconnais d'abord le type de la question, tu sais déjà ce que tu dois faire. Une leçon de ce cours reprend le tableau de toutes les formulations." },
+      { h: "Exemples de formulations" },
+      { liste: ["Introductive : « Présentez le document. », « Dégagez l'idée générale du texte. »", "Compréhension : « Relevez dans le texte… », « Expliquez le passage souligné. », « Commentez… »", "Ouverture : « Quelle est la portée historique de… ? », « Partagez-vous l'opinion de l'auteur ? »"] },
+      { h: "Ce qu'on n'attend pas" },
+      { p: "Le commentaire de document ne demande pas d'introduction ni de conclusion générales : tu réponds directement à chaque question, en commençant par son numéro." },
+      { valider: "« Pas d'introduction ni de conclusion générales » vient d'un guide de méthodologie publié en Côte d'Ivoire. À confirmer par le professeur." },
       { regle: "Présenter, comprendre, ouvrir." }
     ],
     quiz: [
@@ -90,6 +85,9 @@ export const LECONS_HGC: LeconHG[] = [
       { liste: ["**la source** : d'où vient le document ? Un journal, un livre d'histoire, une déclaration officielle… ;", "**le style** : comment est-il écrit ? Un discours s'adresse à un public, une lettre à un destinataire, un récit raconte."] },
       { h: "Comment l'écrire" },
       { p: "Une phrase simple suffit : « Ce document est un discours », « Il s'agit d'un article de journal »." },
+      { h: "Exemples" },
+      { liste: ["Un texte prononcé devant un public : un discours.", "Un texte écrit à une personne : une lettre.", "Un texte tiré d'un journal : un article de presse.", "Un tableau de chiffres publié par l'INS : un tableau statistique."] },
+      { valider: "Exemples ajoutés." },
       { regle: "Nature : « c'est un discours », « une lettre », « un article de journal », « une carte »…" },
       { valider: "Les exemples d'indices de style et la phrase-modèle sont des ajouts." }
     ],
@@ -106,6 +104,10 @@ export const LECONS_HGC: LeconHG[] = [
       { p: "**Donner l'origine du texte, c'est dire de quel ouvrage il est extrait. Autrement dit, c'est donner la source du document.**" },
       { h: "Ne pas confondre avec la nature" },
       { p: "La **nature** dit quel type de document c'est (un discours, une lettre…). L'**origine** dit d'où il vient (tel ouvrage, tel journal). Ce sont deux éléments différents de la présentation." },
+      { h: "Exemple" },
+      { p: "Sous un tableau, on lit : « Source : INS, RGPH 2021 ». L'origine est donc : les résultats du recensement général de la population et de l'habitat de 2021, publiés par l'Institut national de la statistique (INS)." },
+      { p: "En général, la source se lit **sous le document**. Regarde-la toujours avant de répondre : elle donne souvent l'origine, la date et parfois l'auteur." },
+      { valider: "Exemple tiré des vrais chiffres de l'INS utilisés dans l'application." },
       { regle: "Origine = source = d'où vient le document." },
       { valider: "Faut-il ajouter : « elle se lit en général sous le document » ?" }
     ],
@@ -180,6 +182,9 @@ export const LECONS_HGC: LeconHG[] = [
       { p: "Après avoir lu le document plusieurs fois, demande-toi : « De quoi parle-t-il, au fond ? » Ta réponse ne doit pas porter sur un détail, mais sur l'ensemble du document." },
       { h: "Dans quel type de question" },
       { p: "« Dégagez l'idée générale » est une **question introductive**." },
+      { h: "Comment l'écrire" },
+      { p: "Une ou deux phrases suffisent. Commence par : « Ce document montre que… » ou « Dans ce texte, l'auteur… ». Exemple pour le tableau des recensements : « Ce document montre que la population de la Côte d'Ivoire a fortement augmenté de 1975 à 2021. »" },
+      { valider: "Formules et exemple ajoutés." },
       { regle: "L'idée générale : ce dont parle le document, dans son ensemble." },
       { valider: "« Comment la trouver » est un ajout. Faut-il l'écrire en une seule phrase ? (question posée au professeur)" }
     ],
@@ -198,6 +203,10 @@ export const LECONS_HGC: LeconHG[] = [
       { p: "Cela veut dire **un paragraphe rédigé**, où les éléments s'enchaînent avec des mots de liaison, et non une liste à tirets. Chaque élément conduit au suivant." },
       { h: "Les éléments à réunir" },
       { liste: ["l'**auteur** ;", "la **nature** du texte ;", "son **origine** ;", "le **contexte historique** ;", "l'**idée générale**."] },
+      { h: "Exemple" },
+      { p: "Document : un tableau de la population de la Côte d'Ivoire aux recensements de 1975 à 2021. Réponse possible : « Ce document est un tableau statistique. Il est tiré des résultats des recensements généraux de la population, publiés par l'Institut national de la statistique (INS) de Côte d'Ivoire. Il présente l'évolution de la population ivoirienne de 1975 à 2021. Il montre que cette population a plus que quadruplé en un peu moins de cinquante ans, passant d'environ 6,7 millions à environ 29,4 millions d'habitants. »" },
+      { p: "Remarque : un tableau n'a pas d'auteur au sens d'une personne ; c'est l'organisme (ici l'INS) qui tient ce rôle." },
+      { valider: "Exemple sur les vrais chiffres de l'INS. Pour un texte historique, il manque encore un exemple fourni par le professeur." },
       { regle: "« Présentez » : un paragraphe suivi, pas une liste." },
       { completer: "Un exemple de présentation rédigée « en discours cohérent et soudé », sur un vrai document." }
     ],
@@ -216,6 +225,10 @@ export const LECONS_HGC: LeconHG[] = [
       { p: "On peut te demander de **relever**, d'**expliquer**, de **commenter** ou de **discuter**. Chacune fait l'objet d'une leçon." },
       { h: "Relever, ce n'est pas recopier" },
       { p: "Tu vas chercher dans le texte ce qui répond à la question, puis tu en donnes **l'essentiel**. Tu peux citer quelques mots du texte, mais pas des paragraphes entiers." },
+      { h: "Comment rédiger un relevé" },
+      { p: "Annonce ce que tu as trouvé, puis appuie-toi sur quelques mots du texte entre guillemets, avec la ligne : « L'auteur dénonce la misère des paysans : il parle de « … » (ligne 4). »" },
+      { piege: "Ne réponds jamais par une liste à tirets : rédige des phrases complètes." },
+      { valider: "Conseil « pas de tirets » tiré d'un guide de méthodologie publié en Côte d'Ivoire." },
       { regle: "Relever, ce n'est pas recopier un paragraphe entier." },
       { valider: "« Tu peux citer quelques mots du texte » est un ajout." }
     ],
@@ -289,6 +302,9 @@ export const LECONS_HGC: LeconHG[] = [
         ["« Quelles solutions… ? »", "Tu fais référence à **ton cours** et à **tes connaissances personnelles**."],
         ["« Quelle est la portée historique… ? »", "Tu relates **l'événement immédiat ou lointain** qui a résulté du fait évoqué."]
       ] },
+      { h: "Comment rédiger la portée" },
+      { p: "Pars du fait évoqué dans le document, puis dis ce qu'il a entraîné, tout de suite ou plus tard : « Cet événement a conduit à… », « À plus long terme, il a permis… ». Appuie-toi sur des faits précis de ton cours." },
+      { valider: "Formules ajoutées." },
       { regle: "Portée : ce qui s'est passé après, à cause des faits. Intérêt : ta position dans le débat." },
       { valider: "« En justifiant ton avis » est un ajout." }
     ],
@@ -318,11 +334,13 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "graphiques", m: "c", partie: "graphiques", source: "II-3 et note illustrative", titre: "Les graphiques à connaître",
-    essentiel: "Courbe, histogramme, pyramide des âges, diagramme ombrothermique, diagramme circulaire.",
+    essentiel: "Les principaux graphiques : courbe, histogramme, pyramide, diagrammes.",
     blocs: [
-      { liste: ["la **courbe d'évolution** ;", "l'**histogramme** (diagramme en bandes) ;", "la **pyramide des âges** ;", "le **diagramme ombrothermique** ;", "le **diagramme circulaire** ou **semi-circulaire**."] },
-      { p: "Tu peux aussi avoir à commenter un **tableau statistique** et une **carte**." },
-      { completer: "Une image de chaque graphique, tirée d'un manuel ou d'un sujet (nous ne voulons pas inventer de chiffres)." }
+      { p: "**Les principaux graphiques à commenter sont la courbe d'évolution, l'histogramme, la pyramide des âges, le diagramme ombrothermique et le diagramme circulaire ou semi-circulaire.** Tu peux aussi avoir à commenter un tableau statistique ou une carte." },
+      { def: [["La courbe d'évolution", "Une ligne qui montre comment une quantité change dans le temps."], ["L'histogramme", "Aussi appelé diagramme en bandes : des bandes dont la hauteur représente une quantité."], ["La pyramide des âges", "La répartition d'une population par âge et par sexe."], ["Le diagramme ombrothermique", "Les températures et les précipitations d'un lieu, mois par mois."], ["Le diagramme circulaire ou semi-circulaire", "Un cercle (ou un demi-cercle) partagé en parts, qui montre la répartition d'un ensemble."]] },
+      { p: "Quel que soit le graphique, le commentaire se fait en deux étapes : la description, puis l'explication. Tu les verras dans les leçons suivantes, et tu peux t'entraîner dans Exercices › Graphiques et tableaux." },
+      { valider: "Les définitions de chaque graphique sont des ajouts (le document ne fait que les nommer)." },
+      { completer: "Une image de chaque graphique, tirée d'un manuel ou d'un sujet." }
     ],
     quiz: [
       { q: "Lequel n'est PAS un des principaux graphiques ?", choix: ["Le tableau de conjugaison", "La courbe d'évolution", "La pyramide des âges"], pourquoi: "Le cours cite courbe, histogramme, pyramide, diagramme ombrothermique, circulaire." },
@@ -342,6 +360,9 @@ export const LECONS_HGC: LeconHG[] = [
       ] },
       { h: "Décrire, ce n'est pas encore expliquer" },
       { p: "Dans la description, tu dis seulement **ce que tu vois** sur le graphique. Le « pourquoi » vient ensuite, dans l'explication." },
+      { h: "Exemple" },
+      { p: "Courbe de la population ivoirienne aux recensements de 1975 à 2021 (INS). **Ampleur** : la population passe d'environ 6,7 millions à environ 29,4 millions d'habitants, elle est multipliée par plus de 4. **Tendance générale** : une hausse continue, à chaque recensement. **Rupture** : il n'y a pas de chute, mais le rythme ralentit : le taux d'accroissement annuel moyen passe de 3,8 % (1975-1988) à 2,9 % (1998-2021)." },
+      { valider: "Exemple sur les vrais chiffres de l'INS (RGPH)." },
       { regle: "Décrire : ampleur, tendance générale, ruptures." },
       { valider: "Les questions qui précisent chaque point sont des ajouts pour aider l'élève." }
     ],
@@ -374,6 +395,9 @@ export const LECONS_HGC: LeconHG[] = [
       { p: "**L'explication est la deuxième étape du commentaire d'un graphique. Elle consiste à expliquer les phénomènes observés dans la description en fonction des événements historiques, géographiques, économiques…**" },
       { h: "Comment faire" },
       { p: "Reprends ce que tu as décrit (la tendance, les ruptures) et demande-toi **pourquoi**. Pourquoi la tendance va-t-elle dans ce sens ? Que s'est-il passé au moment d'une rupture ? Tes réponses viennent de ton cours." },
+      { h: "Exemple" },
+      { p: "Pour la croissance de la population ivoirienne, l'explication mobilise ton cours : par exemple la forte natalité, la baisse de la mortalité et l'arrivée de migrants venus des pays voisins. Chaque cause doit être reliée à ce que tu as décrit." },
+      { valider: "Les causes citées sont des explications générales de géographie de la population : le professeur doit vérifier qu'elles correspondent au cours de la classe." },
       { regle: "D'abord ce que tu vois (description), ensuite pourquoi (explication)." },
       { valider: "« Comment faire » est un ajout. L'ordre description puis explication est-il obligatoire ? (question posée au professeur)" }
     ],
@@ -385,29 +409,53 @@ export const LECONS_HGC: LeconHG[] = [
   },
   {
     id: "carte", m: "c", partie: "graphiques", source: "Titre de II-3", titre: "Le commentaire de carte",
-    essentiel: "Méthode à fournir par le professeur.",
+    essentiel: "Lire la carte, puis décrire et expliquer ce qu'elle montre.",
     blocs: [
-      { p: "Le document du professeur cite la **carte** parmi les documents à commenter, mais ne détaille pas de méthode propre à la carte. Nous n'avons rien écrit à sa place." },
-      { completer: "La méthode du commentaire de carte : mêmes étapes (description puis explication) ? Lecture du titre, de la légende, de l'échelle, de l'orientation ?" }
+      { p: "**Commenter une carte, c'est d'abord la lire avec méthode, puis décrire ce qu'elle montre et l'expliquer, comme pour un graphique.**" },
+      { h: "1. Lire la carte" },
+      { etapes: [["Le titre", "Il dit ce que la carte représente, où et quand."], ["La légende", "Elle explique chaque couleur, chaque symbole, chaque figuré."], ["L'échelle", "Elle permet de mesurer les distances."], ["L'orientation et la source", "Où est le nord ? D'où viennent les informations, et de quelle date ?"]] },
+      { h: "2. Décrire" },
+      { p: "Dis ce que tu vois : où se trouve le phénomène, où il est fort, où il est faible, comment il est réparti dans l'espace. Appuie-toi sur la légende et nomme les lieux." },
+      { h: "3. Expliquer" },
+      { p: "Demande-toi pourquoi le phénomène est réparti ainsi : le relief, le climat, les villes, les routes, l'histoire… Tes réponses viennent de ton cours." },
+      { piege: "Ne commence pas à commenter avant d'avoir lu la légende : c'est elle qui donne le sens de la carte." },
+      { regle: "Titre, légende, échelle, orientation ; puis décrire ; puis expliquer." },
+      { valider: "Le document du professeur ne détaille pas le commentaire de carte. Cette méthode suit la démarche habituelle de lecture d'une carte et la méthode du graphique du document (décrire, puis expliquer) : elle doit être validée par le professeur." },
+      { completer: "Une vraie carte tirée d'un manuel ou d'un sujet, avec ses questions." }
     ],
-    quiz: []
+    quiz: [
+      { q: "Que lis-tu en premier sur une carte ?", choix: ["Le titre et la légende", "Les noms des villes au hasard", "Rien : je commente directement"], pourquoi: "Le titre dit ce que montre la carte, la légende donne le sens des couleurs et des symboles." },
+      { q: "À quoi sert l'échelle ?", choix: ["À mesurer les distances", "À connaître la date de la carte", "À savoir qui a fait la carte"], pourquoi: "L'échelle relie une longueur sur la carte à une distance réelle." },
+      { q: "Quel est le bon ordre du commentaire de carte ?", choix: ["Lire, décrire, expliquer", "Expliquer, lire, décrire", "Décrire, expliquer, lire"], pourquoi: "On lit d'abord la carte, puis on dit ce qu'on voit, puis on explique pourquoi." }
+    ]
   },
   {
     id: "conseils", m: "c", partie: "conseils", source: "II-4", titre: "Les 8 conseils pour réussir",
-    essentiel: "Numéroter, lire, souligner, répondre dans l'ordre, être précis, rédiger, espacer, numéroter les réponses.",
+    essentiel: "Huit conseils pour réussir le commentaire de document.",
     blocs: [
+      { p: "**Pour réussir le commentaire de document, applique ces huit conseils, de la lecture du sujet jusqu'à la présentation de ta copie.**" },
+      { h: "Avant de répondre" },
       { etapes: [
-        ["Numérote le texte", ""],
-        ["Lis plusieurs fois, questions comprises", "Leur ordre peut t'orienter."],
-        ["Souligne les mots importants", ""],
-        ["Réponds dans l'ordre, de préférence", "L'enchaînement des questions suit une logique."],
-        ["Sois précis et concis", "Explique les termes techniques et les allusions historiques ou géographiques."],
-        ["Rédige entièrement", "Avec des mots de liaison."],
-        ["Espace tes réponses de deux lignes", ""],
-        ["Écris le numéro de la question avant d'y répondre", ""]
+        ["Numérote le texte", "Tu pourras retrouver et citer facilement un passage."],
+        ["Lis le texte attentivement, plusieurs fois, y compris les questions", "L'ordre des questions peut t'orienter dans ta lecture."],
+        ["Souligne les mots importants", ""]
       ] },
+      { h: "En répondant" },
+      { etapes: [
+        ["Réponds de préférence dans l'ordre", "L'enchaînement des questions suit une logique."],
+        ["Sois précis et concis", "Explique les termes techniques et les allusions historiques ou géographiques."],
+        ["Rédige entièrement tes réponses", "Avec des mots de liaison utiles."]
+      ] },
+      { h: "Sur ta copie" },
+      { etapes: [
+        ["Espace tes réponses de deux lignes", ""],
+        ["Écris le numéro de chaque question avant d'y répondre", ""]
+      ] },
+      { h: "Deux erreurs qui coûtent des points" },
+      { liste: ["Les réponses à tirets : rédige toujours des phrases complètes.", "La paraphrase : répéter le texte avec d'autres mots n'est pas expliquer. Apporte tes connaissances."] },
+      { valider: "Ces deux conseils viennent de guides de méthodologie publiés en Côte d'Ivoire et au Niger." },
       { regle: "L'ordre des questions est un guide : il suit la logique du document." },
-      { valider: "« Numéroter le texte » : les lignes, les paragraphes, ou les deux ? (question posée au professeur)" }
+      { valider: "« Tu pourras retrouver et citer facilement un passage » est un ajout. « Numéroter le texte » : les lignes, les paragraphes, ou les deux ? (question posée au professeur)" }
     ],
     quiz: [
       { q: "Pourquoi lire aussi les questions avant de répondre ?", choix: ["Leur ordre peut t'orienter", "Pour les recopier", "Ça ne sert à rien"], pourquoi: "« Y compris les questions (dont l'ordre peut orienter l'élève). »" },
