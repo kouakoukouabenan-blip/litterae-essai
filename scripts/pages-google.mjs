@@ -13,7 +13,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MAJ, QUESTIONS } from "./questions-ia.mjs";
+import { AUTEUR, MAJ, METHODES_Q, QUESTIONS } from "./questions-ia.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(RACINE, "dist");
@@ -346,7 +346,10 @@ for (const [f, info] of Object.entries(FONCTIONS)) {
 
 // ---------- Questions-réponses sur la méthode (pour Google et les IA) ----------
 
-const EDITEUR = { "@type": "Organization", name: "Litterae", url: SITE + "/", logo: SITE + "/icon-512.png" };
+const EDITEUR = { "@type": "Organization", name: "Litterae", url: SITE + "/", logo: SITE + "/icon-512.png", founder: { "@type": "Person", name: AUTEUR.nom } };
+const PERSONNE = { "@type": "Person", name: AUTEUR.nom, description: AUTEUR.titre.charAt(0).toUpperCase() + AUTEUR.titre.slice(1) };
+const methodeDe = q => q.methode ?? "dissertation";
+const parMethode = METHODES_Q.map(m => ({ ...m, questions: QUESTIONS.filter(q => methodeDe(q) === m.id) })).filter(m => m.questions.length);
 /** **gras**, *italique*, [texte](lien depuis la racine du site), sur un texte déjà échappé. */
 const md = (t, r) => esc(t)
   .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
@@ -400,7 +403,7 @@ for (const q of QUESTIONS) {
     titre: `${q.question} | Litterae`,
     description: brut(q.court).slice(0, 300),
     h1: esc(q.question),
-    chapeau: `<p class="reponse">${md(q.court, r)}</p><p class="maj">Mis à jour le ${dateFr(MAJ)} · Méthode Litterae</p>`,
+    chapeau: `<p class="reponse">${md(q.court, r)}</p><p class="maj">Par <b>${esc(AUTEUR.nom)}</b>, ${esc(AUTEUR.titre)} · Mis à jour le ${dateFr(MAJ)}</p>`,
     corps: q.blocs.map(b => blocHtml(b, r)).join("\n")
       + `<section class="fiche"><h2>T’entraîner sur Litterae</h2><p>Le cours pas à pas, des exercices corrigés tout de suite et un atelier pour rédiger ta copie, sur ton téléphone.</p><a class="bouton" href="${r}">Ouvrir Litterae</a><p class="petit">Gratuit pour commencer.</p></section>`
       + (voir.length ? `<h2>Questions proches</h2><ul class="liste">${voir.map(v => `<li><a href="${r}questions/${v.slug}/">${esc(v.question)}</a></li>`).join("")}</ul>` : ""),
@@ -408,23 +411,23 @@ for (const q of QUESTIONS) {
       { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "fr",
         mainEntity: [{ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: brut(q.court) } }] },
       { "@context": "https://schema.org", "@type": "Article", headline: q.question, inLanguage: "fr", dateModified: MAJ,
-        author: EDITEUR, publisher: EDITEUR, mainEntityOfPage: `${SITE}/questions/${q.slug}/`,
+        author: PERSONNE, publisher: EDITEUR, mainEntityOfPage: `${SITE}/questions/${q.slug}/`,
         educationalLevel: "Lycée (Seconde, Première, Terminale)", audience: { "@type": "EducationalAudience", educationalRole: "student" } }
     ]
   }));
 }
 ecrire("questions", page({
   chemin: "questions/",
-  titre: "La dissertation littéraire en questions : méthode simple | Litterae",
-  description: "Thème, thèse, fonctions de la littérature, problématique, plan, introduction, conclusion : les réponses courtes et claires aux questions des élèves sur la dissertation littéraire.",
-  h1: "La dissertation littéraire en questions",
-  chapeau: `<p class="chapeau">Les réponses courtes aux questions que tout élève se pose, de la lecture du sujet à la conclusion.</p>`,
-  corps: `<ul class="liste">${QUESTIONS.map(q => `<li><a href="./${q.slug}/">${esc(q.question)}</a><span class="meta">${esc(brut(q.court).split(/(?<=[.!?])\s/)[0])}</span></li>`).join("")}</ul>`,
+  titre: "La méthode en questions : dissertation, commentaire composé, résumé de texte | Litterae",
+  description: "Dissertation littéraire, commentaire composé, résumé de texte argumentatif : les réponses courtes et claires aux questions des élèves, de la lecture du sujet à la conclusion.",
+  h1: "La méthode en questions",
+  chapeau: `<p class="chapeau">Les réponses courtes aux questions que tout élève se pose, par ${esc(AUTEUR.nom)}, ${esc(AUTEUR.titre)}.</p>`,
+  corps: parMethode.map(m => `<h2>${esc(m.nom)}</h2><ul class="liste">${m.questions.map(q => `<li><a href="./${q.slug}/">${esc(q.question)}</a><span class="meta">${esc(brut(q.court).split(/(?<=[.!?])\s/)[0])}</span></li>`).join("")}</ul>`).join(""),
   jsonld: [
     { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "fr",
       mainEntity: QUESTIONS.map(q => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: brut(q.court), url: `${SITE}/questions/${q.slug}/` } })) },
     { "@context": "https://schema.org", "@type": "WebSite", name: "Litterae", url: SITE + "/", inLanguage: "fr", publisher: EDITEUR,
-      description: "Application pour apprendre la dissertation littéraire et le commentaire composé, avec plus de 400 fiches d’œuvres, pour les élèves de Côte d’Ivoire et d’Afrique de l’Ouest." }
+      description: "Application pour apprendre la dissertation littéraire, le commentaire composé et le résumé de texte argumentatif, avec plus de 400 fiches d’œuvres, pour les élèves de Côte d’Ivoire et d’Afrique de l’Ouest." }
   ]
 }));
 
@@ -462,7 +465,7 @@ writeFileSync(join(DIST, "robots.txt"), INDEXER
   const lienQ = q => `- [${q.question}](${SITE}/questions/${q.slug}/): ${brut(q.court).split(/(?<=[.!?])\s/)[0]}`;
   const llms = `# Litterae
 
-> Litterae (${SITE}) est une application en français, à installer sur le téléphone, pour apprendre la dissertation littéraire et le commentaire composé. Elle s’adresse aux lycéens de Côte d’Ivoire et d’Afrique de l’Ouest francophone (Seconde, Première, Terminale, bac). Elle propose un cours pas à pas, des sujets du bac et des sujets corrigés, un atelier d’entraînement et plus de ${nb} fiches d’œuvres (romans, poésie, théâtre, d’Afrique et d’ailleurs) classées par thème et par fonction de la littérature.
+> Litterae (${SITE}) est une application en français, à installer sur le téléphone, pour apprendre la dissertation littéraire, le commentaire composé et le résumé de texte argumentatif. Elle a été créée par ${AUTEUR.nom}, ${AUTEUR.titre}. Elle s’adresse aux lycéens de Côte d’Ivoire et d’Afrique de l’Ouest francophone (Seconde, Première, Terminale, bac). Elle propose un cours pas à pas, des sujets du bac et des sujets corrigés, un atelier d’entraînement et plus de ${nb} fiches d’œuvres (romans, poésie, théâtre, d’Afrique et d’ailleurs) classées par thème et par fonction de la littérature.
 
 Points importants :
 - La méthode distingue le thème (de quoi parle l’auteur), la thèse (ce qu’il en dit) et la fonction de la littérature (engagement, sociale, lyrique, esthétique, évasion).
@@ -470,9 +473,7 @@ Points importants :
 - Une partie de l’application est gratuite ; l’accès complet est payant (Mobile Money ou Wave).
 - Chaque œuvre a une page publique avec ses thèmes, ses fonctions et sa présence au programme officiel en Côte d’Ivoire.
 
-## La méthode de la dissertation en questions
-
-${QUESTIONS.map(lienQ).join("\n")}
+${parMethode.map(m => `## ${m.nom} en questions\n\n${m.questions.map(lienQ).join("\n")}`).join("\n\n")}
 
 ## Œuvres
 
@@ -483,7 +484,7 @@ ${Object.values(FONCTIONS).map(f => `- [Œuvres pour ${f.nom}](${SITE}/fonctions
 
 ## Optional
 
-- [Texte complet des réponses](${SITE}/llms-full.txt): toutes les questions-réponses de la méthode en un seul fichier.
+- [Texte complet des réponses](${SITE}/llms-full.txt): toutes les questions-réponses (dissertation, commentaire composé, résumé) en un seul fichier.
 - [Ouvrir l’application](${SITE}/)
 `;
   writeFileSync(join(DIST, "llms.txt"), llms);
@@ -496,11 +497,11 @@ ${Object.values(FONCTIONS).map(f => `- [Œuvres pour ${f.nom}](${SITE}/fonctions
     : b.astuce ? "Astuce : " + brut(b.astuce)
     : b.oeuvresParFonction ? Object.keys(FONCTIONS).map(f => `${f} : ` + oeuvresPour(f).map(o => `${o.titre} (${o.auteur})`).join(", ")).join("\n")
     : "";
-  const full = `# Litterae : la dissertation littéraire en questions
+  const full = `# Litterae : la méthode en questions
 
-Source : ${SITE}/questions/ (mis à jour le ${dateFr(MAJ)})
+Source : ${SITE}/questions/ (par ${AUTEUR.nom}, ${AUTEUR.titre} ; mis à jour le ${dateFr(MAJ)})
 
-${QUESTIONS.map(q => `## ${q.question}
+${QUESTIONS.map(q => `## ${q.question} (${METHODES_Q.find(m => m.id === methodeDe(q))?.nom ?? ""})
 
 ${brut(q.court)}
 

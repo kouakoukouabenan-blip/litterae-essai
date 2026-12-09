@@ -12,6 +12,17 @@
 
 export const MAJ = "2026-12-09";
 
+/** Auteur affiché sur les pages (Atikan, 2026-12-09 : « Mets mon nom »). */
+export const AUTEUR = { nom: "Donatien Kouabenan", titre: "auteur du guide « Dissertation Version Facile »" };
+
+/** Les méthodes, dans l'ordre de la page /questions/. Chaque question a « methode » (dissertation par défaut). */
+export const METHODES_Q = [
+  { id: "dissertation", nom: "La dissertation littéraire" },
+  { id: "commentaire", nom: "Le commentaire composé" },
+  { id: "resume", nom: "Le résumé de texte argumentatif" },
+  { id: "litterae", nom: "Litterae" }
+];
+
 export const QUESTIONS = [
   {
     slug: "qu-est-ce-que-la-dissertation-litteraire",
@@ -249,12 +260,12 @@ export const QUESTIONS = [
     voir: ["comment-trouver-le-theme", "comment-rediger-l-introduction"]
   },
   {
-    slug: "qu-est-ce-que-litterae",
+    slug: "qu-est-ce-que-litterae", methode: "litterae",
     question: "Qu’est-ce que Litterae ?",
-    court: "Litterae est une application gratuite à installer sur le téléphone (litterae.app) pour apprendre la **dissertation littéraire** et le **commentaire composé**, pensée pour les élèves de Côte d’Ivoire et d’Afrique de l’Ouest. Elle propose un cours pas à pas, des sujets corrigés, un atelier d’entraînement et plus de 400 fiches d’œuvres classées par thème et par fonction de la littérature.",
+    court: "Litterae est une application gratuite à installer sur le téléphone (litterae.app) pour apprendre la **dissertation littéraire**, le **commentaire composé** et le **résumé de texte argumentatif**, pensée pour les élèves de Côte d’Ivoire et d’Afrique de l’Ouest. Elle propose un cours pas à pas, des sujets corrigés, un atelier d’entraînement et plus de 400 fiches d’œuvres classées par thème et par fonction de la littérature.",
     blocs: [
       { liste: [
-        "**Le cours** : la méthode de la dissertation, étape par étape, avec des exercices corrigés.",
+        "**Le cours** : la méthode de la dissertation, du commentaire composé et du résumé de texte, étape par étape, avec des exercices corrigés.",
         "**Les sujets** : des sujets du bac et des sujets corrigés.",
         "**Les œuvres** : plus de 400 fiches (romans, poésie, théâtre, d’Afrique et d’ailleurs), avec les arguments qu’elles permettent d’illustrer.",
         "**J’ai un devoir** : l’élève colle son sujet et l’appli l’aide à le comprendre.",
@@ -262,6 +273,158 @@ export const QUESTIONS = [
       ] },
       { p: "Une partie est gratuite : des leçons, des fiches et des sujets corrigés au choix, et l’atelier d’entraînement. L’accès complet est payant, par Mobile Money ou Wave." }
     ],
-    voir: ["qu-est-ce-que-la-dissertation-litteraire", "comment-faire-une-dissertation-litteraire"]
+    voir: ["qu-est-ce-que-la-dissertation-litteraire", "qu-est-ce-qu-un-commentaire-compose", "qu-est-ce-que-le-resume-de-texte-argumentatif"]
+  },
+
+  // ---------- Commentaire composé (étapes gratuites de la Formation au commentaire) ----------
+  {
+    slug: "qu-est-ce-qu-un-commentaire-compose", methode: "commentaire",
+    question: "Qu’est-ce qu’un commentaire composé ?",
+    court: "Le commentaire composé est un devoir où l’on étudie un texte court (un poème, un extrait de roman ou une scène de théâtre) pour montrer **ce qu’il dit**, **comment** il le dit et **pourquoi** il le dit ainsi. La consigne donne en général deux centres d’intérêt, qui deviennent les deux parties du devoir.",
+    blocs: [
+      { p: "On distingue le **fond** (ce que dit l’auteur : ses idées, ses sentiments, ce qu’il raconte) et la **forme** (comment il le dit : les mots choisis, les images, les répétitions, la ponctuation, le temps des verbes, le rythme). Commenter, c’est montrer que la forme donne sa force au fond." },
+      { liste: [
+        "**L’introduction** présente le texte et annonce le plan.",
+        "**Le développement** suit les deux centres d’intérêt de la consigne, reliés par une transition.",
+        "**La conclusion** fait le bilan et peut ouvrir sur une autre œuvre."
+      ] },
+      { piege: "Commenter, ce n’est pas raconter. Redire le texte avec ses mots s’appelle la **paraphrase** : c’est l’erreur numéro un." }
+    ],
+    voir: ["comment-faire-un-commentaire-compose", "comment-commenter-sans-paraphraser"]
+  },
+  {
+    slug: "comment-faire-un-commentaire-compose", methode: "commentaire",
+    question: "Comment faire un commentaire composé, étape par étape ?",
+    court: "On lit la consigne pour trouver les deux centres d’intérêt, on comprend le texte (paratexte, deux lectures, les 3 T : type, tonalité, thème), on relève les indices (images, insistance, temps, pronoms, ponctuation, sons), on les interprète, on les range au brouillon, puis on rédige l’introduction, deux parties et la conclusion.",
+    blocs: [
+      { etapes: [
+        ["Lire la consigne", "Elle donne les deux centres d’intérêt, dans l’ordre : c’est ton plan."],
+        ["Comprendre le texte", "Le paratexte, une lecture sans crayon, une lecture crayon en main, puis les 3 T."],
+        ["Relever les indices", "Les images (comparaison, métaphore, personnification), l’insistance (hyperbole, répétition, gradation, antithèse), les mots, les temps, les pronoms, la ponctuation, les sons."],
+        ["Interpréter", "Dire pourquoi l’auteur écrit ainsi."],
+        ["Trouver les sous-titres", "Grouper les indices par idées, à l’intérieur de chaque centre d’intérêt."],
+        ["Remplir le tableau du brouillon", "Sous-titre, indice, analyse, interprétation."],
+        ["Rédiger les paragraphes", "Une idée, les preuves citées, un petit bilan."],
+        ["Rédiger l’introduction", "Généralité, présentation du texte, annonce du plan."],
+        ["Transition et conclusion", "Relier les deux parties, puis finir par un bilan."]
+      ] }
+    ],
+    voir: ["centres-d-interet-commentaire-compose", "les-3-t-du-commentaire-compose"]
+  },
+  {
+    slug: "comment-commenter-sans-paraphraser", methode: "commentaire",
+    question: "Comment commenter un texte sans faire de paraphrase ?",
+    court: "Pour ne pas paraphraser, suis toujours trois pas : l’**indice** (tu cites le texte), l’**analyse** (tu nommes le procédé) et l’**interprétation** (tu dis pourquoi l’auteur l’emploie). Après chaque citation, écris « ce qui montre que… » ou « pour suggérer que… ».",
+    blocs: [
+      { exemple: { sujet: "Mon cœur est un tambour qui bat la guerre.", auteur: "Vers écrit pour Litterae", lignes: [
+        "L’indice : « Mon cœur est un tambour » (v. 1).",
+        "L’analyse : une métaphore (le cœur est comparé à un tambour, sans « comme »).",
+        "L’interprétation : le cœur bat fort comme un tambour de guerre, ce qui montre une colère qui appelle au combat."
+      ] } },
+      { astuce: "Le test du camarade : « Un élève qui a lu le texte apprend-il quelque chose en lisant ma phrase ? » Si non, tu racontes. Ajoute un « comment » et un « pourquoi »." },
+      { piege: "Évite le **catalogue** : « Au vers 2, il y a une métaphore. Au vers 4, une hyperbole. » Nommer un procédé sans dire à quoi il sert ne prouve rien." },
+      { piege: "Ne donne pas ton avis sur le sujet du texte (« Moi aussi je trouve que la guerre est mauvaise ») : tu commentes le texte, tu ne débats pas." }
+    ],
+    voir: ["qu-est-ce-qu-un-commentaire-compose", "comment-faire-un-commentaire-compose"]
+  },
+  {
+    slug: "centres-d-interet-commentaire-compose", methode: "commentaire",
+    question: "Comment trouver les centres d’intérêt d’un commentaire composé ?",
+    court: "Les centres d’intérêt sont donnés par la **consigne** sous le texte : ce sont les deux idées que le correcteur te demande de montrer, dans l’ordre. Souligne-les avant même de lire le texte : ils deviennent les deux parties de ton commentaire.",
+    blocs: [
+      { exemple: { sujet: "Vous montrerez, par exemple, comment le poète exprime sa nostalgie du village et sa révolte contre la ville.", auteur: "Exemple de consigne", lignes: [
+        "Centre d’intérêt 1 : la nostalgie du village.",
+        "Centre d’intérêt 2 : la révolte contre la ville."
+      ] } },
+      { liste: [
+        "« **et** », « **puis** », « **ensuite** » séparent souvent les deux idées.",
+        "« **à travers…** » : « Montrez comment, à travers la description de la nature, le poète exprime sa tristesse » donne deux centres : la description de la nature, puis la tristesse du poète.",
+        "« **par exemple** » veut dire que les pistes sont conseillées : suis-les, c’est le chemin le plus sûr."
+      ] },
+      { astuce: "Transforme chaque centre d’intérêt en **titre court** : « Un village regretté », « Une ville rejetée »." },
+      { piege: "Inventer un troisième centre d’intérêt, en oublier un ou inverser l’ordre sans raison mène au hors-sujet." }
+    ],
+    voir: ["comment-faire-un-commentaire-compose", "les-3-t-du-commentaire-compose"]
+  },
+  {
+    slug: "les-3-t-du-commentaire-compose", methode: "commentaire",
+    question: "Comment comprendre un texte avant de le commenter (les 3 T) ?",
+    court: "Avant d’analyser, interroge le **paratexte** (auteur, œuvre, date), lis le texte deux fois (une fois sans crayon, une fois crayon en main), puis trouve les **3 T** : le **Type** de texte, sa **Tonalité** et son **Thème**. Réunis, ils donnent l’idée générale du texte en une phrase.",
+    blocs: [
+      { liste: [
+        "**Le Type** : poème, récit, description, dialogue, scène de théâtre.",
+        "**La Tonalité** : lyrique (sentiments personnels), pathétique (pitié), épique (héros grandis), satirique (moquerie qui dénonce), comique, tragique (destin qui écrase), réaliste (peinture fidèle du réel).",
+        "**Le Thème** : dit avec précision. Pas « l’amour », mais « l’amour d’une mère pour son fils parti »."
+      ] },
+      { exemple: { sujet: "Poème lyrique où le poète exprime sa nostalgie du village natal.", auteur: "Exemple d’idée générale", lignes: ["Type : poème. Tonalité : lyrique. Thème : la nostalgie du village natal."] } },
+      { astuce: "Pour trouver la tonalité, demande-toi : « Qu’est-ce que je ressens ? » Pitié : pathétique. Admiration pour un héros : épique. Envie de rire d’un personnage ridicule : satirique ou comique. Émotion intime : lyrique." }
+    ],
+    voir: ["centres-d-interet-commentaire-compose", "comment-commenter-sans-paraphraser"]
+  },
+
+  // ---------- Résumé de texte argumentatif (étapes gratuites de la Formation au résumé) ----------
+  {
+    slug: "qu-est-ce-que-le-resume-de-texte-argumentatif", methode: "resume",
+    question: "Qu’est-ce que le résumé de texte argumentatif ?",
+    court: "Le résumé de texte argumentatif est une épreuve où l’on réduit un texte qui défend une idée, en général **au quart** (parfois au tiers), en gardant l’ordre et les idées essentielles de l’auteur, avec ses propres mots et **à la place de l’auteur**. Elle comprend aussi des questions de vocabulaire et une production écrite où l’élève doit étayer, réfuter ou discuter une idée du texte.",
+    blocs: [
+      { etapes: [
+        ["Le vocabulaire", "Expliquer un ou plusieurs mots tels qu’ils sont employés dans le texte."],
+        ["Le résumé", "Un seul paragraphe, la voix de l’auteur, le nombre de mots demandé (10 % en plus ou en moins)."],
+        ["La production écrite", "Étayer (défendre), réfuter (combattre) ou discuter (peser le pour et le contre) une idée du texte, avec des arguments et des exemples."]
+      ] },
+      { piege: "Le résumé ne donne jamais ton avis et ne dit pas « l’auteur dit que… » : tu parles comme l’auteur, en plus court." }
+    ],
+    voir: ["comment-faire-un-resume-de-texte", "comment-trouver-la-these-d-un-texte-argumentatif"]
+  },
+  {
+    slug: "comment-faire-un-resume-de-texte", methode: "resume",
+    question: "Comment faire le résumé d’un texte argumentatif, étape par étape ?",
+    court: "Lis d’abord le paratexte (titre, auteur, source, date), trouve le thème et la thèse, suis le fil du texte grâce aux connecteurs, garde les idées et laisse les exemples, reformule avec moins de mots, puis rédige un seul paragraphe, à la place de l’auteur, en respectant le nombre de mots demandé.",
+    blocs: [
+      { etapes: [
+        ["Lire le paratexte", "Deviner de quoi parle le texte avant de le lire."],
+        ["Trouver le thème", "De quoi parle le texte ?"],
+        ["Trouver la thèse", "Que pense l’auteur ?"],
+        ["Suivre le fil du texte", "Les connecteurs (mais, donc, en effet…) montrent les parties du raisonnement."],
+        ["Trier l’essentiel", "Garder l’idée, laisser l’exemple."],
+        ["Reformuler", "Dire la même chose avec moins de mots."],
+        ["Compter ses mots", "Respecter la fourchette : 10 % en plus ou en moins du nombre demandé."],
+        ["Rédiger", "Un seul paragraphe, dans l’ordre du texte, la voix de l’auteur."]
+      ] }
+    ],
+    voir: ["comment-lire-le-paratexte", "comment-trouver-la-these-d-un-texte-argumentatif"]
+  },
+  {
+    slug: "comment-lire-le-paratexte", methode: "resume",
+    question: "Qu’est-ce que le paratexte et comment le lire ?",
+    court: "Le paratexte, c’est **tout ce qui entoure le texte** : le titre au-dessus, puis le nom de l’auteur, la source (livre, journal, revue) et la date. On le lit en premier : en 30 secondes, il dit souvent de quoi parle le texte et d’où parle l’auteur.",
+    blocs: [
+      { etapes: [
+        ["Le titre", "De quoi va parler le texte ? Il donne souvent le thème, parfois l’avis de l’auteur."],
+        ["L’auteur", "Qui écrit ? Son métier dit ce qu’il connaît."],
+        ["La source", "Un journal parle de l’actualité, un livre de réflexion prend plus de recul."],
+        ["La date", "Un texte de 1980 sur l’informatique ne parle pas du même monde qu’un texte de 2020."]
+      ] },
+      { astuce: "Regarde la ponctuation du titre : un point d’interrogation annonce un débat, un point d’exclamation une alerte ou une colère. Les mots forts (« fléau », « chance ») trahissent l’avis de l’auteur." },
+      { p: "Avec ces indices, écris une **hypothèse** : « Je pense que ce texte va parler de… ». Tu la vérifies en lisant, et tu la changes si la lecture la contredit." }
+    ],
+    voir: ["comment-trouver-la-these-d-un-texte-argumentatif", "comment-faire-un-resume-de-texte"]
+  },
+  {
+    slug: "comment-trouver-la-these-d-un-texte-argumentatif", methode: "resume",
+    question: "Comment trouver le thème et la thèse d’un texte argumentatif ?",
+    court: "Le **thème**, c’est ce dont parle le texte, dit en un groupe nominal (« l’usage du téléphone à l’école »). La **thèse**, c’est ce que pense l’auteur sur ce thème, dite en une phrase complète (« Le téléphone à l’école distrait les élèves et doit être interdit en classe »). On peut être d’accord ou non avec une thèse, jamais avec un thème.",
+    blocs: [
+      { liste: [
+        "**Au début** du texte : l’auteur annonce son idée, puis la prouve.",
+        "**À la fin** : il conclut avec son idée (après « donc », « ainsi », « en somme »).",
+        "**Après une idée qu’il refuse** : « On dit que… Mais en réalité… ». La thèse vient après le « mais »."
+      ] },
+      { astuce: "Les verbes d’opinion (« je pense », « il faut », « on doit ») et les mots qui jugent (« malheureusement », « dangereux », « précieux ») trahissent la thèse." },
+      { piege: "Quand le texte commence par « On dit que… » ou « Beaucoup pensent que… », c’est souvent l’idée que l’auteur va combattre, pas sa thèse." },
+      { piege: "Ne prends pas un exemple pour la thèse : « Mon voisin a eu un accident en téléphonant » est un exemple ; la thèse serait « Le téléphone au volant est dangereux »." }
+    ],
+    voir: ["comment-lire-le-paratexte", "qu-est-ce-que-le-resume-de-texte-argumentatif"]
   }
 ];
