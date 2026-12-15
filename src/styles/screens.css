@@ -1418,3 +1418,7 @@ html[data-univers="composa"] .bandeau-essai { display: none; }
 
 /* Histoire-géo : accueil en trois temps, page Apprendre (site d'essai) */
 .choix .hg-tuile-large { grid-column: 1 / -1; }
+
+/* Ville d'un sujet des partiels : petite, mais repérable. */
+.ville-partiel { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; width: fit-content; margin: 0 0 var(--s2); padding: 2px 8px 2px 6px; border-radius: 6px; background: var(--ochre-pale); color: var(--ochre-text); font-size: var(--text-xs); font-weight: 700; letter-spacing: .01em; line-height: 1.4; }
+.ville-partiel .icon { flex: none; fill: currentColor; }
