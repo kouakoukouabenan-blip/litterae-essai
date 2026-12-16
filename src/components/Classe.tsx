@@ -62,12 +62,12 @@ export function CarteClasse() {
   if (q.type === "classe") return (
     <section class="carte-classe" aria-labelledby="carte-classe-titre">
       <p id="carte-classe-titre" class="carte-classe-titre">Tu es en quelle classe ?</p>
-      <p class="carte-classe-sous">Litterae mettra en avant ce qui sert dans ta classe.</p>
+      <p class="carte-classe-sous">Litterae mettra en avant ce qui te sert le plus. Tout reste ouvert à tous.</p>
       <div class="classe-boutons">
         {CLASSES.map(x => <button key={x.id} type="button" class="chip" onClick={() => { choisirClasse(x.id); setSuite(x.id); }}>{x.nom}</button>)}
+        <button type="button" class="chip" onClick={() => choisirClasse("autre")}>Autre</button>
       </div>
       <p class="carte-classe-liens">
-        <button type="button" class="link-btn" onClick={() => choisirClasse("autre")}>Je ne suis pas au lycée</button>
         <button type="button" class="link-btn" onClick={classePlusTard}>Plus tard</button>
       </p>
     </section>
@@ -115,7 +115,7 @@ export function LigneClasse() {
   const c = classe();
   const ec = enClasse();
   const auLycee = !!c && c !== "autre";
-  const detail = !c ? "Pas encore choisie" : !auLycee ? "Pas au lycée" : ec ? `En classe : ${AVEC_ARTICLE_COURT[ec] ?? METHODES.find(m => m.id === ec)?.nom}` : "Dis ce que vous travaillez en classe";
+  const detail = !c ? "Pas encore choisie" : !auLycee ? "Autre (collège, université…)" : ec ? `En classe : ${AVEC_ARTICLE_COURT[ec] ?? METHODES.find(m => m.id === ec)?.nom}` : "Dis ce que vous travaillez en classe";
   return (
     <>
       <button type="button" class="row access-row ligne-classe" onClick={() => ref.current?.showModal()}>
@@ -131,7 +131,7 @@ export function LigneClasse() {
           <h2 id="feuille-classe-titre" class="section-title">Ma classe</h2>
           <div class="classe-boutons">
             {CLASSES.map(x => <button key={x.id} type="button" class="chip" aria-pressed={c === x.id} onClick={() => choisirClasse(x.id)}>{x.nom}</button>)}
-            <button type="button" class="chip" aria-pressed={c === "autre"} onClick={() => choisirClasse("autre")}>Pas au lycée</button>
+            <button type="button" class="chip" aria-pressed={c === "autre"} onClick={() => choisirClasse("autre")}>Autre</button>
           </div>
           {auLycee && (
             <>

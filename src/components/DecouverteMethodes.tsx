@@ -43,15 +43,19 @@ export function PremierChoix() {
       <div class="premier-choix-inner">
         <p class="premier-choix-marque">Litter<span>ae</span></p>
         <h1 id="premier-choix-titre" class="premier-choix-titre">Tu es en quelle classe ?</h1>
-        <p class="premier-choix-sous">Litterae met en avant ce qui sert dans ta classe.</p>
+        <p class="premier-choix-sous">Litterae met en avant ce qui te sert le plus. Tout reste ouvert à tous.</p>
         <ul class="premier-choix-liste premier-choix-classes">
           {CLASSES.map(x => (
             <li key={x.id}>
               <button type="button" class="premier-choix-classe" onClick={() => { choisirClasse(x.id); setEtape("methode"); }}>{x.nom}</button>
             </li>
           ))}
+          <li>
+            <button type="button" class="premier-choix-classe" onClick={() => { choisirClasse("autre"); setEtape("methode"); }}>
+              Autre<span class="premier-choix-classe-detail">Collège, université, concours, professeur, parent…</span>
+            </button>
+          </li>
         </ul>
-        <button type="button" class="link-btn premier-choix-pas-lycee" onClick={() => { choisirClasse("autre"); setEtape("methode"); }}>Je ne suis pas au lycée</button>
       </div>
     </div>
   );

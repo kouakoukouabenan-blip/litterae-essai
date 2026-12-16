@@ -1472,7 +1472,6 @@ html[data-univers="composa"] .bandeau-essai { display: none; }
 }
 .premier-choix-classe:hover { border-color: var(--green); }
 .premier-choix-classe:active { transform: scale(.985); }
-.premier-choix-pas-lycee { align-self: center; margin-top: var(--s5); color: var(--muted); }
 .premier-choix-carte.is-devinee { border-color: var(--m); box-shadow: 0 0 0 1px var(--m) inset; }
 .premier-choix-carte.is-plus-tard { opacity: .8; }
 .premier-choix-moment { font-style: normal; font-size: var(--text-xs); font-weight: 600; color: var(--m-encre); }
@@ -1488,6 +1487,6 @@ html[data-univers="composa"] .bandeau-essai { display: none; }
 .carte-classe-liens { display: flex; gap: var(--s4); margin: var(--s3) 0 0; font-size: var(--text-xs); }
 .carte-classe-liens .link-btn { color: var(--muted); }
 .feuille-classe-question { margin: var(--s4) 0 0; font-size: var(--text-sm); color: var(--muted); }
-.oeuvres-ma-classe { margin: var(--s2) 0 var(--s3); }
-.oeuvres-ma-classe .link-btn { display: inline-flex; align-items: center; gap: 6px; }
 .row.ligne-classe { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.premier-choix-classe-detail { display: block; margin-top: 3px; font-weight: 400; font-size: var(--text-xs); color: var(--muted); }
+.premier-choix-pas-lycee { align-self: center; margin-top: var(--s5); color: var(--muted); }
