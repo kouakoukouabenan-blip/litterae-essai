@@ -26,6 +26,7 @@ import { DemandeAchat } from "./components/DemandeAchat";
 import { Bienvenue } from "./components/Bienvenue";
 import { LeconLangueScreen } from "./screens/Langue";
 import { PremierChoix, RepereMethode } from "./components/DecouverteMethodes";
+import { GuideAccueil } from "./components/GuideAccueil";
 import { RelancePaiement } from "./components/RelancePaiement";
 import { FinAcces } from "./components/FinAcces";
 import { AvantPayer, preparerAvantPaiement } from "./components/AvantPayer";
@@ -165,6 +166,7 @@ export function App() {
       <AvantPayer />
       <PanneauMessages />
       <RepereMethode />
+      <GuideAccueil />
       <RelancePaiement />
       <PremierChoix />
       <CommentPayer />

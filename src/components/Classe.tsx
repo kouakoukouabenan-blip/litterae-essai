@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Icon } from "./Icon";
-import { choixAFaire } from "../lib/decouverte-methodes";
+import { choixAFaire, guideSiJamaisVu } from "../lib/decouverte-methodes";
 import { METHODES, useMethode } from "../lib/methodes";
 import {
   AVEC_ARTICLE_COURT, CLASSES, choisirClasse, choisirEnClasse, classe, classePlusTard, confirmerRentree, enClasse,
@@ -47,7 +47,7 @@ export function CarteClasse() {
     return () => removeEventListener("classe-change", fn);
   }, []);
   // L'élève passe dans la méthode qu'il travaille en classe.
-  const travailler = (id: string) => { choisirEnClasse(id); choisirMethode(id); setSuite(null); };
+  const travailler = (id: string) => { const premiere = !!suite; choisirEnClasse(id); choisirMethode(id); setSuite(null); if (premiere) guideSiJamaisVu(); };
 
   // Juste après avoir donné sa classe : ce qu'il travaille en classe en ce moment.
   if (suite && suite !== "autre") return (
@@ -65,7 +65,7 @@ export function CarteClasse() {
       <p class="carte-classe-sous">Litterae mettra en avant ce qui te sert le plus. Tout reste ouvert à tous.</p>
       <div class="classe-boutons">
         {CLASSES.map(x => <button key={x.id} type="button" class="chip" onClick={() => { choisirClasse(x.id); setSuite(x.id); }}>{x.nom}</button>)}
-        <button type="button" class="chip" onClick={() => choisirClasse("autre")}>Autre</button>
+        <button type="button" class="chip" onClick={() => { choisirClasse("autre"); guideSiJamaisVu(); }}>Autre</button>
       </div>
       <p class="carte-classe-liens">
         <button type="button" class="link-btn" onClick={classePlusTard}>Plus tard</button>

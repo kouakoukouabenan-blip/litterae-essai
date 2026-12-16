@@ -100,13 +100,13 @@ export function PremierChoix() {
 }
 
 /** Quelque chose occupe déjà l'écran : le repère attend. */
-export const occupe = () => !!document.querySelector("#splash, .install-gate, .premier-choix, dialog[open], .transition-methode, .salle-entree, .menu-matiere-fond, .repere-methode, .relance-paiement");
+export const occupe = () => !!document.querySelector("#splash, .install-gate, .premier-choix, dialog[open], .transition-methode, .salle-entree, .menu-matiere-fond, .repere-methode, .relance-paiement, .guide-accueil");
 
-interface Position { top: number; left: number; largeur: number; fleche: number }
+interface Position { top: number; left: number; largeur: number; fleche: number; trou: { top: number; left: number; width: number; height: number } }
 
 /**
  * Petit repère sous le bouton de méthode de la barre du haut : « Il y a aussi le Commentaire composé. »
- * Rien n'est assombri ; il disparaît au premier toucher, n'importe où.
+ * Le fond est légèrement assombri autour du bouton (Atikan, 2026-12-16) ; il disparaît au premier toucher, n'importe où.
  */
 export function RepereMethode() {
   const { path } = useRoute();
@@ -133,7 +133,7 @@ export function RepereMethode() {
     const largeur = Math.min(250, ecran - 24);
     const left = Math.min(Math.max(12, r.right + 4 - largeur), ecran - 12 - largeur);
     const fleche = Math.min(Math.max(12, r.left + r.width / 2 - left - 6), largeur - 24);
-    setPos({ top: r.bottom + 12, left, largeur, fleche });
+    setPos({ top: r.bottom + 12, left, largeur, fleche, trou: { top: r.top - 4, left: r.left - 4, width: r.width + 8, height: r.height + 8 } });
   };
   const fermer = () => { bouton.current?.classList.remove("repere-actif"); bouton.current = null; setPos(null); };
 
@@ -169,10 +169,11 @@ export function RepereMethode() {
 
   if (!pos) return null;
   const autres = METHODES.filter(m => m.prete && m.id !== active.id).map(m => AVEC_ARTICLE[m.id] ?? m.nom);
-  return (
+  return (<>
+    <div class="repere-voile" aria-hidden="true" style={{ top: `${pos.trou.top}px`, left: `${pos.trou.left}px`, width: `${pos.trou.width}px`, height: `${pos.trou.height}px` }} />
     <div ref={bulle} class="repere-methode" role="status" onClick={e => { e.preventDefault(); e.stopPropagation(); fermer(); }} style={{ top: `${pos.top}px`, left: `${pos.left}px`, width: `${pos.largeur}px`, "--fleche": `${pos.fleche}px` }}>
       <p><strong>Il y a aussi {autres.length > 1 ? `${autres.slice(0, -1).join(", ")} et ${autres[autres.length - 1]}` : autres[0]}.</strong> Touche ici pour changer de méthode.</p>
       <button type="button" class="repere-methode-ok">Compris</button>
     </div>
-  );
+  </>);
 }

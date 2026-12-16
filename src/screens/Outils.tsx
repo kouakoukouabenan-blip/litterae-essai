@@ -22,7 +22,7 @@ const RUBRIQUES = [
   { id: "formules", label: "Formules" },
   { id: "arguments", label: "Arguments" },
   // Cours de langue : communs à toutes les méthodes et toutes les classes (voir Langue.tsx).
-  { id: "langue", label: "Langue" }
+  { id: "langue", label: "Perfectionnement" }
 ];
 /** Anciennes adresses des groupes de formules (liens des leçons, de l'atelier, des messages déjà publiés). */
 const ANCIENS: Record<string, string> = { introduction: "entree", conclusion: "bilan", expressions: "style" };
@@ -63,7 +63,7 @@ export function OutilsScreen() {
       <h1 class="sr-only">Boîte à outils</h1>
 
       <div class="sticky-bar">
-        <div class="onglets" role="tablist" aria-label="Rubriques de la boîte à outils">
+        <div class="onglets onglets-outils" role="tablist" aria-label="Rubriques de la boîte à outils">
           {RUBRIQUES.map(r => (
             <button key={r.id} type="button" role="tab" aria-selected={vue === r.id} class="onglet"
               onClick={() => { aller({ vue: r.id }); scrollTo(0, 0); }}>

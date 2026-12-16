@@ -20,6 +20,7 @@ import { ouvrirPassage } from "../components/Passage";
 import { useState } from "preact/hooks";
 import { ESSAI } from "../lib/site";
 import { LigneClasse } from "../components/Classe";
+import { demanderGuide } from "../lib/decouverte-methodes";
 import { PartagerAppli } from "../components/PartagerAppli";
 import { varianteMatiere } from "../components/ChoixMethode";
 import { choisirIdentite, identiteActive, identiteChoisieIci, type Identite } from "../lib/identite";
@@ -146,6 +147,14 @@ export function CarnetScreen() {
         <Icon name="chevron_right" />
       </a>
       <LigneClasse />
+      <button type="button" class="row access-row ligne-classe" onClick={() => { demanderGuide(); location.hash = "#/accueil"; }}>
+        <Icon name="lightbulb" size={20} />
+        <span class="row-body">
+          <span class="row-title">Revoir le guide</span>
+          <span class="meta">Où changer de méthode, de classe…</span>
+        </span>
+        <Icon name="chevron_right" />
+      </button>
       <LigneDevoirsProf />
       <LigneDevoirs />
       <LigneCollection />

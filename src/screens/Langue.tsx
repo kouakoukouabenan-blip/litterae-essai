@@ -29,8 +29,8 @@ export function ListeLangue() {
   const [lues] = useStored<string[]>(LUES, []);
   const acces = useLeconsMethode("lg", LANGUE_COMPLET);
   return (
-    <section class="langue" aria-label="Cours de langue">
-      <p class="lede">Des notions utiles dans toutes les méthodes, de la Seconde à la Terminale.</p>
+    <section class="langue" aria-label="Perfectionnement de la langue">
+      <p class="lede"><strong>Perfectionnement de la langue.</strong> Des notions utiles dans toutes les méthodes, de la Seconde à la Terminale.</p>
       {acces.libre && (
         <p class="quota cc-quota">
           <span class="muted quota-texte">{acces.restantes ? `${acces.restantes} cours gratuit${acces.restantes > 1 ? "s" : ""} au choix` : "Cours gratuits lus"}</span>
@@ -106,10 +106,10 @@ export function LeconLangueScreen({ id }: { id: string }) {
   if (lisible && blocs.length && !lues.includes(id)) setTimeout(() => setLues([...lues, id]));
   const partie = LANGUE.parties.find(p => p.id === base.partie)?.titre;
   return (
-    <Page title="Cours de langue" back="#/outils?vue=langue">
+    <Page title="Perfectionnement de la langue" back="#/outils?vue=langue">
       <article class="reading">
         <header class="page-header">
-          <p class="eyebrow">Langue{partie ? ` · ${partie}` : ""}{base.duree ? ` · ${base.duree}` : ""}</p>
+          <p class="eyebrow">Perfectionnement de la langue{partie ? ` · ${partie}` : ""}{base.duree ? ` · ${base.duree}` : ""}</p>
           <h1 class="page-title"><Texte text={base.titre} /></h1>
           {ouverte && <p class="small muted fiche-quota">Cours gratuit. <AchatLien label="Tout débloquer" /></p>}
         </header>

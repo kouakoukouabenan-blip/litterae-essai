@@ -418,7 +418,7 @@ function OutilsRS({ vue }: { vue?: string }) {
       </>}
       <a class="row access-row lien-langue" href="#/outils?vue=langue">
         <Icon name="menu_book" size={20} />
-        <span class="row-body"><span class="row-title">Cours de langue</span><span class="meta">Connecteurs, énonciation, versification, focalisation…</span></span>
+        <span class="row-body"><span class="row-title">Perfectionnement de la langue</span><span class="meta">Connecteurs, énonciation, versification, focalisation…</span></span>
         <Icon name="chevron_right" />
       </a>
     </Page>
