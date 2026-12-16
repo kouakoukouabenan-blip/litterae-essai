@@ -207,7 +207,7 @@
 .dico-astuce .dico-label { display: block; color: var(--green); margin-bottom: 2px; }
 
 /* Boîte à outils : trois onglets de même largeur, sans défilement de côté */
-.onglets { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); max-width: 30rem; }
+.onglets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); max-width: 30rem; }
 .onglet { min-height: 38px; padding: 0 var(--s2); border: 0; border-radius: 5px; background: none; color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
 .onglet[aria-selected="true"] { background: var(--green); color: var(--on-dark); }
 .onglet:not([aria-selected="true"]):hover { color: var(--green); }
@@ -1490,3 +1490,6 @@ html[data-univers="composa"] .bandeau-essai { display: none; }
 .row.ligne-classe { width: 100%; font: inherit; text-align: left; cursor: pointer; }
 .premier-choix-classe-detail { display: block; margin-top: 3px; font-weight: 400; font-size: var(--text-xs); color: var(--muted); }
 .premier-choix-pas-lycee { align-self: center; margin-top: var(--s5); color: var(--muted); }
+.lien-langue { margin-top: var(--s5); }
+.langue-partie { margin-top: var(--s5); }
+.onglets .onglet { padding: 0 4px; white-space: nowrap; }

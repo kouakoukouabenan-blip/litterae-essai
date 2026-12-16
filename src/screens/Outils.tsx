@@ -12,14 +12,17 @@ import { DicoRecherche, DicoResultats } from "./Dictionnaire";
 import { useGlisser } from "../lib/glisser";
 import { CATEGORIES, PARTIES, categorie, formulesDe } from "../lib/formules";
 import { Partie, FormuleExemple, FormuleTexte } from "../components/Formule";
+import { ListeLangue } from "./Langue";
 import { ArgumentsFonction, fonctionArguments } from "../components/ArgumentsFonction";
 
 const O = outils as Outils;
-/** Trois rubriques seulement, toutes visibles sur un téléphone sans défiler de côté. */
+/** Quatre rubriques, toutes visibles sur un téléphone sans défiler de côté. */
 const RUBRIQUES = [
   { id: "dictionnaire", label: "Dictionnaire" },
   { id: "formules", label: "Formules" },
-  { id: "arguments", label: "Arguments" }
+  { id: "arguments", label: "Arguments" },
+  // Cours de langue : communs à toutes les méthodes et toutes les classes (voir Langue.tsx).
+  { id: "langue", label: "Langue" }
 ];
 /** Anciennes adresses des groupes de formules (liens des leçons, de l'atelier, des messages déjà publiés). */
 const ANCIENS: Record<string, string> = { introduction: "entree", conclusion: "bilan", expressions: "style" };
@@ -132,6 +135,7 @@ export function OutilsScreen() {
       )}
 
       {vue === "arguments" && <ArgumentsFonction fonction={fonctionArg} />}
+      {vue === "langue" && <ListeLangue />}
     </Page>
   );
 }
