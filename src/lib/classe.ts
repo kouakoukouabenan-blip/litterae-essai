@@ -1,5 +1,6 @@
 import { read, write } from "./storage";
 import { METHODES, type Methode } from "./methodes";
+import { contenuLibre } from "./libre";
 
 /**
  * La classe de l'élève (Seconde, Première, Terminale) et ce qu'il travaille en ce moment en classe.
@@ -16,19 +17,38 @@ export const CLASSES: { id: Exclude<Classe, "autre">; nom: string }[] = [
 ];
 export const nomClasse = (c: Classe | null) => CLASSES.find(x => x.id === c)?.nom ?? "";
 
-/** Méthodes de français travaillées dans chaque classe, dans l'ordre de l'année. */
-const METHODES_CLASSE: Record<Exclude<Classe, "autre">, string[]> = {
-  seconde: ["resume", "commentaire"],
-  premiere: ["commentaire", "resume", "dissertation"],
-  terminale: ["dissertation", "commentaire", "resume"]
+type ClasseLycee = Exclude<Classe, "autre">;
+/** Pour chaque classe, la méthode travaillée chaque mois (case 0 = janvier ; "" = aucune). */
+export type Calendrier = Record<ClasseLycee, string[]>;
+
+/** Calendrier par défaut (progression 2026-2027) ; Atikan peut le changer dans le tableau de bord (Contenu › Classes). */
+const R = "resume", C = "commentaire", D = "dissertation";
+export const CALENDRIER_DEFAUT: Calendrier = {
+  //           janv févr mars avr mai juin juil août sept oct nov déc
+  seconde:   [C, C, C, C, C, C, C, C, R, R, R, R],
+  premiere:  [R, R, R, D, D, D, D, D, C, C, C, R],
+  terminale: [C, R, R, R, R, R, R, R, D, D, C, C]
 };
+
+/** Le calendrier réglé dans le tableau de bord s'il est valable, sinon celui par défaut. */
+function calendrier(): Calendrier {
+  const c = contenuLibre()?.classes;
+  const ok = (l: unknown) => Array.isArray(l) && l.length === 12 && l.every(x => typeof x === "string");
+  return c && ok(c.seconde) && ok(c.premiere) && ok(c.terminale) ? c : CALENDRIER_DEFAUT;
+}
+
+/** Mois dans l'ordre de l'année scolaire (septembre d'abord), en cases du calendrier. */
+const ORDRE_SCOLAIRE = [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7];
+
+/** Méthodes de français travaillées dans la classe, dans l'ordre de l'année. */
+function methodesClasse(c: ClasseLycee): string[] {
+  const cal = calendrier()[c];
+  return [...new Set(ORDRE_SCOLAIRE.map(i => cal[i]).filter(Boolean))];
+}
 
 /** Ce qui se fait en général selon le mois (1 = janvier). */
 function devinerSelonMois(c: Classe, mois: number): string | null {
-  if (c === "seconde") return mois >= 9 ? "resume" : "commentaire";
-  if (c === "premiere") return mois >= 9 && mois <= 11 ? "commentaire" : mois === 12 || mois <= 3 ? "resume" : "dissertation";
-  if (c === "terminale") return mois === 9 || mois === 10 ? "dissertation" : mois >= 11 || mois === 1 ? "commentaire" : "resume";
-  return null;
+  return c === "autre" ? null : calendrier()[c][mois - 1] || null;
 }
 
 /** Année scolaire : 2026 pour 2026-2027 (la rentrée est en septembre). */
@@ -53,15 +73,17 @@ export function methodeDevinee(c: Classe | null = classe()): string | null {
 
 /** Les méthodes de français de la classe, dans l'ordre de l'année ; toutes si la classe n'est pas connue. */
 export function methodesDeLaClasse(c: Classe | null = classe()): Methode[] {
-  const ids = c && c !== "autre" ? METHODES_CLASSE[c] : null;
+  const ids = c && c !== "autre" ? methodesClasse(c) : null;
   const p = pretes();
   return ids ? ids.map(id => p.find(m => m.id === id)).filter((m): m is Methode => !!m) : p;
 }
 
 /** Une méthode que la classe ne travaille pas encore (la dissertation en Seconde) : « En Première ». */
 export function plusTard(m: Methode, c: Classe | null = classe()): string | null {
-  if (c === "seconde" && m.id === "dissertation") return "En Première";
-  return null;
+  if (!c || c === "autre" || m.matiere !== "francais" || methodesClasse(c).includes(m.id)) return null;
+  const i = CLASSES.findIndex(x => x.id === c);
+  const ensuite = CLASSES.slice(i + 1).find(x => methodesClasse(x.id).includes(m.id));
+  return ensuite ? `En ${ensuite.nom}` : null;
 }
 
 /** Toutes les méthodes prêtes d'une matière, celles de la classe d'abord (ce qui se fait en classe en tête). */
@@ -71,7 +93,7 @@ export function ordonner(liste: Methode[]): Methode[] {
   const enCours = enClasse();
   const rang = (m: Methode) => {
     if (m.id === enCours) return -1;
-    const i = METHODES_CLASSE[c].indexOf(m.id);
+    const i = methodesClasse(c).indexOf(m.id);
     return i < 0 ? 50 : i;
   };
   return [...liste].sort((a, b) => rang(a) - rang(b));
