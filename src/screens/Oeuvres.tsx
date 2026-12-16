@@ -1,3 +1,4 @@
+import { classe, nomClasse } from "../lib/classe";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { Page } from "../components/Page";
 import { PageHeader } from "../components/PageHeader";
@@ -43,6 +44,8 @@ export function OeuvresScreen({ params }: { params: URLSearchParams }) {
   const [limit, setLimit] = useState(PAGE);
   const sheet = useRef<HTMLDialogElement>(null);
   const key = params.toString();
+  const maClasse = nomClasse(classe());
+  const nbMaClasse = maClasse ? OEUVRES.filter(w => w.niveaux?.includes(maClasse)).length : 0;
 
   // « Mes fiches ouvertes » : les fiches gratuites que l'élève a déjà choisies.
   const gratuites = params.get("gratuites") === "1" && !access.premium && access.nbOuvertes > 0;
@@ -118,6 +121,10 @@ export function OeuvresScreen({ params }: { params: URLSearchParams }) {
         <nav class="fn-rangee" aria-label="Œuvres par fonction littéraire">
           {FONCTIONS.map(f => <a key={f} class={`fn-mini ${fnClass(f)}`} href={href(["oeuvres"], { fonction: f })}>{f}</a>)}
         </nav>
+      )}
+      {/* Les œuvres au programme dans la classe de l'élève, en un toucher. */}
+      {accueil && maClasse && nbMaClasse > 0 && (
+        <p class="oeuvres-ma-classe"><a class="link-btn" href={href(["oeuvres"], { programme: maClasse })}><Icon name="school" size={18} />Les {nbMaClasse} œuvres au programme en {maClasse}</a></p>
       )}
 
       {!access.premium && (

@@ -19,6 +19,7 @@ import { surAncienneAdresse } from "../lib/passage";
 import { ouvrirPassage } from "../components/Passage";
 import { useState } from "preact/hooks";
 import { ESSAI } from "../lib/site";
+import { LigneClasse } from "../components/Classe";
 import { PartagerAppli } from "../components/PartagerAppli";
 import { varianteMatiere } from "../components/ChoixMethode";
 import { choisirIdentite, identiteActive, identiteChoisieIci, type Identite } from "../lib/identite";
@@ -144,6 +145,7 @@ export function CarnetScreen() {
         </span>
         <Icon name="chevron_right" />
       </a>
+      <LigneClasse />
       <LigneDevoirsProf />
       <LigneDevoirs />
       <LigneCollection />
