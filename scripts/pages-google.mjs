@@ -42,6 +42,8 @@ const TOUS_CORRIGES = JSON.parse(readFileSync(join(RACINE, "src/data/sujets.json
 const CORRIGES_LIBRES = TOUS_CORRIGES.slice(0, 3);
 /** Exemple de résumé corrigé montré sur la page méthode du résumé (texte écrit pour Litterae). */
 const EXEMPLE_RESUME = JSON.parse(readFileSync(join(RACINE, "scripts/exemple-resume.json"), "utf8"));
+/** Commentaire composé corrigé montré sur la page méthode (Baudelaire, domaine public), choisi avec l'accord d'Atikan. */
+const EXEMPLE_CC = JSON.parse(readFileSync(join(RACINE, "scripts/exemple-commentaire.json"), "utf8"));
 /** Prix réglé dans le tableau de bord, lu au moment de construire le site ; sinon 1 000 F. */
 let prix = { normal: 1000, promo: null, jusqua: null };
 let duree = null;
@@ -532,17 +534,30 @@ function exempleResume() {
 <p class="petit">${nbMots} mots.</p>
 <h3>Questions</h3>
 <ul>${e.questions.map(q => `<li><b>${esc(q.q)}</b> ${esc(q.reponse)}</li>`).join("")}</ul>
-<h3>La production écrite (la discussion)</h3>
+<h3>La production écrite</h3>
 <p><b>Sujet</b> : ${esc(e.pe.consigne)}</p>
 <p><b>Introduction</b> : ${esc(e.pe.intro)}</p>
 <ul>${e.pe.pistes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+}
+
+/** Commentaire composé corrigé : texte, introduction, deux parties, transition, conclusion. */
+function exempleCommentaire(r) {
+  const c = EXEMPLE_CC;
+  const vers = c.texte.split(/\n\s*\n/).map(st => `<p>${st.split("\n").map(esc).join("<br>")}</p>`).join("");
+  return `<h2>Un commentaire corrigé en entier</h2>
+<figure class="exemple"><p><b>${esc(c.titre)}</b></p>${vers}<cite>${esc(c.auteur)}, ${md(c.source, r)}</cite></figure>
+<p><b>Consigne</b> : ${esc(c.consigne)}</p>
+<h3>Introduction</h3><p>${md(c.intro, r)}</p>
+${c.axes.map((a, i) => `<h3>${i ? "II" : "I"}. ${esc(a.titre)}</h3>${a.paragraphes.map(x => `<p>${md(x, r)}</p>`).join("")}${i === 0 && c.transition ? `<p><b>Transition</b> ${md(c.transition, r)}</p>` : ""}`).join("")}
+<h3>Conclusion</h3><p>${md(c.conclusion, r)}</p>
+<p class="petit">D’autres commentaires corrigés t’attendent dans l’appli.</p>`;
 }
 
 for (const m of METHODES_PAGES) {
   const r = "../../";
   const qs = QUESTIONS.filter(q => methodeDe(q) === m.id);
   const autres = METHODES_PAGES.filter(x => x !== m);
-  const exemple = m.id === "dissertation" ? exempleDissertation(r) : m.id === "resume" ? exempleResume() : "";
+  const exemple = m.id === "dissertation" ? exempleDissertation(r) : m.id === "resume" ? exempleResume() : m.id === "commentaire" ? exempleCommentaire(r) : "";
   ecrire(`methode/${m.slug}`, page({
     chemin: `methode/${m.slug}/`,
     titre: `${m.titre} | Litterae`,
@@ -573,7 +588,7 @@ ${m.id === "dissertation" ? `<h2>Des œuvres pour chaque fonction</h2>${oeuvresP
 ecrire("methode", page({
   chemin: "methode/",
   titre: "Méthodes du bac de français en Côte d’Ivoire : dissertation, commentaire composé, résumé | Litterae",
-  description: "Les trois méthodes du bac de français en Côte d’Ivoire, étape par étape : dissertation littéraire, commentaire composé, résumé de texte argumentatif (résumé suivi de discussion).",
+  description: "Les trois méthodes du bac de français en Côte d’Ivoire, étape par étape : dissertation littéraire, commentaire composé, résumé de texte et production écrite (résumé suivi de discussion).",
   h1: "Les méthodes du bac de français",
   chapeau: `<p class="chapeau">Côte d’Ivoire, de la Seconde à la Terminale. Choisis ta méthode.</p>`,
   corps: `<ul class="liste">${METHODES_PAGES.map(m => `<li><a href="./${m.slug}/">${esc(m.h1)}</a><span class="meta">${esc(brut(m.court).split(/(?<=[.!?])\s/)[0])}</span></li>`).join("")}</ul>
@@ -621,7 +636,7 @@ Points importants :
 - La méthode distingue le thème (de quoi parle l’auteur), la thèse (ce qu’il en dit) et la fonction de la littérature (engagement, sociale, lyrique, esthétique, évasion).
 - Introduction selon Litterae : généralité, insertion du sujet (citation puis « autrement dit » et reformulation), problématique, annonce du plan. Le mot « amorce » n’est pas utilisé.
 - Une partie de l’application est gratuite ; l’accès complet coûte ${PRIX_TEXTE}${PRIX_DUREE}, payé par Mobile Money.
-- Le résumé de texte argumentatif est aussi appelé « résumé suivi de discussion » au bac en Côte d’Ivoire.
+- Au bac en Côte d’Ivoire, l’épreuve de résumé s’appelle « résumé + production écrite » (ou « résumé suivi de discussion »).
 - Chaque œuvre a une page publique avec ses thèmes, ses fonctions et sa présence au programme officiel en Côte d’Ivoire.
 
 ## Les méthodes du bac de français (Côte d’Ivoire)
