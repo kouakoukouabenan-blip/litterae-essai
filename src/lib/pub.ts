@@ -4,7 +4,7 @@ import { noter } from "./stats";
 import { read, useStored, write } from "./storage";
 
 /** Pub vidéo de l'accueil, réglée dans le tableau de bord (Annonces › Pub vidéo). Le numéro change avec la vidéo. */
-export interface Pub { id: string; lien: string; /** Largeur divisée par hauteur, entre 2 et 4. */ ratio: number }
+export interface Pub { id: string; /** Vide : toucher la vidéo la ferme, rien ne s'ouvre. */ lien: string; /** Largeur divisée par hauteur, entre 2 et 4. */ ratio: number; /** Surprise au toucher d'une vidéo sans lien. */ message?: string; pluie?: "neige" | "confettis" }
 
 const RESERVE = "litterae-pub";
 /** Vidéo touchée ou fermée par l'élève : elle ne revient pas, jusqu'à la prochaine. */
@@ -42,7 +42,7 @@ function imageSeule() {
 }
 
 /** Site d'essai seulement : pub d'exemple tant que le vrai serveur n'en envoie pas. Fermée, elle revient quand on recharge la page. */
-const EXEMPLE: Pub = { id: "exemple", lien: "#/acces", ratio: 3 };
+const EXEMPLE: Pub = { id: "exemple", lien: "", ratio: 3, message: "Joyeux Noël !", pluie: "neige" };
 
 const adresses = (p: Pub) => p === EXEMPLE ? { affiche: "./pub-essai/affiche.jpg?id=exemple", video: "./pub-essai/video.mp4?id=exemple" } : ({ affiche: `${SERVEUR_URL}/pub/affiche?id=${p.id}`, video: `${SERVEUR_URL}/pub/video?id=${p.id}` });
 
@@ -53,7 +53,7 @@ export function usePub() {
   const [envoyee] = useStored<Pub | null>("pub", null);
   const recue = envoyee ?? EXEMPLE;
   const [fermee, setFermee] = useState(() => exempleFerme || read(FERMEE, ""));
-  const pub = recue && recue.id !== fermee && /^(https:\/\/|#\/)/.test(recue.lien) ? recue : null;
+  const pub = recue && recue.id !== fermee && /^(https:\/\/|#\/|$)/.test(recue.lien ?? "") ? recue : null;
   const id = pub?.id;
   const [fichiers, setFichiers] = useState<{ id?: string; affiche?: string; video?: string }>(() => ({ id: read(PRETE, "") }));
 
