@@ -11,7 +11,7 @@ function Pastille() {
   return <span class="nav-pastille" aria-label={`${nouvellesReponses} nouvelle${nouvellesReponses > 1 ? "s" : ""} réponse${nouvellesReponses > 1 ? "s" : ""}`} />;
 }
 
-// « Mon espace » est l'icône de profil en haut à droite (EspaceBouton), pour laisser la place à l'accueil.
+// « Mon espace » est à part : le rond à côté de la barre du bas sur téléphone, l'icône en haut à droite (EspaceBouton) sur grand écran.
 const ITEMS = [
   { section: "accueil", label: "Accueil", icon: "home" },
   { section: "cours", label: "Cours", icon: "menu_book" },
@@ -74,7 +74,7 @@ function useSection() {
   if (premier === "cc") return second === "cours" || second === "outils" || second === "figures" || second === "formation" ? "cours" : second === "corriges" || second === "entrainement" || second === "atelier" ? "sujets" : second === "genres" || second === "tonalites" ? "oeuvres" : "accueil";
   const section = premier ?? "accueil";
   // Les sujets d'entraînement et « J'ai un devoir » sont des onglets de Sujets ; la boîte à outils se range avec le cours.
-  return ["defi", "revisions", "progres"].includes(section) ? "accueil" : section === "entrainement" || section === "devoir" ? "sujets" : section === "outils" || section === "formation" ? "cours" : section === "mes-fiches" ? "oeuvres" : section;
+  return ["defi", "revisions", "progres"].includes(section) ? "accueil" : ["acces", "devoirs", "collection"].includes(section) ? "carnet" : section === "entrainement" || section === "devoir" ? "sujets" : section === "outils" || section === "formation" ? "cours" : section === "mes-fiches" ? "oeuvres" : section;
 }
 
 /** Onglets dans la barre du haut, sur tablette et ordinateur. */
@@ -93,31 +93,38 @@ export function NavTabs() {
   );
 }
 
-/** Barre du bas, sur téléphone. */
+/** Barre du bas, sur téléphone : les quatre parties dans une barre flottante, « Mon espace » dans son propre rond à côté. */
 export function BottomNav() {
   const current = useSection();
   const lien = useDerniersOnglets();
   const libelle = useLibelle();
+  const dansEspace = current === "carnet";
   return (
     <nav class="bottom-nav" aria-label="Navigation principale">
-      {ITEMS.map(i => {
-        const active = current === i.section;
-        return (
-          <a key={i.section} href={lien(i)} class="bottom-nav-item" aria-current={active ? "page" : undefined}>
-            <span class="bottom-nav-icone"><Icon name={libelle(i).icon} filled={active} /></span>
-            <span>{libelle(i).label}</span>
-          </a>
-        );
-      })}
+      <div class="bottom-nav-barre">
+        {ITEMS.map(i => {
+          const active = current === i.section;
+          return (
+            <a key={i.section} href={lien(i)} class="bottom-nav-item" aria-current={active ? "page" : undefined}>
+              <Icon name={libelle(i).icon} filled={active} />
+              <span>{libelle(i).label}</span>
+            </a>
+          );
+        })}
+      </div>
+      <a href="#/carnet" class="bottom-nav-item bottom-nav-espace" aria-label="Mon espace" aria-current={dansEspace ? "page" : undefined}>
+        <span class="bottom-nav-icone"><Icon name="person" filled={dansEspace} /><Pastille /></span>
+        <span>Espace</span>
+      </a>
     </nav>
   );
 }
 
-/** « Mon espace » (clé d'accès, carnet, questions à l'auteur) : icône de profil dans la barre du haut. */
-export function EspaceBouton({ detail }: { detail?: boolean }) {
+/** « Mon espace » (clé d'accès, carnet, questions à l'auteur) : icône de profil dans la barre du haut, sur tablette et ordinateur. */
+export function EspaceBouton() {
   const actif = useSection() === "carnet";
   return (
-    <a class={`icon-btn espace-btn${detail ? " espace-detail" : ""}`} href="#/carnet" aria-label="Mon espace" aria-current={actif ? "page" : undefined}>
+    <a class="icon-btn espace-btn" href="#/carnet" aria-label="Mon espace" aria-current={actif ? "page" : undefined}>
       <Icon name="person" filled={actif} /><Pastille />
     </a>
   );
