@@ -290,7 +290,7 @@
 :root.identite-nouvelle .choix > :nth-child(3) { animation-delay: .1s; }
 :root.identite-nouvelle .choix > :nth-child(4) { animation-delay: .15s; }
 /* Boutons, cartes et lignes : un léger enfoncement sous le doigt. */
-:root.identite-nouvelle :is(.btn, .chip, .choix-carte, .work, .link-panel, .access-row, .quiz-option, .methode-ligne, .bottom-nav-item) { transition: transform .12s ease, background-color .16s, border-color .16s, color .16s; }
+:root.identite-nouvelle :is(.btn, .chip, .choix-carte, .work, .link-panel, .access-row, .quiz-option, .methode-ligne) { transition: transform .12s ease, background-color .16s, border-color .16s, color .16s; }
 :root.identite-nouvelle :is(.btn, .chip, .quiz-option, .methode-ligne):active { transform: scale(.97); }
 :root.identite-nouvelle :is(.choix-carte, .work, .link-panel, .access-row):active { transform: scale(.99); }
 /* Feuilles du bas (choix de la méthode…) : elles montent. */

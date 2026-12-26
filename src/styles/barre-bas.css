@@ -20,18 +20,26 @@ html[data-univers="formation"] { --fond-page: var(--green); }
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px;
   box-shadow: 0 2px 8px rgba(20, 32, 27, .08);
 }
-.bottom-nav-barre { flex: 1; min-width: 0; max-width: 420px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; border-radius: 28px; }
+.bottom-nav-barre { position: relative; isolation: isolate; flex: 1; min-width: 0; max-width: 420px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; border-radius: 28px; }
 /* Coins un peu moins ronds que la barre : « Exercices » reste entier dans l'onglet actif sur petit téléphone. */
 .bottom-nav-barre .bottom-nav-item { border-radius: 23px; }
 .bottom-nav-item {
+  -webkit-tap-highlight-color: transparent;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   border-radius: 999px; color: var(--muted); text-decoration: none; white-space: nowrap;
   font: 600 0.75rem/1.2 var(--font-head);
-  transition: background-color .16s, color .16s;
+  transition: background-color .24s, color .24s;
 }
 .bottom-nav-espace { flex: none; width: var(--barre-h); font-size: 0.6875rem; color: var(--green); }
-.bottom-nav-item[aria-current="page"] { background: var(--green); color: #fff; font-weight: 700; }
-.bottom-nav-espace[aria-current="page"] { border-color: var(--green); }
+.bottom-nav-item[aria-current="page"] { color: #fff; font-weight: 700; }
+.bottom-nav-espace[aria-current="page"] { background: var(--green); border-color: var(--green); }
+/* La pastille verte de l'onglet ouvert glisse d'un onglet à l'autre ; vers « Espace », elle s'efface et le rond se remplit. */
+.bottom-nav-curseur {
+  position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4);
+  border-radius: 23px; background: var(--green);
+  transition: transform .36s cubic-bezier(.3, .85, .3, 1), opacity .2s;
+}
+.bottom-nav-curseur.est-cache { opacity: 0; }
 .bottom-nav-icone { position: relative; display: inline-flex; }
 
 @media (max-width: 374px) { .bottom-nav { padding-left: var(--s2); padding-right: var(--s2); gap: 6px; } .bottom-nav-barre .bottom-nav-item { font-size: 0.6875rem; } }

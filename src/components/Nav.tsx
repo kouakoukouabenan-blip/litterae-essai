@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "preact/hooks";
 import { useRoute } from "../lib/router";
 import { read, write } from "../lib/storage";
 import { Icon } from "./Icon";
@@ -93,26 +94,51 @@ export function NavTabs() {
   );
 }
 
+/**
+ * Passage d'un onglet à l'autre en touchant la barre : le contenu arrive du côté où l'élève est allé,
+ * comme pour les onglets en haut de page (Segments). Un lien dans la page ou « Retour » ne glisse pas.
+ */
+function useGlissement(rang: number) {
+  const avant = useRef(rang), touchee = useRef(false);
+  useLayoutEffect(() => {
+    const de = avant.current;
+    avant.current = rang;
+    if (!touchee.current || rang === de) return;
+    touchee.current = false;
+    const racine = document.documentElement;
+    racine.dataset.glisse = rang > de ? "droite" : "gauche";
+    const t = setTimeout(() => { delete racine.dataset.glisse; }, 450);
+    return () => clearTimeout(t);
+  }, [rang]);
+  return (cible: number) => { touchee.current = cible !== avant.current; };
+}
+
 /** Barre du bas, sur téléphone : les quatre parties dans une barre flottante, « Mon espace » dans son propre rond à côté. */
 export function BottomNav() {
   const current = useSection();
   const lien = useDerniersOnglets();
   const libelle = useLibelle();
   const dansEspace = current === "carnet";
+  const rang = ITEMS.findIndex(i => i.section === current);
+  const toucher = useGlissement(dansEspace ? ITEMS.length : rang);
+  // Hors des quatre parties, la pastille s'efface là où elle était.
+  const place = useRef(0);
+  if (rang >= 0) place.current = rang;
   return (
     <nav class="bottom-nav" aria-label="Navigation principale">
       <div class="bottom-nav-barre">
-        {ITEMS.map(i => {
+        <span class={`bottom-nav-curseur${rang < 0 ? " est-cache" : ""}`} style={{ transform: `translateX(${place.current * 100}%)` }} aria-hidden="true" />
+        {ITEMS.map((i, k) => {
           const active = current === i.section;
           return (
-            <a key={i.section} href={lien(i)} class="bottom-nav-item" aria-current={active ? "page" : undefined}>
+            <a key={i.section} href={lien(i)} class="bottom-nav-item" aria-current={active ? "page" : undefined} onClick={() => toucher(k)}>
               <Icon name={libelle(i).icon} filled={active} />
               <span>{libelle(i).label}</span>
             </a>
           );
         })}
       </div>
-      <a href="#/carnet" class="bottom-nav-item bottom-nav-espace" aria-label="Mon espace" aria-current={dansEspace ? "page" : undefined}>
+      <a href="#/carnet" class="bottom-nav-item bottom-nav-espace" aria-label="Mon espace" aria-current={dansEspace ? "page" : undefined} onClick={() => toucher(ITEMS.length)}>
         <span class="bottom-nav-icone"><Icon name="person" filled={dansEspace} /><Pastille /></span>
         <span>Espace</span>
       </a>
