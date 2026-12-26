@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { useRoute } from "../lib/router";
-import { guideAVoir, guideMethodeAVoir, guideMethodeVu, guideVu, repereVu } from "../lib/decouverte-methodes";
+import { guideAVoir, guideBarreAVoir, guideBarreVu, guideMethodeAVoir, guideMethodeVu, guideVu, repereVu } from "../lib/decouverte-methodes";
 import { useMethode } from "../lib/methodes";
 import { classe, nomClasse } from "../lib/classe";
 import { guideOnglet, guideOngletVu, type Etape } from "../lib/guides-onglets";
@@ -24,6 +24,12 @@ const COMMUNES: Etape[] = [
     }
   },
   { cible: ".prochaine", titre: "Ta prochaine action", texte: () => "Chaque jour, Litterae te propose ici une chose à faire." }
+];
+
+/** Élèves déjà habitués à l'ancienne disposition : ce qui a changé de place. */
+const BARRE: Etape[] = [
+  { cible: ".bottom-nav-barre", titre: "Une nouvelle barre", texte: () => "Tes onglets sont ici. Touche « Accueil » pour revenir à cette page." },
+  { cible: ".bottom-nav-espace", titre: "Mon espace a changé de place", texte: () => "L'icône n'est plus en haut de l'écran. Touche ce rond pour retrouver ta clé, ta classe et ta progression." }
 ];
 
 const FORMATION: Etape = { cible: ".formation-tuile", titre: "La formation", texte: () => "13 étapes courtes, avec des points à gagner, pour apprendre la méthode en t'amusant." };
@@ -110,8 +116,9 @@ export function GuideAccueil() {
     if (etapes) return;
     const onglet = section === "accueil" ? undefined : guideOnglet(path, active.id);
     const general = !onglet && guideAVoir();
-    if (!onglet && (section !== "accueil" || !(general || guideMethodeAVoir(active.id)))) return;
-    const liste = onglet ? onglet.etapes : general ? [...COMMUNES, ...(PAR_METHODE[active.id] ?? [])] : [bienvenue(AVEC_ARTICLE[active.id] ?? active.nom), ...(PAR_METHODE[active.id] ?? [])];
+    const barre = !onglet && !general && guideBarreAVoir();
+    if (!onglet && (section !== "accueil" || !(general || barre || guideMethodeAVoir(active.id)))) return;
+    const liste = onglet ? onglet.etapes : barre ? BARRE : general ? [...COMMUNES, ...(PAR_METHODE[active.id] ?? [])] : [bienvenue(AVEC_ARTICLE[active.id] ?? active.nom), ...(PAR_METHODE[active.id] ?? [])];
     let essais = 0;
     const t = setInterval(() => {
       if (++essais > 60) return clearInterval(t);
@@ -120,7 +127,7 @@ export function GuideAccueil() {
       if (!presentes.length) return;
       clearInterval(t);
       setI(0);
-      setPour(onglet ? `onglet:${onglet.id}` : general ? "general" : active.id);
+      setPour(onglet ? `onglet:${onglet.id}` : barre ? "barre" : general ? "general" : active.id);
       setEtapes(presentes);
     }, 600);
     return () => clearInterval(t);
@@ -148,8 +155,10 @@ export function GuideAccueil() {
     if (pour.startsWith("onglet:")) {
       guideOngletVu(pour.slice("onglet:".length));
       scrollTo({ top: 0, behavior: "smooth" });
+    } else if (pour === "barre") {
+      guideBarreVu();
     } else {
-      if (pour === "general") { guideVu(); repereVu(); }
+      if (pour === "general") { guideVu(); repereVu(); guideBarreVu(); }
       guideMethodeVu(active.id);
     }
     setEtapes(null); setPlace(null);
