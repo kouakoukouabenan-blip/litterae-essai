@@ -5,10 +5,11 @@ import { useEffect } from "preact/hooks";
 import { read, useStored, write } from "./storage";
 import { licence, titulaire } from "./licence";
 import { contenuLibre } from "./libre";
+import { traiterSession } from "./composa-session";
 
 /** Adresse de COMPOSA, sans barre finale. */
 export const COMPOSA_URL: string = import.meta.env.VITE_COMPOSA_URL
-  ?? "https://composa-eyb.pages.dev";
+  ?? "https://garder-connexion-litterae.composa-eyb.pages.dev";
 const ORIGINE = new URL(COMPOSA_URL).origin;
 
 export interface DevoirComposa {
@@ -103,6 +104,7 @@ export function useEcouteComposa() {
   useEffect(() => {
     const recevoir = (e: MessageEvent) => {
       if (e.origin !== ORIGINE) return;
+      if (traiterSession(e, ORIGINE)) return;
       const devoirs = lireDevoirs(e.data);
       const notes = lireNotes(e.data);
       const inscrits = lireInscrits(e.data);
